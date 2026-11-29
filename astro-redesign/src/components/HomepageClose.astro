@@ -1,0 +1,12 @@
+---
+const deskUrl = import.meta.env.PUBLIC_DESK_URL || 'https://desk.ordersounds.com/';
+const questions = [
+  ['Is Desk only for a new release?', 'No. Your catalogue, content, opportunities, priorities and unfinished work matter between releases too. Start with the part of your career that needs attention now.'],
+  ['Can I use it with my manager or team?', 'Yes. Desk gives artists and collaborators a shared place for the plan, responsibilities, materials and progress. Your team keeps its own judgment and creative roles.'],
+  ['What’s the difference between Desk and a managed plan?', 'Desk is the software workspace and operating manager. A managed plan adds agreed human work from OrderSounds. Talk to the team to confirm what is included, who will do it, and the service period before starting.'],
+  ['Are promotion and creator costs included?', 'Outside spending is separate unless your agreement explicitly includes it. Advertising, creator work, editing and other suppliers need an agreed scope and budget before purchase.'],
+  ['Can you guarantee streams or playlist placements?', 'No. Playlist decisions, audience response and platform results cannot be guaranteed. The work is research, preparation, coordination and follow-through, with an honest review of the available results.'],
+];
+---
+<section class="home-faq home-section" id="questions" aria-labelledby="faq-title"><div class="home-wrap faq-grid"><div><span class="home-kicker">BEFORE YOU START</span><h2 id="faq-title">A few things<br />worth knowing.</h2><a class="home-text-link" href="mailto:hello@ordersounds.com">Ask us something else <span aria-hidden="true">↗</span></a></div><div class="faq-list">{questions.map(([question,answer])=><details><summary>{question}<span aria-hidden="true">+</span></summary><p>{answer}</p></details>)}</div></div></section>
+<section class="home-finale home-section" aria-labelledby="finale-title"><div class="home-wrap"><div class="home-section-top"><span class="home-kicker">THE NEXT CHAPTER IS YOURS</span><span class="home-folio" aria-hidden="true">SIDE B / WHAT COMES NEXT</span></div><div class="finale-main"><h2 id="finale-title">Make the music.<br /><span>Make your next move.</span></h2><div class="finale-action"><p>Bring the song, the idea,<br />or the thing you’re stuck on.</p><a class="home-pill" href={deskUrl}>Enter Desk <span aria-hidden="true">→</span></a><a class="finale-contact" href="mailto:hello@ordersounds.com">Or talk to the team ↗</a></div></div><div class="finale-groove" aria-hidden="true"></div></div></section>

@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
-const { title = 'Desk by OrderSounds', description = 'Your operating manager for everything around the music.' } = Astro.props;
+const { title = 'OrderSounds Desk — Make the music. Move your career.', description = 'Your operating manager for the work around the music. Connect artist strategy, releases, content, campaigns and your team in Desk.' } = Astro.props;
+const siteUrl = new URL(import.meta.env.PUBLIC_SITE_URL || 'https://ordersounds.com/');
 ---
 <!doctype html>
 <html lang="en">
@@ -15,9 +16,16 @@ const { title = 'Desk by OrderSounds', description = 'Your operating manager for
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
+    <link rel="canonical" href={siteUrl.href} />
+    <meta property="og:url" content={siteUrl.href} />
+    <meta property="og:image" content={new URL('/hero/sleeve-front.webp', siteUrl).href} />
+    <meta property="og:image:alt" content="OrderSounds record sleeve in warm ivory with a purple optical arc" />
+    <meta name="twitter:card" content="summary_large_image" />
     <title>{title}</title>
   </head>
   <body>
+    <a class="skip-link" href="#the-work">Skip to how Desk works</a>
     <main><slot /></main>
+    <slot name="footer" />
   </body>
 </html>

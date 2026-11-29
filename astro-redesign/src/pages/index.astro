@@ -3,8 +3,13 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/Hero.astro';
 import SectionTwo from '../components/SectionTwo.astro';
 import SectionThree from '../components/SectionThree.astro';
+import WorkExample from '../components/WorkExample.astro';
+import ServiceIndex from '../components/ServiceIndex.astro';
+import SharedWork from '../components/SharedWork.astro';
+import HomepageClose from '../components/HomepageClose.astro';
+import HomepageFooter from '../components/HomepageFooter.astro';
 import '../styles/journey.css';
-const deskUrl = import.meta.env.PUBLIC_DESK_URL || 'https://desk.ordersounds.com/';
+import '../styles/homepage.css';
 ---
 <BaseLayout>
   <div class="hero-journey">
@@ -24,15 +29,11 @@ const deskUrl = import.meta.env.PUBLIC_DESK_URL || 'https://desk.ordersounds.com
       <SectionThree />
     </section>
   </div>
-  <section class="next-act" aria-labelledby="next-act-title">
-    <div class="next-act__orbit" aria-hidden="true"></div>
-    <div class="next-act__content">
-      <span>THE NEXT ACT</span>
-      <h2 id="next-act-title">Make what’s next.</h2>
-      <p>Desk handles the work around the music.</p>
-      <a href={deskUrl}>Enter Desk <span aria-hidden="true">→</span></a>
-    </div>
-  </section>
+  <WorkExample />
+  <ServiceIndex />
+  <SharedWork />
+  <HomepageClose />
+  <HomepageFooter slot="footer" />
   <script is:inline>
     const stage = document.querySelector('.object-stage');
     for (const selector of ['.hero__stage','.turn-control','.section-two__stage','.s3-stage']) {
