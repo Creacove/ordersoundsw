@@ -77,10 +77,17 @@ function Record() {
       const after = backFace.querySelector('[data-after]');
       const frontLines = [...frontTitle.querySelectorAll('[data-copy-line]')];
       const backRows = [...backFace.querySelectorAll('.sleeve-heading, .desk-rows li')];
-      const largeSize = () => parseFloat(getComputedStyle(frontTitle).fontSize) * (innerWidth > 1000 ? .91 : 1);
+      const largeSize = () => Math.min(parseFloat(getComputedStyle(frontTitle).fontSize) * .91,copy.clientWidth / 7.5);
+      const introBridge = bridge.cloneNode(true);
+      introBridge.removeAttribute('data-bridge');
+      introBridge.setAttribute('aria-hidden','true');
+      introBridge.inert=true;
+      copy.append(introBridge);
+      gsap.set(introBridge,{autoAlpha:1,y:0,top:'var(--detail-top)',fontSize:innerWidth<=600?'18px':'clamp(20px,1.69vw,28px)',lineHeight:1.3,letterSpacing:'-.039em',fontWeight:400,color:'#85807b'});
+      gsap.set(bridge,{top:0,fontSize:`${largeSize()}px`,lineHeight:.96,letterSpacing:'-.055em',fontWeight:560,color:'#171519',autoAlpha:0,y:24});
 
       const update = () => {
-        const angle = assembly.current.rotation.y;
+        const angle = sleeve.current.rotation.y;
         frontFace.style.visibility = angle < Math.PI / 2 ? 'visible' : 'hidden';
         backFace.style.visibility = angle >= Math.PI / 2 ? 'visible' : 'hidden';
         frontFace.inert = angle >= Math.PI / 2;
@@ -93,23 +100,12 @@ function Record() {
       gsap.set(support, { autoAlpha: 0, y: 18 });
       gsap.set(backRows, { y: 11, opacity: 0 });
       gsap.set(after, { autoAlpha: 0, y: 8 });
-      // Keep the authored seconds under low frame rates and software WebGL.
-      gsap.ticker.lagSmoothing(0);
       timeline = gsap.timeline({ paused: true, onUpdate: update, onComplete: () => { hero.dataset.settled = 'true'; } });
       timeline.to(frontLines.slice().reverse(), { yPercent: -105, duration: .54, stagger: .08, ease: 'power3.inOut' }, 2.59)
         .set(frontTitle, { autoAlpha: 0 }, 3.23)
-        .to(bridge, {
-          top: 0,
-          fontSize: () => `${largeSize()}px`,
-          lineHeight: () => `${largeSize() * .96}px`,
-          letterSpacing: () => `${largeSize() * -.055}px`,
-          fontWeight: 560,
-          color: '#171519',
-          duration: 1.08,
-          ease: 'power3.inOut',
-        }, 2.60)
-        .to(assembly.current.rotation, { y: Math.PI, duration: 1.18, ease: 'power3.inOut' }, 2.55)
-        .to(disc.current.position, { z: .24, duration: .30, ease: 'power2.inOut' }, 2.99)
+        .to(introBridge,{autoAlpha:0,y:-12,duration:.30,ease:'power2.out'},2.60)
+        .to(bridge,{autoAlpha:1,y:0,duration:.52,ease:'power3.out'},3.12)
+        .to(sleeve.current.rotation, { y: Math.PI, duration: 1.18, ease: 'power3.inOut' }, 2.55)
         .to(contactShadow, { x: 36, duration: 1.18, ease: 'power3.inOut' }, 2.55)
         .fromTo(studioLight, { xPercent: -3, opacity: 1 }, { xPercent: 4, opacity: .72, duration: 1.18, ease: 'power2.inOut' }, 2.55)
         .to(support, { autoAlpha: 1, y: 0, duration: .52, ease: 'power2.out' }, 3.49)
@@ -122,6 +118,7 @@ function Record() {
         frontTitle.inert = isBack;
         support.inert = !isBack;
         frontTitle.setAttribute('aria-hidden', String(isBack));
+        bridge.setAttribute('aria-hidden',String(!isBack));
         support.setAttribute('aria-hidden', String(!isBack));
       };
       timeline.eventCallback('onUpdate', () => { update(); syncAccessibility(); });
@@ -129,13 +126,15 @@ function Record() {
       syncAccessibility();
       const button = objectStage.querySelector('[data-turn]');
       const turn = () => {
-        if (timeline.isActive()) return;
+        handoffTween?.kill();
         if (motion.matches) {
           timeline.seek(timeline.time() < 3.55 ? 8 : 0);
           update(); syncAccessibility();
-        } else if (timeline.time() >= 8) {
-          timeline.reverse();
-        } else timeline.play();
+        } else if (timeline.isActive()) {
+          timeline.reversed(!timeline.reversed());
+        } else if (timeline.time() >= 3.73) {
+          timeline.seek(4.65).reverse();
+        } else timeline.seek(2.5).play();
       };
       button.addEventListener('click', turn);
       const time = import.meta.env.DEV ? new URLSearchParams(location.search).get('heroTime') : null;
@@ -155,7 +154,7 @@ function Record() {
       if (time === null && !motion.matches) timeline.play();
       if (import.meta.env.DEV) window.__deskHero = {
         seek: t => { timeline.pause().seek(t); update(); syncAccessibility(); },
-        info: () => ({ time: timeline.time(), rotation: assembly.current.rotation.y, running: timeline.isActive() }),
+        info: () => ({ time: timeline.time(), rotation: sleeve.current.rotation.y, vinylRotation:disc.current.rotation.y, running: timeline.isActive() }),
         sleeveBounds: () => {
           body.current.updateWorldMatrix(true, false);
           const canvas = gl.domElement.getBoundingClientRect();
@@ -171,28 +170,34 @@ function Record() {
         timeline.pause();
         handoffTween?.kill();
         handoffTween = gsap.timeline({ onUpdate: update })
-          .to(assembly.current.rotation, { y: angle, duration: .62, ease: 'power3.inOut' }, 0)
+          .to(sleeve.current.rotation, { y: angle, duration: .62, ease: 'power3.inOut' }, 0)
           .to(disc.current.position, { z, duration: .62, ease: 'power3.inOut' }, 0)
           .to(contactShadow, { x: angle === 0 ? 0 : 36, duration: .62, ease: 'power3.inOut' }, 0);
       };
-      const returnFront = () => orientSleeve(0, -.10);
+      let savedTime = timeline.time();
+      const returnFront = () => { savedTime = timeline.time(); orientSleeve(0, -.10); };
       const returnBack = () => {
-        // Returning from Section 2 replays the complete front-to-back story.
-        // Reset copy and object together before the time-based turn resumes.
-        timeline.seek(0).pause();
+        handoffTween?.kill();
+        timeline.seek(savedTime).pause();
         update();
         syncAccessibility();
-        orientSleeve(0, -.10);
-        if (!motion.matches) handoffTween.eventCallback('onComplete', () => timeline.play());
       };
+      const motionChange = () => {
+        handoffTween?.kill();
+        timeline.pause().seek(timeline.time() >= 3.14 ? 8 : 0);
+        update(); syncAccessibility();
+      };
+      motion.addEventListener('change', motionChange);
       hero.addEventListener('desk:return-front', returnFront);
       hero.addEventListener('desk:return-back', returnBack);
       if (hero.dataset.handoff === 'front') returnFront();
       else if (hero.dataset.handoff === 'back') returnBack();
       cleanupButton = () => {
+        introBridge.remove();
         button.removeEventListener('click', turn);
         hero.removeEventListener('desk:return-front', returnFront);
         hero.removeEventListener('desk:return-back', returnBack);
+        motion.removeEventListener('change', motionChange);
         handoffTween?.kill();
       };
       invalidate();

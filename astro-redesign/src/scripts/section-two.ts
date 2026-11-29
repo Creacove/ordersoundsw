@@ -15,7 +15,8 @@ const images=[...objectStage.querySelectorAll<HTMLImageElement>('[data-s2] img')
 const load=()=>Promise.all(images.map(img=>img.decode().catch(()=>{})));
 const mm=gsap.matchMedia();
 
-mm.add({motion:'(prefers-reduced-motion:no-preference)',mobile:'(max-width:600px)',tablet:'(min-width:601px) and (max-width:1000px)'},context=>{
+const conditions={motion:'(prefers-reduced-motion:no-preference)',mobile:'(max-width:600px)',tablet:'(min-width:601px) and (max-width:1000px)'};
+const buildJourney=(context:gsap.Context)=>{
  if(!context.conditions?.motion){section.inert=false;return;}
  const mobile=context.conditions.mobile,tablet=context.conditions.tablet;
  const pieces=['releases','marketing','business','opportunities','next'];
@@ -132,6 +133,7 @@ mm.add({motion:'(prefers-reduced-motion:no-preference)',mobile:'(max-width:600px
  const physicalReset=ScrollTrigger.create({
   trigger:chapter,
   start:'top -25%',
+  onEnter:playPhysical,
   onLeaveBack:resetPhysical
  });
 
@@ -190,4 +192,17 @@ mm.add({motion:'(prefers-reduced-motion:no-preference)',mobile:'(max-width:600px
   physicalTl.kill();
   cleanupThree();
  };
-});
+};
+mm.add(conditions,buildJourney);
+let resizeTimer:ReturnType<typeof setTimeout>;
+let measuredWidth=innerWidth;
+addEventListener('resize',()=>{
+ if(innerWidth===measuredWidth)return;
+ clearTimeout(resizeTimer);
+ resizeTimer=setTimeout(()=>{
+  measuredWidth=innerWidth;
+  mm.revert();
+  mm.add(conditions,buildJourney);
+  ScrollTrigger.refresh();
+ },180);
+},{passive:true});

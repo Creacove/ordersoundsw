@@ -1,5 +1,32 @@
 # Homepage continuation · second art direction
 
+## Whole-page product and motion pass · 29 November
+
+This section supersedes the earlier statement that the first three chapters are unchanged. The user expanded QA to the entire page and requested stronger buyer evidence.
+
+Three independent read-only reviews covered product truth, buyer clarity and motion code. Product sources included the original Music/Manager/Missions contracts, November service operating plans, EASY WIRE's listener-journey audit and DAM SAM's task-quality review. Read-only Supabase inspection confirmed the named client workspaces and sampled task-result evidence; no client records were modified. Raw client data, names, links and private counts were not copied into the website.
+
+Changes:
+
+- Working examples now show listener-path diagnosis before spend, a concrete unpaid-loan filming treatment with shots/performance/handoff, and a release package with an outstanding split approval. These are explicitly illustrative adaptations. They demonstrate decision, deliverable, owner and observable completion rather than generic advice.
+- Services now start from buyer problems: release readiness, usable filming direction, a justified spend decision and ownership of the next action. Software and human delivery remain distinct. The introduction and closing present self/team use and managed delivery as separate ways to work.
+- Section three replaces invented audience metrics and implied universal platform ingestion with an illustrative link-destination problem and a concrete approval action. The corrected-link example continues into the first working file.
+- Hero rotates only the sleeve pivot through 180 degrees. Vinyl rotation remains zero, behind the sleeve. This intentionally changes the old whole-assembly back composition to satisfy the physical-motion requirement.
+- Hero headline uses a final-size heading plus an outgoing subtitle clone: opacity/transform transitions replace per-frame font-size/top/leading changes. Back title size is bounded by its copy column to avoid collision with support text.
+- Hero no longer disables global GSAP lag smoothing. Turn clicks can reverse an active timeline and skip holds. Returning from chapter two restores the captured hero time instead of replaying the story. A media-query change handler settles the hero and is removed on cleanup.
+- Section two replays at the same boundary used for reverse reset. Same-breakpoint width changes rebuild the GSAP contexts and handoff measurements after a 180ms debounce. Mobile address-bar height changes do not trigger this rebuild.
+
+Verification:
+
+- Production build passes with the existing WebGL bundle-size warning; HeroScene is approximately 911.4 kB / 247.7 kB gzip.
+- Production page checked at 320, 390, 768, 1024 and 1536px: no document horizontal overflow. Keyboard example selection and service disclosure pass; no broken loaded images or browser console errors in the final production session.
+- Front, mid-turn, back, chapter-two reverse state, chapter-three and desktop/mobile working-file screenshots captured in `homepage-review/v3-*` and visually reviewed. The back-title/support collision and long paper-copy wrapping found during QA were corrected.
+- Hero debug state at final: rotation 3.141593 radians; vinyl rotation 0. Reverse boundary reproduction returns section two to its full 1.6-second settled state after moving up and down around the reset boundary.
+- Live media-query handler was exercised by dispatching a change event and settles to the full back frame. Browser media emulation changed CSS preference but did not consistently deliver that event in this session; do not claim a physical OS preference-toggle test.
+- No physical-device or Safari/Firefox validation. Existing sleeve typography remains Drei Html registered to the sleeve rather than a CanvasTexture. No claim of photographic parity certification or measured conversion improvement.
+
+Theme: clear decisions, usable work, visible follow-through. Design stays bright and warm; no new aesthetic system or dependency was introduced.
+
 29 November 2026 · branch codex/homepage-completion · draft PR 10
 
 ## Direction
