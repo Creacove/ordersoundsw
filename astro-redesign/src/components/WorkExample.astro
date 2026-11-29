@@ -1,30 +1,31 @@
-<section class="work-example home-section" id="the-work" aria-labelledby="work-title">
-  <div class="home-wrap">
-    <div class="home-section-top"><span class="home-kicker">FROM NEXT MOVE TO REAL WORK</span><span class="home-folio" aria-hidden="true">04 / FOLLOW-THROUGH</span></div>
-    <div class="work-intro">
-      <h2 id="work-title">Good advice.<br /><span>Even better, acted on.</span></h2>
-      <p>A pitch prepared. A brief ready to film. A release with the details in place. Desk keeps the plan connected to the people and work that make it happen.</p>
-    </div>
-    <div class="work-scene">
-      <div class="workspace-example" aria-label="Illustrative Desk mission showing responsibilities and deliverables">
-        <div class="workspace-bar"><span><img src="/hero/ordersounds-logo.png" width="22" height="22" alt="" /> Desk</span><span class="example-label">ILLUSTRATIVE WORKSPACE</span><span class="workspace-dots" aria-hidden="true">•••</span></div>
-        <div class="workspace-body">
-          <aside class="workspace-nav" aria-hidden="true"><span class="workspace-artist">Your artist workspace</span><span>Today</span><strong>Missions <span>↗</span></strong><span>Music</span><span>Your team</span><div class="workspace-nav-note">The plan, the people,<br />and the work.<br /><span>All in one place.</span></div></aside>
-          <div class="workspace-main">
-            <div class="mission-breadcrumb">MISSIONS <span>/</span> RELEASE CAMPAIGN</div>
-            <h3>Give the song<br />its next chapter.</h3>
-            <p class="mission-description">Turn the strongest story into a focused week of content.</p>
-            <div class="mission-tabs"><strong>Work</strong><span>Updates</span></div>
-            <div class="mission-step"><span>01</span><strong>Find the story</strong><span class="mission-status">Ready for you</span></div>
-            <div class="mission-task"><span class="task-marker task-marker--done" aria-hidden="true">✓</span><div><strong>Shape three hooks from the song</strong><span>Desk · Draft ready</span></div><span class="task-file">Content brief ↗</span></div>
-            <div class="mission-task mission-task--current"><span class="task-marker" aria-hidden="true"></span><div><strong>Film the personal story</strong><span>Your move · Use the prepared brief</span></div><span aria-hidden="true">↗</span></div>
-            <div class="mission-task"><span class="task-marker" aria-hidden="true"></span><div><strong>Review the cut before it goes live</strong><span>With your team · After filming</span></div></div>
-            <div class="mission-step mission-step--next"><span>02</span><strong>Publish, learn, adjust</strong><span aria-hidden="true">+</span></div>
-          </div>
-        </div>
-      </div>
-      <div class="work-caption"><span class="caption-line" aria-hidden="true"></span><p><strong>Everyone knows their part.</strong> The next action, its owner, and the materials to do it.</p></div>
-    </div>
-    <div class="work-outcomes"><p><span>01</span> A plan with a reason.</p><p><span>02</span> Work with an owner.</p><p><span>03</span> Progress you can see.</p></div>
-  </div>
-</section>
+---
+const scenes = [
+ {id:'angle',name:'Find the angle',quote:'“There’s a story in this song. Let’s give people a way into it.”',title:'A story worth telling.',description:'Start with the meaning of the song, the people it is for, and what you can realistically make.',file:'The creative direction',lines:['Lead with the line that started it.','Film a personal story, not another announcement.','Give each clip one reason to keep watching.'],result:'A direction you can actually use.'},
+ {id:'work',name:'Make the work',quote:'“What exactly do I need to film?”',title:'Less figuring it out. More making it.',description:'The next move comes with the materials to act on it. A brief, a draft, a clear handoff.',file:'Your filming brief',lines:['Open on the first lyric. No long introduction.','Tell the memory behind it in your own words.','Send the cut to your team before publishing.'],result:'Your part is clear. So is everyone else’s.'},
+ {id:'learn',name:'Keep it moving',quote:'“We’ve put it out. What happens next?”',title:'The plan stays alive.',description:'Keep the live links and feedback with the work. Review what happened before deciding what to do again.',file:'The next review',lines:['Bring the published clips back into the plan.','Look at the response, with the context behind it.','Keep, change, or stop the next action.'],result:'A next move that learns from the last.'},
+];
+---
+<section class="work-example" id="the-work" aria-labelledby="work-title"><div class="editorial-wrap">
+ <h2 class="work-title" id="work-title">A next move is good.<br /><span>Making it happen is better.</span></h2>
+ <div class="working-session" data-working-session>
+  <div class="session-top"><span><img src="/hero/ordersounds-logo.png" width="25" height="25" alt="" /> A working session with Desk</span><span class="session-example">An illustrative walkthrough</span></div>
+  <div class="session-nav" role="group" aria-label="Explore the working session">{scenes.map((s,i)=><button type="button" aria-pressed={i===0?'true':'false'} aria-controls={'scene-'+s.id} data-scene-button={s.id}><span>0{i+1}</span>{s.name}<span aria-hidden="true">↗</span></button>)}</div>
+  {scenes.map((s,i)=><div class="session-scene" role="region" aria-label={s.name} id={'scene-'+s.id} data-scene={s.id} hidden={i!==0}>
+   <div class="session-conversation"><p class="session-quote">{s.quote}</p><div class="session-answer"><span class="answer-dot" aria-hidden="true"></span><div><h3>{s.title}</h3><p>{s.description}</p></div></div></div>
+   <div class="session-output"><div class="output-heading"><span>{s.file}</span><span aria-hidden="true">↗</span></div><ol>{s.lines.map((line,n)=><li><span>0{n+1}</span>{line}</li>)}</ol><p class="output-result">{s.result}</p></div>
+  </div>)}
+  <div class="session-bottom"><span>The conversation becomes the work.</span><span>Research. Briefs. Responsibilities. Follow-through.</span></div>
+ </div>
+</div></section>
+<noscript><style>.session-nav{display:none!important}.session-scene[hidden]{display:grid!important}.session-scene+.session-scene{border-top:1px solid #cfc8c0}</style></noscript>
+<script>
+ const root=document.querySelector<HTMLElement>('[data-working-session]');
+ if(root){
+  const buttons=[...root.querySelectorAll<HTMLButtonElement>('[data-scene-button]')];
+  const panels=[...root.querySelectorAll<HTMLElement>('[data-scene]')];
+  buttons.forEach(button=>button.addEventListener('click',()=>{
+   buttons.forEach(item=>item.setAttribute('aria-pressed',String(item===button)));
+   panels.forEach(panel=>{panel.hidden=panel.dataset.scene!==button.dataset.sceneButton;});
+  }));
+ }
+</script>

@@ -33,9 +33,9 @@ Current visual limitations: the procedural vinyl reflection and simple 3D sleeve
 
 ## Homepage continuation
 
-The first three chapters are followed by `WorkExample`, `ServiceIndex`, `SharedWork`, and `HomepageClose`. `HomepageFooter` renders outside the main landmark through a layout slot. The continuation is static Astro HTML with scoped `.home-*` styles in `src/styles/homepage.css`. The only new JavaScript synchronises the service file illustration with native details disclosures. Without JavaScript, the illustration is hidden and the complete service details remain available inline. There are no new dependencies, render loops, or animation libraries.
+The first three chapters are followed by `WorkExample`, `ServiceIndex`, `SharedWork`, and `HomepageClose`. `HomepageFooter` renders outside the main landmark through a layout slot. The continuation uses static Astro HTML and `src/styles/homepage.css`. The only new JavaScript selects one of three example working-session panels. Without JavaScript, all three panels are readable in sequence. Services and FAQs use native details disclosures. The closing record button has pointer hover feedback and respects reduced motion. There are no new dependencies, render loops, or animation libraries.
 
-The mission workspace is an explicitly labelled illustration, not a client screenshot or a live product connection. Services reflect the November Desk operating plans; human work and outside purchases are subject to an agreed scope. Pricing and outcomes are not invented.
+The working session is an explicitly labelled illustration, not a client screenshot or a live product connection. Services reflect the November Desk operating plans; human work and outside purchases are subject to an agreed scope. Pricing and outcomes are not invented. The musician image is generated concept imagery, visibly labelled, and is not presented as a real customer. The optimized 1536×1024 WebP is 226,664 bytes and loads lazily with explicit dimensions.
 
 Set `PUBLIC_SITE_URL` to override the canonical and social URL (default `https://ordersounds.com/`). The page uses the existing sleeve image for its social preview. Contact links use the published `hello@ordersounds.com` address.
 

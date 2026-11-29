@@ -1,49 +1,13 @@
 ---
-const services = [
-  {id:'release',number:'01',title:'Put the release together.',summary:'From the song file to the details that travel with it.',description:'Connect your release timing, credits, assets and collaborators. Turn the moving parts into a plan you can actually follow.',kind:'RELEASE WORKING FILE',artifact:'Everything the song\nneeds to leave home.',items:['Release plan & key dates','Credits, splits & missing details','Assets & handoff checklist'],note:'A clearer handoff. Fewer loose ends.'},
-  {id:'audience',number:'02',title:'Find your way to listeners.',summary:'A direction that fits your music and your resources.',description:'Shape content around the song. Research relevant playlists and press, prepare pitches, and use the response to decide what deserves another push.',kind:'AUDIENCE WORKING FILE',artifact:'A reason to listen.\nA route to the right people.',items:['Content angles & filming briefs','Playlist & press research','Pitches, outreach & follow-through'],note:'Real fit comes before more activity.'},
-  {id:'campaign',number:'03',title:'Give the campaign a home.',summary:'Keep the brief, the budget and the delivery connected.',description:'Coordinate creator work and promotion around an agreed plan. Keep options, approvals, live links and what happened next in view.',kind:'CAMPAIGN WORKING FILE',artifact:'From a good idea\nto work in the world.',items:['Creator concepts & campaign briefs','Options, budgets & approvals','Delivery links & results review'],note:'External purchases are agreed separately.'},
-  {id:'career',number:'04',title:'Keep the whole career moving.',summary:'The work continues between release days.',description:'Bring your goals, catalogue, opportunities and open decisions into the same picture. Give each priority a next step and keep learning as the situation changes.',kind:'CAREER WORKING FILE',artifact:'More than the next\nrelease date.',items:['Career priorities & next moves','Catalogue & opportunity organisation','Team responsibilities & follow-up'],note:'Your context carries forward.'},
+const services=[
+ {name:'The release.',line:'Give the song a proper way into the world.',description:'Timing, credits, splits, assets, collaborators. Bring the moving parts into a release plan with clear responsibilities.',work:['Release planning','Credits & split organisation','Assets & collaborator handoffs']},
+ {name:'The audience.',line:'Find the people who might feel what you made.',description:'Shape a content direction around the music. Research relevant playlists and press, prepare the pitch, and follow the response.',work:['Content direction & briefs','Playlist & press research','Pitches & follow-through']},
+ {name:'The campaign.',line:'Keep the idea connected to its delivery.',description:'Bring creator concepts, promotion options, approvals, budgets and live links into the same working picture.',work:['Creator coordination','Campaign briefs & approvals','Delivery & results review']},
+ {name:'The bigger picture.',line:'Build a career beyond the release calendar.',description:'Keep your goals, catalogue, opportunities and open decisions connected. Give the priority a next step, and the next step an owner.',work:['Career priorities','Catalogue & opportunities','Responsibilities & follow-up']},
 ];
 ---
-<section class="service-index home-section" id="what-desk-does" aria-labelledby="services-title">
-  <div class="home-wrap">
-    <div class="home-section-top"><span class="home-kicker">THE WORK AROUND THE MUSIC</span><span class="home-folio" aria-hidden="true">05 / THE SCOPE</span></div>
-    <div class="service-heading"><h2 id="services-title">For the release.<br />And everything after.</h2><p>Start with what matters now.<br />Keep the rest connected.</p></div>
-    <div class="service-layout">
-      <div class="service-choices">
-        {services.map((service,index)=><details class="service-choice" name="desk-services" open={index===0} data-service={service.id}>
-          <summary><span class="service-number">{service.number}</span><span><strong>{service.title}</strong><span class="service-summary">{service.summary}</span></span><span class="service-plus" aria-hidden="true">+</span></summary>
-          <div class="service-description"><p>{service.description}</p><ul>{service.items.map(item=><li>{item}</li>)}</ul><p class="service-mobile-note">{service.note}</p></div>
-        </details>)}
-      </div>
-      <div class="service-preview" aria-hidden="true">
-        <div class="file-tabs"><span>DESK / WORKING FILES</span><span>↗</span></div>
-        {services.map((service,index)=><div class="service-file" data-file={service.id} hidden={index!==0}>
-          <div class="file-top"><span>{service.kind}</span><span>{service.number}</span></div>
-          <h3>{service.artifact.split('\n').map(line=><span>{line}</span>)}</h3>
-          <div class="file-rule"></div>
-          <ol>{service.items.map((item,i)=><li><span>0{i+1}</span>{item}<span>↗</span></li>)}</ol>
-          <div class="file-bottom"><img src="/hero/ordersounds-logo.png" width="30" height="30" alt="" /><span>{service.note}</span></div>
-        </div>)}
-        <span class="file-caption">Different work. One connected picture.</span>
-      </div>
-    </div>
-    <p class="service-scope-note">Desk helps organise and move the work. Human delivery depends on your agreed service scope; advertising, creators and other outside costs are separate.</p>
-  </div>
-</section>
-<noscript><style>
-  .service-preview{display:none!important}
-  .service-layout{grid-template-columns:1fr!important}
-  .service-description ul,.service-description .service-mobile-note{display:block!important;position:static!important;width:auto!important;height:auto!important;clip-path:none!important;white-space:normal!important;margin-top:18px!important}
-</style></noscript>
-<script>
-  const choices = [...document.querySelectorAll<HTMLDetailsElement>('.service-choice')];
-  const files = [...document.querySelectorAll<HTMLElement>('.service-file')];
-  const selectFile = (id: string | undefined) => {
-    files.forEach(file => { file.hidden = file.dataset.file !== id; });
-  };
-  choices.forEach(choice => choice.addEventListener('toggle', () => {
-    if (choice.open) selectFile(choice.dataset.service);
-  }));
-</script>
+<section class="service-index" id="what-desk-does" aria-labelledby="services-title"><div class="editorial-wrap">
+ <div class="scope-intro"><h2 id="services-title">The music is the start.<br />There’s a world around it.</h2><p>Desk helps you move through it.</p></div>
+ <div class="scope-list">{services.map(s=><details class="scope-item"><summary><h3>{s.name}</h3><span class="scope-teaser">{s.line}</span><span class="scope-arrow" aria-hidden="true">↗</span></summary><div class="scope-body"><p>{s.description}</p><ul>{s.work.map(item=><li>{item}</li>)}</ul></div></details>)}</div>
+ <p class="scope-note">Human delivery follows your agreed plan. Advertising, creators and other outside purchases are agreed separately.</p>
+</div></section>
