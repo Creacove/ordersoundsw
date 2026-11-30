@@ -26,3 +26,6 @@ Verification: build, screenshots at1536x864 and mobile, all3 distinctive artifac
 
 ## Hosted preview
 User requested deployment after review. Deployed verified static build from source3fdada4 to existing Vercel ordersoundsw project as a preview. Deploymentdpl_8EPCR3iwxxiDDyr5bPySHZNWFaXR reachedREADY. Hosted page returned200, rendered Manager examples and switched to press, with no page errors. Project preview protection preserved; a deployment-specific30-day share link was generated for the user. Production domains unchanged. Vercel-generated local state and environment files are ignored.
+
+## Netlify published site
+At the user's explicit request, updated the existing ordersounds-hero-preview site (617fd71a-9633-4f97-b938-a64a5d6fc473) using the verified static build. Deploy6b0d1e059e31bd11c1f1d7b4 is ready and published at https://ordersounds-hero-preview.netlify.app/ . Previous published deploy6ac9f127c15e4a4381655540 remains available for rollback. Verified main URL returnsHTTP200, current Manager demo renders, press selection works, no page errors. This Netlify site is the user's requested published review destination; ordersounds.com and Desk application were not changed.
