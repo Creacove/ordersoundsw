@@ -3,3 +3,5 @@ dist/
 .astro/
 .hero-assets/
 output/
+.vercel
+.env*

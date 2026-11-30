@@ -23,3 +23,6 @@ Verification: build, screenshots at1536x864 and mobile, all3 distinctive artifac
 - Question/reply/work copy checked below baseline budgets; optional deeper filming detail excluded. Fictional asset provenance recorded in public/editorial/README.md.
 - No first-three-chapter source changes in this pass; no claim of new photographic parity certification. Chromium validation only; physical-device and Safari/Firefox checks not performed.
 - No live-domain deployment.
+
+## Hosted preview
+User requested deployment after review. Deployed verified static build from source3fdada4 to existing Vercel ordersoundsw project as a preview. Deploymentdpl_8EPCR3iwxxiDDyr5bPySHZNWFaXR reachedREADY. Hosted page returned200, rendered Manager examples and switched to press, with no page errors. Project preview protection preserved; a deployment-specific30-day share link was generated for the user. Production domains unchanged. Vercel-generated local state and environment files are ignored.
