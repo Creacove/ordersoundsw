@@ -14,3 +14,7 @@ Priority order:
 Do not add lower homepage sections until the hero passes parity QA.
 Do not replace the art direction with generic SaaS styling.
 Do not stop at a first approximation: render, capture, compare, tune, repeat.
+
+## Standing homepage baseline
+
+Before any subsequent homepage copy, layout or interaction change, read `docs/DESK_PRODUCT_AND_HOMEPAGE_BASELINE.md`. This captures the user's accumulated requirements and source research. New feedback adds to it unless the user explicitly changes a decision. A filming example sets the specificity standard; it must not narrow Desk's proposition or replace three distinct management demonstrations. Preserve approved opening work, represent both software Manager and human services through Desk, show useful work before explanation, and enforce the visible-copy budgets. Record what a change preserves and replaces before implementation. Dated pass reports are history, not replacement briefs.
