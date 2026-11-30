@@ -24,3 +24,9 @@ User requested a full visual and functional pass, including the first three chap
 
 ## Limitations
 This pass improves composition and reading continuity. It does not claim photographic hero parity or create replacement designs for the linked former-site pages. They remain existing destinations.
+
+## Publication
+- Source: f80b060, pushed to codex/homepage-completion.
+- Existing Netlify site updated: https://ordersounds-hero-preview.netlify.app/
+- Deploy 6b0d258fa42597279ab04ae7: ready, published 2026-11-30 07:28 UTC.
+- Public URL checked: new context section, mobile menu, ten footer destinations, no skip prompt, no horizontal overflow, and no broken loaded images.
