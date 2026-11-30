@@ -126,7 +126,6 @@ function Record() {
       syncAccessibility();
       const button = objectStage.querySelector('[data-turn]');
       const turn = () => {
-        handoffTween?.kill();
         if (motion.matches) {
           timeline.seek(timeline.time() < 3.55 ? 8 : 0);
           update(); syncAccessibility();
@@ -165,23 +164,7 @@ function Record() {
           return { left: Math.min(...points.map(p => p.x)), right: Math.max(...points.map(p => p.x)), top: Math.min(...points.map(p => p.y)), bottom: Math.max(...points.map(p => p.y)) };
         },
       };
-      let handoffTween = null;
-      const orientSleeve = (angle, z) => {
-        timeline.pause();
-        handoffTween?.kill();
-        handoffTween = gsap.timeline({ onUpdate: update })
-          .to(sleeve.current.rotation, { y: angle, duration: .62, ease: 'power3.inOut' }, 0)
-          .to(disc.current.position, { z, duration: .62, ease: 'power3.inOut' }, 0)
-          .to(contactShadow, { x: angle === 0 ? 0 : 36, duration: .62, ease: 'power3.inOut' }, 0);
-      };
       let savedTime = timeline.time();
-      const returnFront = () => { savedTime = timeline.time(); orientSleeve(0, -.10); };
-      const returnBack = () => {
-        handoffTween?.kill();
-        timeline.seek(savedTime).pause();
-        update();
-        syncAccessibility();
-      };
       let handoffActive=false, handoffAngle=0, handoffWasPlaying=false;
       const scrubHandoff = event => {
         const progress=event.detail.progress;
@@ -190,7 +173,7 @@ function Record() {
             savedTime=timeline.time();handoffAngle=sleeve.current.rotation.y;
             handoffWasPlaying=timeline.isActive();handoffActive=true;
           }
-          timeline.pause();handoffTween?.kill();
+          timeline.pause();
           const eased=gsap.parseEase('power2.inOut')(progress);
           sleeve.current.rotation.y=handoffAngle*(1-eased);
           disc.current.position.z=-.10;
@@ -205,23 +188,15 @@ function Record() {
       hero.addEventListener('desk:handoff',scrubHandoff);
       scrubHandoff({detail:{progress:Number(hero.dataset.handoffProgress||0)}});
       const motionChange = () => {
-        handoffTween?.kill();
         timeline.pause().seek(timeline.time() >= 3.14 ? 8 : 0);
         update(); syncAccessibility();
       };
       motion.addEventListener('change', motionChange);
-      hero.addEventListener('desk:return-front', returnFront);
-      hero.addEventListener('desk:return-back', returnBack);
-      if (hero.dataset.handoff === 'front') returnFront();
-      else if (hero.dataset.handoff === 'back') returnBack();
       cleanupButton = () => {
         introBridge.remove();
         button.removeEventListener('click', turn);
-        hero.removeEventListener('desk:return-front', returnFront);
         hero.removeEventListener('desk:handoff',scrubHandoff);
-        hero.removeEventListener('desk:return-back', returnBack);
         motion.removeEventListener('change', motionChange);
-        handoffTween?.kill();
       };
       invalidate();
     };

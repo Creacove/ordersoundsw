@@ -68,15 +68,9 @@ export function setupSectionThree(bundle:{left:number;top:number;width:number}){
   .fromTo(find('.s3-decision'),{y:25,opacity:0},{
     opacity:1,y:0,duration:.48,ease:'power3.out'
    },1.38)
-  .fromTo(find('.s3-decision strong'),{y:8,opacity:0},{
-    y:0,opacity:1,duration:.32
-   },1.50)
   .fromTo(find('.s3-action'),{y:40,opacity:0},{
     opacity:1,y:0,duration:.40,ease:'power3.out'
    },1.82)
-  .fromTo(find('.s3-action strong'),{y:6,opacity:0},{
-    y:0,opacity:1,duration:.28
-   },1.94)
   .to({}, {duration:.08},2.20);
 
  void load();
