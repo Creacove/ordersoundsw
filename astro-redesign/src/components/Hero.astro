@@ -2,7 +2,7 @@
 import HeroScene from './HeroScene.jsx';
 const deskUrl = import.meta.env.PUBLIC_DESK_URL || 'https://desk.ordersounds.com/';
 ---
-<section class="hero" data-hero>
+<section class="hero" id="top" data-hero>
   <div class="studio" aria-hidden="true"><div class="studio__light"></div><div class="studio__floor"></div><div class="studio__leaves"></div></div>
 
   <header class="hero__nav">
@@ -11,6 +11,8 @@ const deskUrl = import.meta.env.PUBLIC_DESK_URL || 'https://desk.ordersounds.com
       <span class="brand__divider"></span>
       <span class="brand__desk">Desk</span>
     </a>
+    <nav class="desktop-navigation" aria-label="Main navigation"><a href="#the-work">Desk in action</a><a href="https://ordersounds.com/how-it-works/">How it works</a><a href="https://ordersounds.com/for-teams/">For teams</a><a href="https://ordersounds.com/pricing/">Pricing</a><a class="nav-enter" href={deskUrl}>Enter Desk <span aria-hidden="true">↗</span></a></nav>
+    <details class="mobile-navigation"><summary>Menu <span aria-hidden="true">+</span></summary><nav aria-label="Mobile navigation"><a href="#the-work">Desk in action</a><a href="https://ordersounds.com/how-it-works/">How it works</a><a href="https://ordersounds.com/for-teams/">For teams</a><a href="https://ordersounds.com/pricing/">Pricing</a><a href={deskUrl}>Enter Desk ↗</a></nav></details>
   </header>
 
   <div class="hero__copy" data-hero-copy>
@@ -34,3 +36,9 @@ const deskUrl = import.meta.env.PUBLIC_DESK_URL || 'https://desk.ordersounds.com
   </div>
   <button type="button" class="turn-control" data-turn aria-label="Turn the record sleeve">Turn sleeve <span aria-hidden="true">↻</span></button>
 </section>
+
+<script>
+ const menu=document.querySelector<HTMLDetailsElement>('.mobile-navigation');
+ menu?.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{menu.open=false;}));
+ document.addEventListener('keydown',event=>{if(event.key==='Escape'&&menu?.open){menu.open=false;menu.querySelector('summary')?.focus();}});
+</script>

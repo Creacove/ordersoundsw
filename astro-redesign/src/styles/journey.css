@@ -1,8 +1,8 @@
-.hero-journey{position:relative;isolation:isolate}
+.hero-journey{position:relative;isolation:isolate;overflow-anchor:none}
 .chapter{position:relative;min-height:100svh;overflow:hidden}
 .chapter--hero{background:#f2ebe2}
-.chapter--work{background:#e7d5ca;min-height:130svh}
-.chapter--signals{background:#eee9ec;min-height:150svh}
+.chapter--work{background:#e7d5ca;min-height:110svh}
+.chapter--signals{background:#eee9ec;min-height:120svh}
 .chapter>.hero,.chapter>.section-two,.chapter>.section-three{position:relative;min-height:100svh;height:100svh;visibility:visible;z-index:auto;pointer-events:none;background:none}
 .chapter a,.chapter button{pointer-events:auto}
 .chapter .hero__copy,.chapter .section-two__copy,.chapter .section-three__copy{z-index:20}
@@ -36,7 +36,7 @@
 .next-act a{display:inline-flex;align-items:center;gap:16px;padding:18px 24px;border-radius:100px;background:#f6f0eb;color:#1d1922;text-decoration:none;font-weight:550}
 .next-act a:focus-visible{outline-color:#e4c7ff}
 @media(max-width:1000px){
- .chapter--work{min-height:125svh}.chapter--signals{min-height:145svh}
+ .chapter--work{min-height:105svh}.chapter--signals{min-height:115svh}
  .world--music::before{width:145vw;right:-54%;top:-10%}
  .world--work::before{width:145vw;right:-65%;top:-8%}
  .world--focus::before{width:160vw;right:-76%;top:-9%}
@@ -45,13 +45,12 @@
 }
 @media(max-width:600px){
  .chapter--hero .hero{min-height:100svh;height:100svh}
- .chapter--work{min-height:120svh}.chapter--signals{min-height:140svh}
+ .chapter--work{min-height:100svh}.chapter--signals{min-height:110svh}
  .world--work::after{width:150%;left:-60%;bottom:-13%}
  .object-stage .section-two__stage{top:50%;height:48%}
  .object-stage .s3-stage{top:36%;height:57%}
  .chapter--work .section-two__copy{top:4%}
  .chapter--signals .section-three__copy{top:7%}
- .chapter--work .section-two__copy,.chapter--signals .section-three__copy{mask-image:linear-gradient(to bottom,#000 calc(var(--reading-edge,100vh) - 12px),transparent var(--reading-edge,100vh))}
  .next-act{padding:12svh 7%;min-height:100svh}.next-act__orbit{width:145vw;right:-95%;top:-6%}
 }
 @media(prefers-reduced-motion:reduce){
@@ -62,4 +61,9 @@
  .hero-journey[data-act="signals"] .object-stage .s3-stage{display:block}
  .object-stage .s3-paper:not(.s3-action) .s3-paper-copy{opacity:1}
  .chapter .studio{display:none}
+}
+
+@media(max-width:600px){
+ .chapter{overflow:clip}
+ .chapter--work .section-two__copy,.chapter--signals .section-three__copy{position:sticky;top:6svh;left:auto;margin-left:7%;padding-top:0}
 }

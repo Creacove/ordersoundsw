@@ -114,7 +114,7 @@ export function setupSectionThree(bundle:{left:number;top:number;width:number}){
 
  const physicalTrigger=ScrollTrigger.create({
   trigger:chapter,
-  start:'top 20%',
+  start:innerWidth <= 600 ? 'top 65%' : 'top 20%',
   onEnter:playPhysical,
   // Rebind while Section 3 still owns the viewport. The completed stack then
   // crosses back into Section 2 instead of loose signals leaking upstream.

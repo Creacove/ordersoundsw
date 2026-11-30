@@ -1,6 +1,6 @@
 ---
 const signals = [
- {id:'timing',label:'THE RECORD',logos:[['spotify','Spotify'],['applemusic','Apple Music']],lines:['Current single is out','Two artist profiles','Old song in bio link'],details:[],footer:'ILLUSTRATIVE EXAMPLE'},
+ {id:'timing',label:'THE RECORD',logos:[['spotify','Spotify'],['applemusic','Apple Music']],lines:['Current single is out','Two artist profiles','Old song in bio link'],details:[],footer:'RELEASE CONTEXT'},
  {id:'content',label:'THE LISTENER JOURNEY',logos:[['tiktok','TikTok'],['instagram','Instagram']],lines:['New single in post.','Old song in bio.'],details:['Attention ≠ listening','Check the route first'],footer:'A PROBLEM TO VERIFY'},
  {id:'budget',label:'THE CONSTRAINT',logos:[],lines:['Spend on hold','Fix the route','Then review'],details:[],footer:'REPAIR BEFORE REACH'},
 ];
@@ -9,7 +9,7 @@ const signals = [
  <div class="section-three__copy">
   <span class="s3-eyebrow">DESK</span>
   <h2 id="section-three-title"><span class="copy-mask"><span class="s3-line">All your signals.</span></span><span class="copy-mask"><span class="s3-line">One next move.</span></span></h2>
-  <p>Your music, the evidence you share, and what’s happening around you. Desk connects the context to a decision you can act on.</p>
+  <p>See what needs attention. Know what to do next.</p>
  </div>
  <div class="s3-stage">
   <div class="s3-stack"><img data-src="/section3/stack-unbound.webp" width="1448" height="1086" alt="" /></div>
@@ -17,7 +17,7 @@ const signals = [
   {signals.map(({id,label,logos,lines,details,footer})=><div class={`s3-paper s3-${id}`}><img data-src={`/section3/signal-${id}.webp`} width="1448" height="1086" alt="" /><div class="s3-paper-copy s3-signal-copy"><span class="s3-signal-label">{label}</span>{logos.length>0 && <div class="s3-platforms">{logos.map(([slug,name])=><img src={`/section3/logos/${slug}.svg`} width="16" height="16" alt={name} title={name} />)}</div>}<strong>{lines.map(line=><span>{line}</span>)}</strong>{details.length>0 && <p class="s3-metrics">{details.map(line=><span>{line}</span>)}</p>}<span class="s3-signal-footer">{footer}</span></div></div>)}
   <img class="s3-lens" data-src="/section3/optical-lens.webp" width="1448" height="1086" alt="" />
   <div class="s3-decision"><span>THE RECOMMENDATION</span><strong>Fix the path<br />to the song.</strong><p>Check the link before buying reach.</p></div>
-  <div class="s3-paper s3-action"><img data-src="/section3/action-slip.webp" width="1448" height="1086" alt="" /><div class="s3-paper-copy"><span>YOUR NEXT MOVE · EXAMPLE</span><strong>Approve the new<br />song link.</strong><p>Then the team checks the route.</p></div></div>
+  <div class="s3-paper s3-action"><img data-src="/section3/action-slip.webp" width="1448" height="1086" alt="" /><div class="s3-paper-copy"><span>YOUR NEXT MOVE</span><strong>Approve the new<br />song link.</strong><p>Then the team checks the route.</p></div></div>
  </div>
 </section>
 <style is:global>

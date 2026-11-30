@@ -144,8 +144,8 @@ a:focus-visible,button:focus-visible{outline:3px solid #8055b7;outline-offset:5p
 @media(max-width:600px){
  .hero__copy{left:5%;width:90%;text-align:center}
  .hero__copy h1,.hero h2.hero__bridge,.hero__support{left:0;width:100%}
- .hero h2.hero__bridge{left:50%;width:min(100%,320px);translate:-50% 0}
- .hero__support{left:50%;width:250px;max-width:250px;translate:-50% 0}
+ .hero h2.hero__bridge{left:0;right:0;width:min(100%,320px);margin-inline:auto;translate:none}
+ .hero__support{left:0;right:0;width:250px;max-width:250px;margin-inline:auto!important;translate:none}
  .hero__copy>.primary-cta{left:50%;translate:-50% 0}
  .desktop-only{display:none}
  .hero__standin-sleeve{left:6%;top:7%;height:93%}
@@ -165,3 +165,6 @@ a:focus-visible,button:focus-visible{outline:3px solid #8055b7;outline-offset:5p
 .hero:not([data-ready="true"]) .hero-canvas{visibility:hidden}
 .hero__stage:not([data-ready="true"]) .hero-canvas{visibility:hidden}
 .hero__stage[data-ready="true"] .hero__standin{opacity:0;visibility:hidden}
+
+/* Animated physical objects must not become browser scroll anchors. */
+html{overflow-anchor:none}
