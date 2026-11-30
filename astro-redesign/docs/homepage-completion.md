@@ -1,5 +1,13 @@
 # Homepage continuation · second art direction
 
+## Desk in action · 30 November
+
+This revision supersedes the working-file presentation described below. The section now presents three contextual conversations inside a Desk app preview: a next-release decision, a constrained filming direction, and a growing chorus clip. Each has an artist question, a considered Desk response and a native expandable piece of work. These are authored product demonstrations, not client transcripts or a live app connection. The preview links to Desk and uses the existing logo, warm surfaces and restrained purple question bubble. Selection is immediate and keyboard accessible; all conversations remain available without JavaScript.
+
+The footer now uses a compact brand signature and useful navigation. The generated musician image remains fictional editorial imagery; provenance is recorded here rather than shown as production-page annotation. It is not a client testimonial.
+
+Verification: production build passes with the existing HeroScene bundle warning. Screenshots of desktop, expanded creative direction and mobile were reviewed (homepage-review/v5-*). Widths 320, 390, 768, 1024 and 1536px have no horizontal overflow or clipped section headings. Keyboard selection and native attachment expansion pass. A JavaScript-disabled, reduced-motion production context exposes all three conversations and supports attachment expansion without overflow. No new dependency or continuous animation was added. No live deployment was performed.
+
 ## Whole-page product and motion pass · 29 November
 
 This section supersedes the earlier statement that the first three chapters are unchanged. The user expanded QA to the entire page and requested stronger buyer evidence.
@@ -46,7 +54,7 @@ Content is grounded in the Desk repository's November artist-service operating p
 
 ## Image provenance
 
-`public/editorial/artist-at-work.webp` is generated fictional concept imagery, not a real client or testimonial. Generated with the built-in image tool for this design: a Black musician at an upright piano in a warm sunlit recording room, no text or logos. The page labels it Concept imagery. Original generation is retained in the task's generated_images folder; the project asset was encoded with sharp to WebP at quality 88. Dimensions: 1536×1024. File: 226,664 bytes. Lazy-loaded, asynchronous decode, explicit width/height.
+`public/editorial/artist-at-work.webp` is generated fictional concept imagery, not a real client or testimonial. Generated with the built-in image tool for this design: a Black musician at an upright piano in a warm sunlit recording room, no text or logos. Its fictional editorial provenance is recorded here; it is not presented as a customer or testimonial. Original generation is retained in the task's generated_images folder; the project asset was encoded with sharp to WebP at quality 88. Dimensions: 1536×1024. File: 226,664 bytes. Lazy-loaded, asynchronous decode, explicit width/height.
 
 ## Verification of this revision
 
