@@ -1,6 +1,8 @@
 # OrderSounds Astro marketing redesign
 
-Standalone Astro + React Three Fiber hero for the new OrderSounds marketing site.
+Standalone Astro + React Three Fiber marketing redesign.
+
+Standing brief: read `docs/DESK_PRODUCT_AND_HOMEPAGE_BASELINE.md` before further homepage changes. It preserves the original Manager proposition, the human service offer, capability breadth and the accumulated design requirements. The current continuation remains a draft; historical pass notes do not establish final acceptance.
 
 ## Start
 Read `../WORK_START_HERE.md` and `CODEX_HANDOFF.md`.
@@ -33,9 +35,13 @@ Current visual limitations: the procedural vinyl reflection and simple 3D sleeve
 
 ## Homepage continuation
 
-The first three chapters are followed by `WorkExample`, `ServiceIndex`, `SharedWork`, and `HomepageClose`. `HomepageFooter` renders outside the main landmark through a layout slot. The continuation uses static Astro HTML and `src/styles/homepage.css`. The only new JavaScript selects one of three example working-session panels. Without JavaScript, all three panels are readable in sequence. Services and FAQs use native details disclosures. The closing record button has pointer hover feedback and respects reduced motion. There are no new dependencies, render loops, or animation libraries.
+The first three chapters are followed by `WorkExample`, `ServiceIndex`, `SharedWork`, and `HomepageClose`. `HomepageFooter` renders outside the main landmark. The continuation uses static Astro HTML, `src/styles/homepage.css`, and native progressive motion in `ContinuationMotion`. No dependencies were added.
 
-The app preview demonstrates three contextual conversations: a release decision, creative direction within filming constraints, and developing interest around a chorus. Each artist question receives a Desk response and an expandable piece of work. These are authored demonstrations, not client transcripts or a live product connection. Services reflect the November Desk operating plans; human work and outside purchases are subject to an agreed scope. Pricing and outcomes are not invented. The musician image is generated fictional editorial imagery, not a customer testimonial. The optimized 1536×1024 WebP is 226,664 bytes and loads lazily with explicit dimensions.
+The Manager demonstration shows three distinct artist situations: choosing the next release, filming a meaningful creative idea with limited resources, and preparing a professional press handoff. Each has a short artist question, a concise Manager response and immediately visible work. Three separate Astro artifact components keep release, creative and press content independent. This is authored fictional demonstration material, not client transcripts or a live app connection. Without JavaScript all three examples are available in sequence. Native one-time entrances and pointer-triggered artifact transitions respect reduced motion; keyboard selection is immediate. A shared desktop grid reserves the working surface across selections.
+
+Desk is the original software operating manager. OrderSounds offers agreed human management through Desk. The two paths are shown together without presenting services as the replacement product. The photograph and filming frames depict fictional musicians, not customers or testimonials. The contact-sheet WebP is 1536×1024 and 97,848 bytes; the new original release-art diptych is 1774×887 and 90,360 bytes. Images load lazily with explicit dimensions.
+
+See `docs/2026-11-30-buyer-view-change-map.md` for the current implementation and QA, and the standing baseline for research from Desk PRs25–44 and actual product code.
 
 Set `PUBLIC_SITE_URL` to override the canonical and social URL (default `https://ordersounds.com/`). The page uses the existing sleeve image for its social preview. Contact links use the published `hello@ordersounds.com` address.
 

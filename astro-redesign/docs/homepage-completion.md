@@ -1,6 +1,20 @@
-# Homepage continuation · second art direction
+# Homepage continuation · historical pass reports
 
-## Desk in action · 30 November
+Current standing brief: `DESK_PRODUCT_AND_HOMEPAGE_BASELINE.md`. These dated reports record work and checks, not final design acceptance. The one-thread video demonstration was rejected as insufficient product breadth.
+
+## Buyer-view implementation · 30 November
+
+The current implementation follows the standing baseline with three distinct questions and visible work: a release sequence, a photographic filming brief and a private press-package introduction. It replaces the rejected one-video thread. Copy is concise and artist-facing; the two routes explain direct Manager use and human delivery through Desk. The opening three chapters are unchanged in this pass. See 2026-11-30-buyer-view-change-map.md for current verification. All following reports are historical.
+
+## Earlier Manager continuity and unified continuation · 30 November
+
+This pass supersedes the previous three-conversation preview. Research read the full bodies of Desk PRs25–44 and the original Manager contracts. The previous preview still treated Desk as a source of advice. The current demonstration follows one task through exact execution, changed circumstances and follow-through, with the brief open immediately. Service positioning preserves the original software manager alongside human managed delivery through Desk.
+
+Design changes: new illustrated filming contact sheet, one warm material/type system, simpler two-path service section, shorter photographic interlude, ivory closing action, and shared one-time motion. The old app sidebar, large service accordions, cutout photo heading and circular lavender finale were removed. Unused styles from earlier directions were replaced rather than layered further.
+
+Verification: production build passes; existing HeroScene 911.40kB/247.73kB gzip warning remains. Widths320/390/768/1024/1536 have no horizontal overflow or clipped continuation headings. Mouse stage selection, keyboard selection, details and no-JavaScript fallback pass. Browser confirmed650ms workspace entrance and240ms pointer stage transition; reduced motion creates zero stage animations. Fresh production session emitted no page errors; visible demo images loaded. Desktop/workspace/mobile/human/closing screenshots captured and reviewed in homepage-review/v6-*. Fictional image provenance is recorded in public/editorial/README.md. No production deployment.
+
+## Earlier Desk in action pass · 30 November
 
 This revision supersedes the working-file presentation described below. The section now presents three contextual conversations inside a Desk app preview: a next-release decision, a constrained filming direction, and a growing chorus clip. Each has an artist question, a considered Desk response and a native expandable piece of work. These are authored product demonstrations, not client transcripts or a live app connection. The preview links to Desk and uses the existing logo, warm surfaces and restrained purple question bubble. Selection is immediate and keyboard accessible; all conversations remain available without JavaScript.
 

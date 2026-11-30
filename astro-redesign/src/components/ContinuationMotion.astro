@@ -1,0 +1,26 @@
+<script>
+ // Content remains visible without JavaScript or animation support.
+ const preference=matchMedia('(prefers-reduced-motion: reduce)');
+ const running=new Set<Animation>();
+ const seen=new WeakSet<Element>();
+ const observer=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+   if(!entry.isIntersecting||seen.has(entry.target))return;
+   seen.add(entry.target);observer.unobserve(entry.target);
+   if(preference.matches)return;
+   const sheet=entry.target.classList.contains('manager-workspace');
+   const animation=entry.target.animate([
+    {opacity:0,transform:sheet?'translateY(35px) rotate(.6deg)':'translateY(24px)'},
+    {opacity:1,transform:'translateY(0) rotate(0deg)'}
+   ],{duration:sheet?650:500,easing:'cubic-bezier(.23,1,.32,1)'});
+   running.add(animation);animation.finished.catch(()=>{}).finally(()=>running.delete(animation));
+   const photo=entry.target.querySelector('img');
+   if(photo&&entry.target.classList.contains('artist-interlude-image')){
+    const pan=photo.animate([{transform:'scale(1.035)'},{transform:'scale(1)'}],{duration:1100,easing:'cubic-bezier(.23,1,.32,1)'});
+    running.add(pan);pan.finished.catch(()=>{}).finally(()=>running.delete(pan));
+   }
+  });
+ },{threshold:.08});
+ document.querySelectorAll<HTMLElement>('[data-reveal]').forEach(element=>observer.observe(element));
+ preference.addEventListener('change',()=>{if(preference.matches)running.forEach(animation=>animation.cancel());});
+</script>

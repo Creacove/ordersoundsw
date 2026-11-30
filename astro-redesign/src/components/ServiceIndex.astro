@@ -1,13 +1,10 @@
 ---
-const services=[
- {name:'Ready to release?',line:'A date is set. One missing approval can still hold it up.',description:'Keep the master, artwork, metadata, credits and splits with the song. Turn missing inputs into specific requests, and give the person delivering the release a reviewed package.',work:['Desk: song record, files & open approvals','Artist and collaborators: confirm the details','Delivery owner: submit & attach the receipt']},
- {name:'What should I film?',line:'A content direction should survive the moment you pick up a camera.',description:'Work from the meaning of the recording and the artist’s actual resources. A useful treatment specifies the scene, setup, shots, audio cue, edit and review handoff—not just a theme.',work:['Preparation: treatment & filming instructions','Artist: capture the agreed takes','Reviewer: exact changes, then final approval']},
- {name:'Where should we spend?',line:'A quote is not a reason to buy.',description:'Compare audience fit, deliverables, available evidence, rights and cost before a paid choice. On a managed plan, the team qualifies options and follows through on agreed purchases. Sometimes the next move is to fix the basics first.',work:['Research: relevant routes & reasons to reject','Artist: approve the exact purchase','Team: track delivery and review the evidence']},
- {name:'Who has the next move?',line:'The manager shouldn’t have to reconstruct the plan from a group chat.',description:'Keep each mission’s files, responsibilities, decisions and results together. See whether the work needs the artist, a collaborator, a reviewer or a missing input—and what happens after that handoff.',work:['One current owner for each action','Materials and review beside the work','Result, decision and next step kept in context']},
-];
+const deskUrl=import.meta.env.PUBLIC_DESK_URL||'https://desk.ordersounds.com/';
 ---
-<section class="service-index" id="what-desk-does" aria-labelledby="services-title"><div class="editorial-wrap">
- <div class="scope-intro"><h2 id="services-title">The music is the start.<br />There’s a world around it.</h2><p>Desk helps you move through it.</p></div>
- <div class="scope-list">{services.map(s=><details class="scope-item"><summary><h3>{s.name}</h3><span class="scope-teaser">{s.line}</span><span class="scope-arrow" aria-hidden="true">↗</span></summary><div class="scope-body"><p>{s.description}</p><ul>{s.work.map(item=><li>{item}</li>)}</ul></div></details>)}</div>
- <p class="scope-note">Human delivery follows your agreed plan. Advertising, creators and other outside purchases are agreed separately.</p>
+<section class="working-together" id="what-desk-does" aria-labelledby="working-title"><div class="editorial-wrap">
+ <div class="working-heading" data-reveal><h2 id="working-title">Use Desk.<br />Or put us on it.</h2><p>You don’t have to carry<br />every part of the career.</p></div>
+ <div class="working-paths">
+  <article class="working-path" data-reveal><span class="working-path-mark" aria-hidden="true">↗</span><h3>Your manager,<br />in Desk.</h3><p>Bring the music and what’s happening. Your manager works out the direction, prepares the work and keeps you on top of the next move.</p><a class="editorial-link" href={deskUrl}>Enter Desk <span aria-hidden="true">↗</span></a></article>
+  <article class="working-path" data-reveal><span class="working-path-mark" aria-hidden="true">↗</span><h3>Our team,<br />on the job.</h3><p>Want us to take more off your hands? We manage the agreed work through Desk. You stay close to the music and the decisions that need you.</p><a class="editorial-link" href="mailto:hello@ordersounds.com?subject=Let%E2%80%99s%20talk%20about%20my%20music">Talk to our team <span aria-hidden="true">↗</span></a></article>
+ </div>
 </div></section>

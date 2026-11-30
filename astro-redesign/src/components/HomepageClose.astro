@@ -1,11 +1,15 @@
 ---
-const deskUrl=import.meta.env.PUBLIC_DESK_URL||'https://desk.ordersounds.com/';
-const questions=[
- ['Do I need to be releasing a song?', 'Start with what needs attention: your catalogue, content, opportunities, priorities or unfinished work. Desk keeps the career in view between releases too.'],
- ['Can my manager and team use Desk?', 'Yes. Keep the plan, responsibilities, materials and progress in a shared place, with each person’s judgment and creative role intact.'],
- ['What does a managed plan include?', 'Agreed human work from OrderSounds alongside Desk. We confirm the work, the people responsible and the service period with you before starting. Outside purchases are separate unless your agreement includes them.'],
- ['Can you guarantee streams or placements?', 'No. We can commit to the agreed work: research, preparation, coordination and follow-through. Playlist decisions and audience response cannot be guaranteed.'],
+const deskUrl = import.meta.env.PUBLIC_DESK_URL || 'https://desk.ordersounds.com/';
+const questions = [
+ ['Who will I be working with?', 'Desk’s manager is AI-powered software that works with your music and context. A managed plan adds people from OrderSounds who take responsibility for the work we agree with you.'],
+ ['Do I need to know what to ask?', 'Start with what’s happening. A song, a deadline, something you’re stuck on. Your manager helps work out the next move and stays with it as things change.'],
+ ['Can I keep my existing team?', 'Yes. Keep the people you trust. We’ll help you find the right Desk setup for how you already work together.'],
+ ['What does working with OrderSounds include?', 'We agree the work, who’s handling it and the service period before starting. Advertising, creators and other outside purchases are agreed separately.'],
 ];
 ---
-<section class="home-faq" id="questions" aria-labelledby="faq-title"><div class="editorial-wrap faq-layout"><div><h2 id="faq-title">Good questions.</h2><a class="editorial-link" href="mailto:hello@ordersounds.com">Ask us yours <span aria-hidden="true">↗</span></a></div><div class="faq-list">{questions.map(([q,a])=><details><summary>{q}<span aria-hidden="true">+</span></summary><p>{a}</p></details>)}</div></div></section>
-<section class="home-finale" aria-labelledby="finale-title"><div class="editorial-wrap"><div class="finale-preamble"><p>The song. The idea. The thing you’re stuck on.<br />Bring it into Desk.</p><a class="editorial-link" href="mailto:hello@ordersounds.com?subject=Managed%20plan%20for%20my%20music">Discuss a managed plan <span aria-hidden="true">↗</span></a></div><a class="finale-invitation" href={deskUrl}><h2 id="finale-title">Your next<br /><span>chapter.</span></h2><span class="finale-disc"><span class="finale-enter">Enter Desk</span><span class="finale-arrow" aria-hidden="true">↗</span></span></a></div></section>
+<section class="home-faq" id="questions" aria-labelledby="faq-title">
+ <div class="editorial-wrap faq-layout"><div data-reveal><h2 id="faq-title">Good questions.</h2><a class="editorial-link" href="mailto:hello@ordersounds.com">Ask us yours <span aria-hidden="true">↗</span></a></div><div class="faq-list" data-reveal>{questions.map(([q,a]) => <details><summary>{q}<span aria-hidden="true">+</span></summary><p>{a}</p></details>)}</div></div>
+</section>
+<section class="desk-invitation" aria-labelledby="invitation-title">
+ <div class="editorial-wrap" data-reveal><h2 id="invitation-title">Make the music.<br /><span>We’ll keep it moving.</span></h2><div class="desk-invitation-actions"><a class="desk-invitation-primary" href={deskUrl}>Enter Desk <span aria-hidden="true">↗</span></a><a class="editorial-link" href="mailto:hello@ordersounds.com?subject=Let%E2%80%99s%20talk%20about%20my%20music">Talk to our team <span aria-hidden="true">↗</span></a></div></div>
+</section>

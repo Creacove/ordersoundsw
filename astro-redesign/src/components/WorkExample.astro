@@ -1,36 +1,45 @@
 ---
-const conversations=[
- {id:'direction',label:'The next release',topic:'Release strategy',question:'My last single is still bringing in listeners, but I have a stronger song ready. Do I release it now or keep pushing this one?',lead:'Give the next song a job before giving it a date.',answer:['A new release doesn’t have to close the previous campaign. The question is whether it gives those new listeners another reason to choose you.','I’d look at where the current song’s listeners are coming from, whether they’re returning, and how the unreleased song extends the story. If the current record is building a real audience, we can use that attention as a bridge. If it’s mostly a short-lived spike, we need to understand what connected before repeating the rollout.'],recommendation:'Let’s put the two songs side by side and choose the sequence. Then we can line up the creative, delivery and promotion around that decision.',artifact:'Next-release direction',detailTitle:'Two songs. One connected campaign.',details:[['Current single','Keep the strongest audience-facing idea alive. Give new listeners a clear route into the rest of your music.'],['Next record','Agree the role it plays: deepen the same world, reveal another side, or deliberately signal a change.'],['Release decision','Review the music, returning-listener evidence, delivery readiness and available team capacity together before locking the date.']],followup:'Compare the two releases'},
- {id:'creative',label:'The creative direction',topic:'Creative direction',question:'The song is about missing someone without wanting them back. I have one room, an evening to film, and I hate talking to camera. What do we make?',lead:'Let the room tell the story you don’t want to explain.',answer:['I’d build this around the traces someone leaves behind. No speech to camera. No literal breakup scene.','Start with you making two cups out of habit. Notice the second one. Leave it untouched. As the chorus comes in, hold a direct, unpolished performance in the same room. The feeling is that your life has moved on before your habits have.'],recommendation:'Shoot one complete performance and three quiet details in the same light. That gives us a lead film and shorter cuts that belong to the same world.',artifact:'After the habit',detailTitle:'One room. Four shots. A whole direction.',details:[['The opening','Close on two cups. Your hand pauses over the second. Let the pause land before the first vocal; keep the setup free of explanatory text.'],['The performance','One locked vertical frame, window light, the untouched cup still in shot. Perform the chorus twice: one restrained take, one with more movement.'],['The edit','Cut from the pause into the performance on the vocal. Capture the empty chair and the cup going back into the cupboard for alternate endings. Keep a clean full take for review.']],followup:'Open the filming direction'},
- {id:'audience',label:'The audience question',topic:'Audience development',question:'A clip of my chorus is taking off. People keep quoting the line, but I can’t tell if they care about the music. What should we do with this moment?',lead:'Find out what they’re responding to before turning up the spend.',answer:['The line has given us an opening. Now we need to see whether people are connecting with the feeling, the performance, or just the format. Each points to a different next move.','I’d follow it with two pieces: a stripped-back performance that makes the song the focus, and a second scene that uses the same emotional tension without repeating the original joke. Keep the path to the full track clear.'],recommendation:'Then review the response alongside intentional listening, saves and return visits. If the song is carrying the connection, build the campaign around it. If only the format travels, change the creative before buying more reach.',artifact:'Build on the moment',detailTitle:'A small test with a useful decision at the end.',details:[['Performance','Let the voice and the chorus carry one cut. Keep the recognisable line early enough for the original audience to find it.'],['Story','Use a different situation with the same tension. Give the audience a way to add their own experience instead of asking for a generic reaction.'],['Decision','Read what people say and check what they do next. Compare the evidence available across the posts and listening activity; treat an unmeasured step as unknown.']],followup:'See the next two pieces'},
+import ManagerReleaseExample from './ManagerReleaseExample.astro';
+import ManagerCreativeExample from './ManagerCreativeExample.astro';
+import ManagerPressExample from './ManagerPressExample.astro';
+const deskUrl=import.meta.env.PUBLIC_DESK_URL||'https://desk.ordersounds.com/';
+const examples=[
+ {id:'release',label:'The next release',question:'The last single is finally finding people. The next song is ready. Do we release it or keep going?',reply:'Keep this campaign open. The new song belongs to the same story, so introduce it through this record. I’ll connect the rollout before we commit to a date.'},
+ {id:'creative',label:'Tonight’s shoot',question:'It’s about missing someone without wanting them back. I’m filming alone tonight. One room, one lamp. No talking to camera.',reply:'Play the contradiction. Set two cups down, catch yourself, then put one away. Start the chorus on that movement. I’ve kept this to three takes you can shoot alone.'},
+ {id:'press',label:'The introduction',question:'An editor asked to hear the unreleased single. What should I send?',reply:'Send a private listen. I’ve put the master, introduction, photos and release details together. Check the note; you decide when it goes out.'},
 ];
 ---
-<section class="desk-in-action" id="the-work" aria-labelledby="desk-action-title">
+<section class="manager-demo" id="the-work" aria-labelledby="manager-demo-title">
  <div class="editorial-wrap">
-  <div class="desk-action-heading"><h2 id="desk-action-title">Bring the difficult<br />questions.</h2><p>Work through them with Desk.</p></div>
-  <div class="desk-preview" aria-label="Interactive preview of conversations with Desk">
-   <div class="desk-preview-bar"><span class="preview-brand"><img src="/hero/ordersounds-logo.png" width="27" height="27" alt="" />Desk</span><span class="preview-location">Manager</span><a href={import.meta.env.PUBLIC_DESK_URL||'https://desk.ordersounds.com/'}>Open your Desk <span aria-hidden="true">↗</span></a></div>
-   <div class="desk-preview-layout">
-    <div class="preview-conversations" role="group" aria-label="Choose a conversation"><span class="preview-conversations-title">A few things on your mind</span>{conversations.map((c,i)=><button type="button" data-conversation-button={c.id} aria-pressed={i===0?'true':'false'} aria-controls={'conversation-'+c.id}><span>{c.label}</span><span aria-hidden="true">↗</span></button>)}<p class="preview-sidebar-note">The music.<br />The context.<br />What happens next.</p></div>
-    <div class="preview-reading-area">{conversations.map((c,i)=><div class="preview-conversation" id={'conversation-'+c.id} data-conversation={c.id} role="region" aria-label={c.topic} hidden={i!==0}>
-     <div class="preview-question"><span class="preview-speaker">You</span><p>{c.question}</p></div>
-     <div class="preview-answer"><span class="preview-manager"><img src="/hero/ordersounds-logo.png" width="22" height="22" alt="" />Desk</span><h3>{c.lead}</h3>{c.answer.map(p=><p>{p}</p>)}<p>{c.recommendation}</p>
-      <details class="preview-artifact"><summary><span class="preview-file-symbol" aria-hidden="true">↗</span><span><strong>{c.artifact}</strong><span>{c.followup}</span></span><span class="preview-file-toggle" aria-hidden="true">+</span></summary><div class="preview-artifact-body"><h4>{c.detailTitle}</h4>{c.details.map(([title,body])=><div><h5>{title}</h5><p>{body}</p></div>)}</div></details>
-     </div>
-    </div>)}</div>
-   </div>
+  <div class="manager-demo-intro" data-reveal><h2 id="manager-demo-title">Your manager’s<br /><span>on it.</span></h2></div>
+  <div class="manager-workspace" data-reveal aria-label="Interactive Desk product demonstration using fictional music">
+   <div class="manager-workspace-top"><span class="manager-product"><img src="/hero/ordersounds-logo.png" width="27" height="27" alt="" />Desk <span>/ Your manager</span></span><a href={deskUrl}>Enter Desk <span aria-hidden="true">↗</span></a></div>
+   <div class="manager-choices" role="group" aria-label="Choose a situation">{examples.map((example,i)=><button type="button" data-manager-choice={example.id} aria-pressed={i===0?'true':'false'} aria-controls={'manager-'+example.id}>{example.label}<span aria-hidden="true">↗</span></button>)}</div>
+   <div class="manager-case-stage">{examples.map((example,i)=><div class="manager-case" id={'manager-'+example.id} data-manager-case={example.id} hidden={i!==0} role="region" aria-label={example.label}>
+    <div class="manager-exchange"><span class="artist-question-label">You</span><p class="artist-question">{example.question}</p><div class="manager-reply"><span><img src="/hero/ordersounds-logo.png" width="22" height="22" alt="" />Your manager</span><p>{example.reply}</p></div><a class="manager-talk" href={deskUrl}>Talk with your manager <span aria-hidden="true">↗</span></a></div>
+    <div class="manager-work">{example.id==='release'?<ManagerReleaseExample />:example.id==='creative'?<ManagerCreativeExample />:<ManagerPressExample />}</div>
+   </div>)}</div>
   </div>
  </div>
 </section>
-<noscript><style>.preview-conversations{display:none!important}.desk-preview-layout{grid-template-columns:1fr!important}.preview-conversation[hidden]{display:block!important}.preview-conversation+.preview-conversation{border-top:1px solid #ddd3cc;margin-top:40px;padding-top:40px}</style></noscript>
+<noscript><style>.manager-choices{display:none!important}.manager-case-stage{display:block!important}.manager-case[hidden]{display:grid!important;visibility:visible!important;pointer-events:auto!important}.manager-case+.manager-case{border-top:1px solid #d3c8bf}</style></noscript>
 <script>
- const root=document.querySelector<HTMLElement>('.desk-in-action');
+ const root=document.querySelector<HTMLElement>('.manager-demo');
  if(root){
-  const buttons=[...root.querySelectorAll<HTMLButtonElement>('[data-conversation-button]')];
-  const panels=[...root.querySelectorAll<HTMLElement>('[data-conversation]')];
-  buttons.forEach(button=>button.addEventListener('click',()=>{
-   buttons.forEach(item=>item.setAttribute('aria-pressed',String(item===button)));
-   panels.forEach(panel=>{panel.hidden=panel.dataset.conversation!==button.dataset.conversationButton;});
+  const buttons=[...root.querySelectorAll<HTMLButtonElement>('[data-manager-choice]')];
+  const panels=[...root.querySelectorAll<HTMLElement>('[data-manager-case]')];
+  const motion=matchMedia('(prefers-reduced-motion: reduce)');
+  const stop=()=>panels.forEach(panel=>panel.querySelectorAll('.manager-work,.manager-exchange').forEach(el=>el.getAnimations().forEach(animation=>animation.cancel())));
+  motion.addEventListener('change',()=>{if(motion.matches)stop();});
+  buttons.forEach(button=>button.addEventListener('click',event=>{
+   if(button.getAttribute('aria-pressed')==='true')return;
+   stop();buttons.forEach(item=>item.setAttribute('aria-pressed',String(item===button)));
+   panels.forEach(panel=>{panel.hidden=panel.dataset.managerCase!==button.dataset.managerChoice;
+    if(!panel.hidden&&!motion.matches&&event.detail>0){
+     panel.querySelector('.manager-exchange')?.animate([{opacity:0},{opacity:1}],{duration:180,easing:'ease-out'});
+     panel.querySelector('.manager-work')?.animate([{opacity:0,transform:'translateY(14px) rotate(.5deg)'},{opacity:1,transform:'translateY(0) rotate(0deg)'}],{duration:350,easing:'cubic-bezier(.23,1,.32,1)'});
+    }
+   });
   }));
  }
 </script>
