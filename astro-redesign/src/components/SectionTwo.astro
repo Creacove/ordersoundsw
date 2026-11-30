@@ -31,7 +31,7 @@ const props = [
  .section-two{position:absolute;inset:0;pointer-events:none;visibility:hidden;overflow:visible}
  .section-two__copy{position:absolute;left:7.7%;top:28%;z-index:12;width:38%}
  .section-two__eyebrow{display:block;color:#a044e3;font-size:17px;font-weight:550;margin-bottom:18px}
- .section-two h2{margin:0;font-size:clamp(46px,4.35vw,76px);font-weight:570;letter-spacing:-.058em;line-height:.95}
+ .section-two__copy h2{margin:0;font-size:clamp(46px,4.35vw,76px);font-weight:570;letter-spacing:-.058em;line-height:.95}
  .section-two__stage{position:absolute;inset:0}
  .s2-prop{position:absolute;transform-origin:50% 85%;filter:drop-shadow(2px 8px 6px #382b201c)}
  .s2-prop>img{display:block;width:100%;height:auto}
@@ -54,12 +54,12 @@ const props = [
  @media(max-width:600px){.s2-bundle-contact{left:17%;top:63%;width:66%;height:7%}}
  @media(prefers-reduced-motion:reduce){.s2-bundle-contact{opacity:.6}}
  .s2-line{display:block}.hero-journey .hero__stage{transform-origin:0 0}.hero-journey .hero__copy{z-index:12}
- .section-two .copy-mask{padding-block:.13em;margin-block:-.13em}
+ .section-two__copy .copy-mask{padding-block:.13em;margin-block:-.13em}
  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
  @media(max-width:1000px){
   .hero-journey .hero{height:100svh;min-height:0;max-height:none}
   .section-two__copy{top:14%;left:7%;width:85%}
-  .section-two h2{font-size:clamp(48px,7vw,70px)}
+  .section-two__copy h2{font-size:clamp(48px,7vw,70px)}
   .section-two__stage{top:33%;height:65%}
   .s2-record{left:28%;top:30%;width:56%}
   .s2-releases{left:9%;top:10%;width:34%}
@@ -72,7 +72,7 @@ const props = [
  @media(max-width:600px){
   .section-two__copy{top:14%;left:7%;width:90%}
   .section-two__eyebrow{font-size:13px;margin-bottom:12px}
-  .section-two h2{font-size:clamp(38px,10.7vw,57px)}
+  .section-two__copy h2{font-size:clamp(38px,10.7vw,57px)}
   .section-two__stage{top:50%;height:48%}
   .s2-record{left:20%;top:24%;width:70%}
   .s2-releases{left:-2%;top:4%;width:44%}

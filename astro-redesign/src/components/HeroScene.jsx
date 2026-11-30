@@ -182,6 +182,28 @@ function Record() {
         update();
         syncAccessibility();
       };
+      let handoffActive=false, handoffAngle=0, handoffWasPlaying=false;
+      const scrubHandoff = event => {
+        const progress=event.detail.progress;
+        if(progress>0){
+          if(!handoffActive){
+            savedTime=timeline.time();handoffAngle=sleeve.current.rotation.y;
+            handoffWasPlaying=timeline.isActive();handoffActive=true;
+          }
+          timeline.pause();handoffTween?.kill();
+          const eased=gsap.parseEase('power2.inOut')(progress);
+          sleeve.current.rotation.y=handoffAngle*(1-eased);
+          disc.current.position.z=-.10;
+          gsap.set(contactShadow,{x:36*(1-eased)});
+          update();
+        }else if(handoffActive){
+          handoffActive=false;timeline.seek(savedTime);
+          if(handoffWasPlaying&&!motion.matches)timeline.play();
+          update();syncAccessibility();
+        }
+      };
+      hero.addEventListener('desk:handoff',scrubHandoff);
+      scrubHandoff({detail:{progress:Number(hero.dataset.handoffProgress||0)}});
       const motionChange = () => {
         handoffTween?.kill();
         timeline.pause().seek(timeline.time() >= 3.14 ? 8 : 0);
@@ -196,6 +218,7 @@ function Record() {
         introBridge.remove();
         button.removeEventListener('click', turn);
         hero.removeEventListener('desk:return-front', returnFront);
+        hero.removeEventListener('desk:handoff',scrubHandoff);
         hero.removeEventListener('desk:return-back', returnBack);
         motion.removeEventListener('change', motionChange);
         handoffTween?.kill();

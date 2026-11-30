@@ -31,18 +31,8 @@ const buildJourney=(context:gsap.Context)=>{
  gsap.set(section,{visibility:'visible'});
  gsap.set(objectStage.querySelector('.section-two__stage'),{visibility:'visible'});
 
- const lines=[...section.querySelectorAll<HTMLElement>('.s2-line')];
- const eyebrow=section.querySelector<HTMLElement>('.section-two__eyebrow')!;
- gsap.set(lines,{opacity:.2,yPercent:110,x:10});
- gsap.set(eyebrow,{opacity:0,y:12});
-
- // Copy enters with the scrolling chapter, then belongs to normal page flow.
- const copyTl=gsap.timeline({paused:true,defaults:{ease:'power3.out'}})
-  .to(eyebrow,{opacity:1,y:0,duration:.34},0)
-  .to(lines[0],{opacity:1,yPercent:0,x:0,duration:.52},.08)
-  .to(lines[1],{opacity:1,yPercent:0,x:0,duration:.52},.20)
-  .to(lines[2],{opacity:1,yPercent:0,x:0,duration:.52},.32);
-
+ gsap.set(objectStage.querySelectorAll('.s2-line'),{opacity:1,yPercent:0,x:0});
+ gsap.set(objectStage.querySelector('.section-two__eyebrow'),{opacity:1,y:0});
  // The physical performance is intentionally short: reveal, read, gather, resolve.
  // The bound Desk stack is the payoff of Section 2 and then holds.
  const physicalTl=gsap.timeline({paused:true,defaults:{ease:'power2.out'}});
@@ -91,107 +81,43 @@ const buildJourney=(context:gsap.Context)=>{
  const bundle={left:final.left-area.left,top:final.top-area.top,width:final.width};
  physicalTl.progress(0).pause();
 
- const cleanupThree=setupSectionThree(bundle);
- let playTicket=0;
- const playPhysical=()=>{
-  const ticket=++playTicket;
-  void load().then(()=>{
-   if(ticket!==playTicket)return;
-   gsap.killTweensOf(physicalTl);
-   physicalTl.timeScale(1).play();
-  });
+ const three=setupSectionThree(bundle);
+ const signals=document.querySelector<HTMLElement>('.chapter--signals')!;
+ const copyTwo=objectStage.querySelector<HTMLElement>('.section-two__copy')!;
+ const copyThree=objectStage.querySelector<HTMLElement>('.section-three__copy')!;
+ const clamp=gsap.utils.clamp(0,1);
+ const mask=(element:HTMLElement,entrance:number,exit:number)=>{
+  const visible=entrance*(1-exit);
+  gsap.set(element,{opacity:visible,y:18*(1-entrance)-16*exit,clipPath:`inset(${exit*100}% 0 ${(1-entrance)*100}% 0)`});
  };
- const resetPhysical=()=>{
-  playTicket++;
-  gsap.killTweensOf(physicalTl);
-  physicalTl.timeScale(1.5).reverse();
+ // All states are functions of scroll position. No timers race a reversal.
+ const render=()=>{
+  const y=window.scrollY,h=innerHeight;
+  const workStart=chapter.offsetTop,signalStart=signals.offsetTop;
+  const workProgress=clamp((y-workStart+h*.55)/(h*1.1));
+  const signalProgress=clamp((y-signalStart+h*.30)/(h*1.15));
+  const handoff=clamp((y-h*.18)/(h*.34));
+  hero.dataset.handoffProgress=String(handoff);
+  hero.dispatchEvent(new CustomEvent('desk:handoff',{detail:{progress:handoff}}));
+  physicalTl.progress(workProgress);
+  three.timeline.progress(signalProgress);
+  mask(copyTwo,clamp((y-workStart+h*.55)/(h*.20)),clamp((y-signalStart+h*.65)/(h*.20)));
+  mask(copyThree,clamp((y-signalStart+h*.40)/(h*.20)),0);
  };
-
- // Start returning the sleeve almost as soon as Section 1 begins to leave, so it is fully front-facing before Section 2 takes over.
- const heroReturn=ScrollTrigger.create({
-  trigger:heroChapter,
-  start:'bottom 55%',
-  onEnter:()=>{hero.dataset.handoff='front';hero.dispatchEvent(new CustomEvent('desk:return-front'));},
-  onLeaveBack:()=>{hero.dataset.handoff='back';hero.dispatchEvent(new CustomEvent('desk:return-back'));}
+ const journeyTrigger=ScrollTrigger.create({
+  trigger:heroChapter,start:'top top',end:()=>signals.offsetTop+signals.offsetHeight,
+  onUpdate:render,onRefresh:render
  });
-
- // Let Section 2 copy arrive before the physical work expands.
- const copyTrigger=ScrollTrigger.create({
-  trigger:chapter,
-  start:'top 78%',
-  onEnter:()=>copyTl.play(),
-  onLeaveBack:()=>copyTl.reverse()
- });
-
- const physicalTrigger=ScrollTrigger.create({
-  trigger:chapter,
-  start:'top 20%',
-  onEnter:playPhysical
- });
-
- // Begin the return while the Section 2 world still fills the viewport.
- const physicalReset=ScrollTrigger.create({
-  trigger:chapter,
-  start:'top -25%',
-  onEnter:playPhysical,
-  onLeaveBack:resetPhysical
- });
-
- // A fast upward swipe can skip the visible return, but cannot carry loose
- // management papers into Section 1.
- const returnBoundary=ScrollTrigger.create({
-  trigger:chapter,
-  start:'top 0%',
-  onLeaveBack:()=>{
-   playTicket++;
-   gsap.killTweensOf(physicalTl);
-   physicalTl.pause(0);
-  }
- });
-
- // Defensive only: a very fast swipe should still leave Section 2 resolved.
- const finalize=ScrollTrigger.create({
-  trigger:chapter,
-  start:'top -10%',
-  onEnter:()=>{
-   if(physicalTl.progress()<1){
-    const ticket=++playTicket;
-    physicalTl.pause();
-    void load().then(()=>{
-     if(ticket!==playTicket)return;
-     gsap.killTweensOf(physicalTl);
-     gsap.to(physicalTl,{time:physicalTl.duration(),duration:.28,ease:'power2.out'});
-    });
-   }
-  }
- });
-
+ void load();
+ render();
  if(import.meta.env.DEV){
-  const states={initial:.05,scattered:.50,gathering:.74,final:1};
-  const seek=async(p:number)=>{
-   playTicket++;
-   await load();
-   physicalTl.pause().progress(p);
-   scrollTo(0,chapter.offsetTop);
-  };
-  (window as any).__sectionTwo={seek,info:()=>({time:physicalTl.time(),duration:physicalTl.duration(),state:chapter.dataset.state})};
-  const state=new URLSearchParams(location.search).get('s2');
-  if(state&&state in states)void seek(states[state as keyof typeof states]);
+  (window as any).__deskJourney={render,info:()=>({scroll:scrollY,work:physicalTl.progress(),signals:three.timeline.progress()})};
  }
 
  return()=>{
-  playTicket++;
-  heroReturn.kill();
-  copyTrigger.kill();
-  physicalTrigger.kill();
-  physicalReset.kill();
-  returnBoundary.kill();
-  finalize.kill();
-  copyTl.kill();
-  gsap.killTweensOf(physicalTl);
-  physicalTl.kill();
-  cleanupThree();
+  journeyTrigger.kill();physicalTl.kill();three.cleanup();
  };
+
 };
 mm.add(conditions,buildJourney);
 let resizeTimer:ReturnType<typeof setTimeout>;

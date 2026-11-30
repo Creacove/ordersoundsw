@@ -40,7 +40,7 @@ import '../styles/homepage.css';
   <HomepageFooter slot="footer" />
   <script is:inline>
     const stage = document.querySelector('.object-stage');
-    for (const selector of ['.hero__stage','.turn-control','.section-two__stage','.s3-stage']) {
+    for (const selector of ['.hero__stage','.turn-control','.section-two__stage','.s3-stage','.section-two__copy','.section-three__copy']) {
       const object = document.querySelector(selector);
       if (object) stage.append(object);
     }
@@ -54,29 +54,6 @@ import '../styles/homepage.css';
       }
       journey.dataset.act = active;
     };
-    // Keep the physical work below the mobile reading area. Copy is never masked.
-    const copies = [...document.querySelectorAll('.section-two__copy,.section-three__copy')];
-    const workStages = [...document.querySelectorAll('.section-two__stage,.s3-stage')];
-    const protectArtwork = () => {
-      if (innerWidth > 600) { workStages.forEach(workStage => { workStage.style.translate = ''; workStage.style.filter = ''; }); return; }
-      const visible = copies.map(copy => copy.getBoundingClientRect()).filter(box => box.top < innerHeight * .35 && box.bottom > 0);
-      const edge = visible.length ? Math.max(...visible.map(box => box.bottom + 24)) : 0;
-      const offset = Math.max(0, edge - innerHeight * .43);
-      workStages.forEach(workStage => workStage.style.translate = `0 ${offset}px`);
-      const incoming = copies[1].getBoundingClientRect().top;
-      const outgoingOpacity = Math.max(0, Math.min(1, (incoming / innerHeight - .65) / .15));
-      workStages[0].style.filter = `opacity(${outgoingOpacity})`;
-      const incomingOpacity = Math.max(0, Math.min(1, (.4 - incoming / innerHeight) / .15));
-      workStages[1].style.filter = `opacity(${incomingOpacity})`;
-    };
-    let protectionFrame = 0;
-    const scheduleProtection = () => {
-      if (protectionFrame) return;
-      protectionFrame = requestAnimationFrame(() => { protectionFrame = 0; protectArtwork(); });
-    };
-    protectArtwork();
-    addEventListener('scroll',scheduleProtection,{passive:true});
-    addEventListener('resize',scheduleProtection);
     setAct();
     addEventListener('scroll',setAct,{passive:true});
     matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change',setAct);

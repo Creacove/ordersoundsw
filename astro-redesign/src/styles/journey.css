@@ -63,7 +63,31 @@
  .chapter .studio{display:none}
 }
 
-@media(max-width:600px){
- .chapter{overflow:clip}
- .chapter--work .section-two__copy,.chapter--signals .section-three__copy{position:sticky;top:6svh;left:auto;margin-left:7%;padding-top:0}
+/* One reading plane belongs to the object rail, rather than two scrolling headings. */
+.chapter--work{min-height:160svh}.chapter--signals{min-height:165svh}
+.object-stage>.section-two__copy,.object-stage>.section-three__copy{position:absolute;left:7.7%;top:28%;z-index:30;pointer-events:none;opacity:0;will-change:clip-path,opacity;}
+.object-stage>.section-two__copy{width:38%}
+.object-stage>.section-three__copy{width:32%}
+@media(max-width:1000px){
+ .object-stage>.section-two__copy,.object-stage>.section-three__copy{top:12%;left:7%;width:86%}
 }
+@media(max-width:600px){
+ .chapter--work{min-height:165svh}.chapter--signals{min-height:175svh}
+ .object-stage>.section-two__copy,.object-stage>.section-three__copy{top:6%;left:7%;width:88%;margin:0}
+ .object-stage .section-two__stage{top:38%;height:50%}
+}
+@media(prefers-reduced-motion:reduce){
+ .object-stage>.section-two__copy,.object-stage>.section-three__copy{display:none;opacity:1}
+ .hero-journey[data-act="work"] .section-two__copy,.hero-journey[data-act="signals"] .section-three__copy{display:block}
+}
+
+/* Backgrounds dissolve across the chapter boundary while the object stays continuous. */
+.chapter--work,.chapter--signals{background:#f2ebe2}
+.world--work,.world--focus{mask-image:linear-gradient(to bottom,transparent,#000 160px,#000 calc(100% - 160px),transparent)}
+.world--music{mask-image:linear-gradient(to bottom,#000 85%,transparent)}
+@media(max-width:600px){
+ .s2-releases{left:1%;width:39%}.s2-marketing{left:42%;width:37%}
+ .s2-business{left:66%;width:33%}.s2-opportunities{left:0;width:33%}.s2-next{left:66%;width:30%}
+}
+
+@media(min-width:1001px){.s2-business{left:75%;width:25%}.s2-next{left:74%;width:24%}}
