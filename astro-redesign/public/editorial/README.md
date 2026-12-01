@@ -11,3 +11,6 @@ Original fictional release-art diptych generated30November2026 with the built-in
 
 ## chorus-cup-action.webp
 Generated 1 December 2026 with built-in imagegen. Fictional musician/action diptych, two portrait frames in 1536x1024; 87,646 bytes WebP. Warm lamp-lit room, two cups, removal of one cup. Framing/action reference for the authored demonstration, not client footage, delivered work or campaign evidence. Source PNG: C:/Users/USER/.codex/generated_images/01a231f4-8894-7c12-a071-e704b823b9bd/exec-948e78b8-f5e2-49a7-a78d-812502b3a568.png.
+
+## worktable-session.webp
+Generated 1 December 2026 with the built-in image tool. Fictional anonymous hands reviewing sleeve and photographic materials, not a real client or staff session. 1536×1024 WebP. Used as editorial art, not as outcome evidence. Source: Codex generated_images/01a231f4-8894-7c12-a071-e704b823b9bd/exec-67e10bf6-612a-4af1-882a-fc9962f7610c.png.
