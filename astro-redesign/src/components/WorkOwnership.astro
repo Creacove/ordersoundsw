@@ -1,0 +1,4 @@
+---
+const {items}=Astro.props;
+---
+<div class="work-ownership"><p>With the OrderSounds team</p><dl>{items.map(([owner,task])=><div><dt>{owner}</dt><dd>{task}</dd></div>)}</dl></div>

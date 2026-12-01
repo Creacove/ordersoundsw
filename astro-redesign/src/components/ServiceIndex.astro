@@ -1,10 +1,24 @@
 ---
-const deskUrl=import.meta.env.PUBLIC_DESK_URL||'https://desk.ordersounds.com/';
+import '../styles/team-delivery.css';
+const scopes=[
+ {name:'Management',line:'Keep the career moving.',detail:'Release priorities, prepared materials and follow-up on the work.'},
+ {name:'Marketing',line:'Give the music a way in.',detail:'Content direction, creator campaigns, playlist work and Meta ads.'},
+ {name:'Rollouts',line:'Bring the pieces together.',detail:'Materials, people and deadlines connected around the release.'},
+];
 ---
-<section class="working-together" id="what-desk-does" aria-labelledby="working-title"><div class="editorial-wrap">
- <div class="working-heading" data-reveal><h2 id="working-title">Use Desk.<br />Or put us on it.</h2><p>You don’t have to carry<br />every part of the career.</p></div>
- <div class="working-paths">
-  <article class="working-path" data-reveal><span class="working-path-mark" aria-hidden="true">↗</span><h3>Your manager,<br />in Desk.</h3><p>Bring the music and what’s happening. Your manager works out the direction, prepares the work and keeps you on top of the next move.</p><a class="editorial-link" href={deskUrl}>Enter Desk <span aria-hidden="true">↗</span></a></article>
-  <article class="working-path" data-reveal><span class="working-path-mark" aria-hidden="true">↗</span><h3>Our team,<br />on the job.</h3><p>Want us to take more off your hands? We manage the agreed work through Desk. You stay close to the music and the decisions that need you.</p><a class="editorial-link" href="https://ordersounds.com/contact/">Talk to our team <span aria-hidden="true">↗</span></a></article>
+<section class="team-delivery" id="what-desk-does" aria-labelledby="working-title"><div class="editorial-wrap">
+ <div class="delivery-layout">
+  <div class="delivery-intro" data-reveal><h2 id="working-title">People behind<br />the plan.</h2><p>Your manager connects the work in Desk. Our team takes responsibility for what we agree with you, from preparing materials to reviewing what comes back.</p><a class="editorial-link" href="https://ordersounds.com/contact/">Work with OrderSounds <span aria-hidden="true">↗</span></a></div>
+  <div class="delivery-folder" data-reveal aria-label="An authored creative review for the fictional Still Here demonstration, not a client case study">
+   <div class="delivery-folder-tab">Still Here / Creative work</div>
+   <article class="delivery-review">
+    <div class="delivery-paper-top"><span><img src="/hero/ordersounds-logo.png" width="18" height="18" alt="" />OrderSounds team</span><span>Creative review</span></div>
+    <div class="review-preview"><div class="review-photo"><img src="/editorial/chorus-cup-action.webp" width="1536" height="1024" alt="Close framing of one cup being put away" loading="lazy" decoding="async" /></div><div><span>Your first cut</span><h3>Keep<br />the pause.</h3></div></div>
+    <ol class="review-notes"><li>Let the second cup sit for a beat. That’s the hesitation.</li><li>Lift it away on the first word of the chorus.</li><li>End on the cup you kept. Hold two seconds before cutting.</li></ol>
+    <p class="review-next"><span>Back to you</span>Make the cut. Send it back for review.</p>
+   </article>
+  </div>
  </div>
+ <div class="delivery-scopes" aria-label="What we work on">{scopes.map(scope=><article data-reveal><h3>{scope.name}</h3><h4>{scope.line}</h4><p>{scope.detail}</p></article>)}</div>
+ <p class="delivery-boundary">The work is agreed before we start. Advertising, creators and other outside costs are agreed separately.</p>
 </div></section>

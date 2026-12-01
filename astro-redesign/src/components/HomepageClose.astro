@@ -1,15 +1,15 @@
 ---
 const deskUrl = import.meta.env.PUBLIC_DESK_URL || 'https://desk.ordersounds.com/';
 const questions = [
- ['Who will I be working with?', 'Desk’s manager is AI-powered software that works with your music and context. A managed plan adds people from OrderSounds who take responsibility for the work we agree with you.'],
- ['Do I need to know what to ask?', 'Start with what’s happening. A song, a deadline, something you’re stuck on. Your manager helps work out the next move and stays with it as things change.'],
- ['Can I keep my existing team?', 'Yes. Keep the people you trust. We’ll help you find the right Desk setup for how you already work together.'],
- ['What does working with OrderSounds include?', 'We agree the work, who’s handling it and the service period before starting. Advertising, creators and other outside purchases are agreed separately.'],
+ ['Who will I be working with?', 'Desk’s AI manager connects your music, plans and materials. The OrderSounds team handles the work we agree with you. You can see who’s responsible and which decisions need your approval.'],
+ ['I already have a manager or team. Can we work together?', 'Yes. Keep the people you trust. We agree where OrderSounds can help and who owns each part, so the work connects with what your team is already doing.'],
+ ['Can you help with one release or campaign?', 'Yes. Bring the song, what you’re trying to achieve and what’s already in place. We’ll agree the work and responsibilities with you before starting.'],
+ ['What will you need from me?', 'Start with your music, what’s happening now and what you want to move forward. We’ll identify the materials, access and approvals needed for the agreed work.'],
 ];
 ---
 <section class="home-faq" id="questions" aria-labelledby="faq-title">
  <div class="editorial-wrap faq-layout"><div data-reveal><h2 id="faq-title">Good questions.</h2><a class="editorial-link" href="https://ordersounds.com/contact/">Ask us yours <span aria-hidden="true">↗</span></a></div><div class="faq-list" data-reveal>{questions.map(([q,a]) => <details><summary>{q}<span aria-hidden="true">+</span></summary><p>{a}</p></details>)}</div></div>
 </section>
 <section class="desk-invitation" aria-labelledby="invitation-title">
- <div class="editorial-wrap" data-reveal><h2 id="invitation-title">Make the music.<br /><span>We’ll keep it moving.</span></h2><div class="desk-invitation-actions"><a class="desk-invitation-primary" href={deskUrl}>Enter Desk <span aria-hidden="true">↗</span></a><a class="editorial-link" href="https://ordersounds.com/contact/">Talk to our team <span aria-hidden="true">↗</span></a></div></div>
+ <div class="editorial-wrap" data-reveal><h2 id="invitation-title">Bring us<br /><span>what’s next.</span></h2><div class="desk-invitation-actions"><a class="desk-invitation-primary" href="https://ordersounds.com/contact/">Work with OrderSounds <span aria-hidden="true">↗</span></a><a class="editorial-link" href={deskUrl}>Enter Desk <span aria-hidden="true">↗</span></a></div></div>
 </section>

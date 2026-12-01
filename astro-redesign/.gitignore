@@ -5,3 +5,5 @@ dist/
 output/
 .vercel
 .env*
+
+.netlify/

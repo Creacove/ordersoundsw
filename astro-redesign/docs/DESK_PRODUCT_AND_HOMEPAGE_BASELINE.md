@@ -139,3 +139,9 @@ Then review the whole page against sections 1–7. A local improvement that eras
 ## 9. Current work state
 
 Research and this baseline are complete. No further page changes were made after the user's baseline-first correction. The previously authored one-thread draft remains uncommitted in the local working tree; it is not presented as the final direction. Do not discard that work blindly: reuse only assets or implementation pieces that satisfy this baseline. Next implementation must return to three distinct examples, cut copy and validate the full page, with a written change map before edits.
+
+
+## 10. Meeting-led homepage implementation, 1 December 2026
+The user approved implementing the deeper evidence-led homepage brief. Preserve sections1-8 and opening choreography. The raw meeting transcript identifies human involvement as the commercial selling point; it reopens exact offer boundaries. Replace the mutually exclusive Use Desk / Put us on it presentation with connected responsibilities: software Manager, OrderSounds team, artist. Do not assert every subscription includes a fixed human service. Current service pillars named in the meeting: content guidance, playlist work, Meta ads and creators. Broader royalty/payment audits and registration support remain proposals.
+
+Homepage implementation consolidates memory into context beside the three distinct demonstrations. Human service is shown through an authored concrete creative review, not a real-client result. All existing editorial assets and new cup-action image are fictional. No publishable client case study or target-visitor testing was available. Keep that validation gap explicit in delivery reports; never manufacture it. Retain management, strategy and professional preparation alongside the creative example. Human responsibilities remain agreed before starting; campaign budgets are separate. Scope remains homepage, not pricing or new commerce flows.
