@@ -26,3 +26,6 @@ Inspect in both directions, including interrupted scrolls, 320/390/768/1536 widt
 - Reduced motion: one active headline and static work/signals composition, without text mask or scrub movement. Verified built output on port 4322.
 - Hero initial front/back timing remains unchanged. Its return for the work handoff follows scroll progress and restores the captured hero state on reversal.
 - The shared reading plane replaces adjacent scrolling headings; their visibility intervals do not overlap.
+
+## Publication
+Source 658dfb8 published to the existing ordersounds-hero-preview Netlify site, deploy 6b0ece5b7cdb64d713563963 (1 December 2026). Public URL verified to serve final SectionTwo DYTe5JAC and HeroScene DNnbS-o3 assets. At the partial action reveal, the title is already part of the card; the outgoing heading is fully masked and the incoming heading is visible. No horizontal overflow. A public forward/reverse scroll sweep reported no browser runtime errors.
