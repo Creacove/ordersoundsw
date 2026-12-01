@@ -15,7 +15,7 @@ export function initDeskDemo(root: HTMLElement) {
  root.addEventListener('keydown',finishIntro,{capture:true});
  const enter=(element:HTMLElement,pointer:boolean)=>{
   stop();
-  if(pointer&&!reduced.matches)element.animate([{opacity:0,transform:'translateY(5px)'},{opacity:1,transform:'translateY(0)'}],{duration:180,easing:'cubic-bezier(.23,1,.32,1)'});
+  if(pointer&&!reduced.matches)element.animate([{transform:'translateY(5px)'},{transform:'translateY(0)'}],{duration:180,easing:'cubic-bezier(.23,1,.32,1)'});
  };
  const syncExpanded=()=>threads.forEach(thread=>{
   const open=!mobile.matches||thread.dataset.workOpen==='true';
@@ -149,10 +149,10 @@ export function initDeskDemo(root: HTMLElement) {
   const visual=document.createElement('span');visual.setAttribute('aria-hidden','true');
   words.forEach((word,index)=>{const span=document.createElement('span');span.textContent=word+(index<words.length-1?' ':'');visual.append(span);});
   paragraph.replaceChildren(accessible,visual);
-  introAnimations.push(question.animate([{opacity:.3,transform:'translateY(8px)'},{opacity:1,transform:'translateY(0)'}],{duration:300,easing:'cubic-bezier(.23,1,.32,1)'}));
-  introAnimations.push(answer.querySelector('span')!.animate([{opacity:.25},{opacity:1}],{duration:220,delay:120,fill:'backwards'}));
-  [...visual.children].forEach((word,index)=>introAnimations.push(word.animate([{opacity:.15},{opacity:1}],{duration:180,delay:180+index*18,fill:'backwards',easing:'ease-out'})));
-  introAnimations.push(thread.querySelector(mobile.matches?'.desk-attached-group':'.desk-attached-work')!.animate([{opacity:.25,transform:'translateY(7px)'},{opacity:1,transform:'translateY(0)'}],{duration:320,delay:400,fill:'backwards',easing:'cubic-bezier(.23,1,.32,1)'}));
+  introAnimations.push(question.animate([{transform:'translateY(8px)'},{transform:'translateY(0)'}],{duration:300,easing:'cubic-bezier(.23,1,.32,1)'}));
+  introAnimations.push(answer.querySelector('span')!.animate([{transform:'translateY(3px)'},{transform:'translateY(0)'}],{duration:220,delay:120,fill:'backwards'}));
+  [...visual.children].forEach((word,index)=>introAnimations.push(word.animate([{color:'#7b558d'},{color:'#29222b'}],{duration:180,delay:180+index*18,fill:'backwards',easing:'ease-out'})));
+  introAnimations.push(thread.querySelector(mobile.matches?'.desk-attached-group':'.desk-attached-work')!.animate([{transform:'translateY(7px)'},{transform:'translateY(0)'}],{duration:320,delay:400,fill:'backwards',easing:'cubic-bezier(.23,1,.32,1)'}));
  },{rootMargin:'0px 0px -15% 0px',threshold:.2});
  observer.observe(root.querySelector('.desk-conversation')!);
 }

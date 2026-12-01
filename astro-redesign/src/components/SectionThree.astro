@@ -5,28 +5,28 @@ const signals = [
  {id:'budget',label:'THE CONSTRAINT',logos:[],lines:['Spend on hold','Fix the route','Then review'],details:[],footer:'REPAIR BEFORE REACH'},
 ];
 ---
-<section class="section-three" aria-labelledby="section-three-title" inert>
+<section class="section-three" aria-labelledby="section-three-title">
  <div class="section-three__copy">
   <span class="s3-eyebrow">DESK</span>
   <h2 id="section-three-title"><span class="copy-mask"><span class="s3-line">All your signals.</span></span><span class="copy-mask"><span class="s3-line">One next move.</span></span></h2>
   <p>See what needs attention. Know what to do next.</p>
  </div>
  <div class="s3-stage">
-  <div class="s3-stack"><img data-src="/section3/stack-unbound.webp" width="1448" height="1086" alt="" /></div>
-  <div class="s3-band"><img data-src="/section3/band-blank.webp" width="1448" height="1086" alt="" /></div>
-  {signals.map(({id,label,logos,lines,details,footer})=><div class={`s3-paper s3-${id}`}><img data-src={`/section3/signal-${id}.webp`} width="1448" height="1086" alt="" /><div class="s3-paper-copy s3-signal-copy"><span class="s3-signal-label">{label}</span>{logos.length>0 && <div class="s3-platforms">{logos.map(([slug,name])=><img src={`/section3/logos/${slug}.svg`} width="16" height="16" alt={name} title={name} />)}</div>}<strong>{lines.map(line=><span>{line}</span>)}</strong>{details.length>0 && <p class="s3-metrics">{details.map(line=><span>{line}</span>)}</p>}<span class="s3-signal-footer">{footer}</span></div></div>)}
-  <img class="s3-lens" data-src="/section3/optical-lens.webp" width="1448" height="1086" alt="" />
+  <div class="s3-stack"><img loading="lazy" src="/section3/stack-unbound.webp" width="1448" height="1086" alt="" /></div>
+  <div class="s3-band"><img loading="lazy" src="/section3/band-blank.webp" width="1448" height="1086" alt="" /></div>
+  {signals.map(({id,label,logos,lines,details,footer})=><div class={`s3-paper s3-${id}`}><img loading="lazy" src={`/section3/signal-${id}.webp`} width="1448" height="1086" alt="" /><div class="s3-paper-copy s3-signal-copy"><span class="s3-signal-label">{label}</span>{logos.length>0 && <div class="s3-platforms">{logos.map(([slug,name])=><img src={`/section3/logos/${slug}.svg`} width="16" height="16" alt={name} title={name} />)}</div>}<strong>{lines.map(line=><span>{line}</span>)}</strong>{details.length>0 && <p class="s3-metrics">{details.map(line=><span>{line}</span>)}</p>}<span class="s3-signal-footer">{footer}</span></div></div>)}
+  <img class="s3-lens" loading="lazy" src="/section3/optical-lens.webp" width="1448" height="1086" alt="" />
   <div class="s3-decision"><span>THE RECOMMENDATION</span><strong>Fix the path<br />to the song.</strong><p>Check the link before buying reach.</p></div>
-  <div class="s3-paper s3-action"><img data-src="/section3/action-slip.webp" width="1448" height="1086" alt="" /><div class="s3-paper-copy"><span>YOUR NEXT MOVE</span><strong>Approve the new<br />song link.</strong><p>Then the team checks the route.</p></div></div>
+  <div class="s3-paper s3-action"><img loading="lazy" src="/section3/action-slip.webp" width="1448" height="1086" alt="" /><div class="s3-paper-copy"><span>YOUR NEXT MOVE</span><strong>Approve the new<br />song link.</strong><p>Then the team checks the route.</p></div></div>
  </div>
 </section>
 <style is:global>
 .section-three{position:absolute;inset:0;pointer-events:none;visibility:hidden;z-index:11}
 .section-three__copy{position:absolute;left:7.7%;top:28%;width:32%;z-index:20}
-.s3-eyebrow{display:block;color:#a044e3;font-size:17px;font-weight:550;margin-bottom:18px}
+.s3-eyebrow{display:block;color:#8734bc;font-size:17px;font-weight:550;margin-bottom:18px}
 .section-three__copy h2{font-size:clamp(42px,4.05vw,70px);line-height:1;letter-spacing:-.058em;font-weight:570;margin:0}
  .section-three__copy .copy-mask{padding-block:.13em;margin-block:-.13em}.s3-line{display:block}
-.section-three__copy>p{font-size:clamp(18px,1.5vw,24px);line-height:1.4;letter-spacing:-.025em;color:#77716c;max-width:360px;margin-top:26px}
+.section-three__copy>p{font-size:clamp(18px,1.5vw,24px);line-height:1.4;letter-spacing:-.025em;color:#69635f;max-width:360px;margin-top:26px}
 .s3-stage{position:absolute;inset:0}
 .s3-bound,.s3-stack,.s3-band,.s3-paper,.s3-lens{position:absolute;aspect-ratio:4/3}
 .s3-bound,.s3-stack,.s3-band{left:47%;top:24%;width:48%;filter:drop-shadow(4px 12px 9px #39291e25)}

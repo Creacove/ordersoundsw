@@ -1,7 +1,9 @@
 ---
 import '../styles/global.css';
-const { title = 'OrderSounds — Music management, marketing & rollouts', description = 'Music management, marketing and rollouts. OrderSounds helps independent artists and their teams move the work forward, connected in Desk.' } = Astro.props;
+const { title = 'OrderSounds — Music management, marketing & rollouts', description = 'Your AI music manager in Desk. Plans, prepared materials and clear next steps, with OrderSounds services for agreed management, marketing and rollouts.' } = Astro.props;
 const siteUrl = new URL(import.meta.env.PUBLIC_SITE_URL || 'https://ordersounds.com/');
+// The redesign is hosted separately until it replaces the main site.
+const assetUrl = new URL(import.meta.env.PUBLIC_ASSET_URL || 'https://ordersounds-hero-preview.netlify.app/');
 ---
 <!doctype html>
 <html lang="en">
@@ -18,7 +20,7 @@ const siteUrl = new URL(import.meta.env.PUBLIC_SITE_URL || 'https://ordersounds.
     <meta property="og:type" content="website" />
     <link rel="canonical" href={siteUrl.href} />
     <meta property="og:url" content={siteUrl.href} />
-    <meta property="og:image" content={new URL('/hero/sleeve-front.webp', siteUrl).href} />
+    <meta property="og:image" content={new URL('/hero/sleeve-front.webp', assetUrl).href} />
     <meta property="og:image:alt" content="OrderSounds record sleeve in warm ivory with a purple optical arc" />
     <meta name="twitter:card" content="summary_large_image" />
     <title>{title}</title>

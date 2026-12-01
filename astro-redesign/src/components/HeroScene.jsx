@@ -83,7 +83,7 @@ function Record() {
       introBridge.setAttribute('aria-hidden','true');
       introBridge.inert=true;
       copy.append(introBridge);
-      gsap.set(introBridge,{autoAlpha:1,y:0,top:'var(--detail-top)',fontSize:innerWidth<=600?'18px':'clamp(20px,1.69vw,28px)',lineHeight:1.3,letterSpacing:'-.039em',fontWeight:400,color:'#85807b'});
+      gsap.set(introBridge,{autoAlpha:1,y:0,top:'var(--detail-top)',fontSize:innerWidth<=600?'18px':'clamp(20px,1.69vw,28px)',lineHeight:1.3,letterSpacing:'-.039em',fontWeight:400,color:'#69635f'});
       gsap.set(bridge,{top:0,fontSize:`${largeSize()}px`,lineHeight:.96,letterSpacing:'-.055em',fontWeight:560,color:'#171519',autoAlpha:0,y:24});
 
       const update = () => {
