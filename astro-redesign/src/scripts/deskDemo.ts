@@ -1,3 +1,4 @@
+import {setupExampleTour} from './exampleTour';
 /** A local, reversible product excerpt. It never sends, schedules or changes a real workspace. */
 export function initDeskDemo(root: HTMLElement) {
  const choices=[...root.querySelectorAll<HTMLButtonElement>('[data-desk-choice]')];
@@ -135,6 +136,7 @@ export function initDeskDemo(root: HTMLElement) {
  mobile.addEventListener('change',()=>{stop();threads.forEach(thread=>thread.querySelector<HTMLElement>('.desk-workpane')!.style.display='');syncExpanded();placePanes();});
  reduced.addEventListener('change',()=>{if(reduced.matches)stop();});
  placePanes();syncExpanded();
+ setupExampleTour(root,choices,threads,select);
  const observer=new IntersectionObserver(entries=>{
   if(introPlayed||!entries.some(entry=>entry.isIntersecting))return;
   introPlayed=true;observer.disconnect();

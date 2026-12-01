@@ -2,7 +2,7 @@
 .desk-attached-group{display:contents}
 .desk-attached-preview{display:none}
 .desk-artifact-view[hidden]{display:none}
-.desk-showcase{background:linear-gradient(#eee7df,#f8f5ee 230px);color:#29222b;padding:65px 0 85px}
+.desk-showcase{background:linear-gradient(#f2ebe2,#f8f5ee 230px);color:#29222b;padding:65px 0 85px}
 .desk-showcase-heading{display:flex;align-items:center;justify-content:space-between;gap:40px;margin-bottom:38px}
 .desk-showcase-heading h2{font-size:clamp(42px,4.4vw,68px);font-weight:500;line-height:1.05;letter-spacing:-.06em;margin:0}.desk-showcase-heading h2>span{color:#92709e}.desk-showcase-heading .editorial-link{flex-shrink:0}.desk-showcase-intro{font-size:17px;line-height:1.5;letter-spacing:-.02em;color:#71636a;margin:16px 0 0;max-width:580px}
 .desk-sample{--app-ink:#29222b;--app-muted:#746f78;--app-purple:#6226b7;--app-line:#e4e0dc;position:relative;border:1px solid #d9d4d0;border-radius:18px;overflow:hidden;background:#fffefd;box-shadow:0 20px 65px -40px #59453666;font-size:14px;line-height:1.5;letter-spacing:-.015em}
@@ -55,3 +55,18 @@
  .desk-attached-group .desk-linked-task{background:#fffefd}
 }
 @media(prefers-reduced-motion:reduce){.desk-attached-group *{scroll-behavior:auto}}
+
+/* A quiet timed preview; every example reserves the same window height. */
+.desk-thread-stage{position:relative}
+.desk-conversations button{position:relative;overflow:hidden}
+.desk-choice-progress{position:absolute;left:12px;right:12px;bottom:5px;height:2px;background:#8154b7;transform:scaleX(0);transform-origin:left;border-radius:1px}
+[data-sample-play][hidden]{display:none}
+[data-sample-play]{min-width:56px}
+@media(max-width:680px){.desk-window-tools{gap:12px}.desk-window-tools>.desk-session-label{display:block;font-size:11px}.desk-session-full{display:none}.desk-session-short{display:inline}.desk-window-tools button{min-height:44px;font-size:12px}.desk-window-bar{gap:10px}.desk-choice-progress{left:9px;right:9px;bottom:4px}}
+@media(prefers-reduced-motion:reduce){.desk-choice-progress{display:none}}
+
+.desk-session-short{display:none}
+@media(max-width:680px){.desk-session-short{display:inline}}
+
+.desk-thread{min-height:var(--desk-preview-height,610px)}
+@media(max-width:680px){.desk-thread>.desk-conversation{min-height:inherit}.desk-conversation>.desk-sample-composer{margin-top:auto}}

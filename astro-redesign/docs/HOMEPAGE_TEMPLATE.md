@@ -1,0 +1,46 @@
+# Marketing page template and migration contract
+
+## Brand and composition
+
+One bright warm-ivory world, ink typography, restrained purple optical accents. The opening's rings derive from the record; the broad soft bands continue the paper/iridescent material. Keep readable copy clear of strong accents. Backgrounds meet at #f2ebe2 before dissolving to the editorial #f8f5ee. Do not add a new background motif to every page or section.
+
+Inter Variable is the established typeface. Shared surfaces/tokens live in homepage.css; page-specific editorial layouts stay in their own styles. Preserve the stepped artist photograph, physical paper treatments and quiet single-gesture entrances. Use shared CTA sizing and accessible native controls. No fake performance figures, reviews or client claims.
+
+## Shared site identity
+
+`src/config/site.ts` is the URL/title/description and migration-route source. `BaseLayout.astro` accepts title,description,canonicalPath,noindex. Every new page must provide its own title/description and inherit its real path. Canonical and schema URLs exclude query strings and fragments.
+
+- PUBLIC_SITE_URL: https://ordersounds.com/ is the primary site identity.
+- PUBLIC_ASSET_URL: currently https://ordersounds-hero-preview.netlify.app/ because the redesigned assets are hosted here until migration. Change to the main domain when its deployment serves these files.
+- PUBLIC_DESK_URL: https://desk.ordersounds.com/.
+
+SEO on the preview cannot replace the old homepage in main-domain search results. The existing domain must serve this build for the new copy and design to be indexed there. Indexing and ranking are not guaranteed by metadata. No Search Console submission/ownership claim is made.
+
+## Existing routes to replace in the next phase
+
+All checked1 December2026 returned HTTP200 with distinct expected page titles:
+
+| Route | Role | Homepage treatment |
+| --- | --- | --- |
+| /product/ | Software product | Footer destination |
+| /how-it-works/ | Product workflow | Main navigation and footer |
+| /for-teams/ | Existing managers and teams | Footer destination |
+| /pricing/ | Desk software plan | Labelled Desk pricing, separate from human services |
+| /about/ | Company | Footer |
+| /contact/ | Inquiry routes | Managed-service CTA and footer; use existing contact page until replacement |
+| /creators/ | Creator programme | Footer |
+| /privacy/,/terms/,/refund-policy/ | Legal/billing | Footer |
+
+The homepage also has useful local routes: Desk in action ->#the-work; Our team ->#what-desk-does; questions ->#questions. Keep existing main-domain destinations until replacements are live. The sitemap includes this verified main-domain route set; do not include preview hashes or invented pages.
+
+## Search and sharing
+
+Server-render title, description, canonical, robots, Organization/WebSite/WebPage JSON-LD, OpenGraph and Twitter fields. The social image is1200×630, rendered from the real homepage artwork and type; no fake UI screenshot. Avoid invented organization addresses, ratings, prices and social profiles. No hreflang until there are actual translated pages with reciprocal URLs. Keep sitemap and robots consistent with the canonical site origin.
+
+## Demo motion contract
+
+Automatic12/14/14-second release/creative/introduction preview only while at least35% of the sample is visible. Pause/play always available except reduced-motion static mode. Pointer hover suspends; manual interaction and focus stop the tour; only explicit play resumes. Leaving viewport or backgrounding restarts a fresh reading interval on return. No automatic task/approval decisions, no focus movement, no live announcements for automatic tab changes. Shared window height is reserved before the tour. Before any Astro client navigation is added, provide an init/dispose lifecycle for all current page animation modules.
+
+## Release checks for every new page
+
+Viewport320–1536, keyboard access/focus, reduced motion/no-JS, real destinations, correct per-page canonical/schema, complete image dimensions/alt and no horizontal overflow. Check both intermediate and final animated states. Run npm run build and inspect the actual deployed result. Browser emulation is not physical Safari or user-comprehension testing.

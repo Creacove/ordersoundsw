@@ -1,9 +1,18 @@
 ---
 import '../styles/global.css';
-const { title = 'OrderSounds — Music management, marketing & rollouts', description = 'Your AI music manager in Desk. Plans, prepared materials and clear next steps, with OrderSounds services for agreed management, marketing and rollouts.' } = Astro.props;
-const siteUrl = new URL(import.meta.env.PUBLIC_SITE_URL || 'https://ordersounds.com/');
-// The redesign is hosted separately until it replaces the main site.
-const assetUrl = new URL(import.meta.env.PUBLIC_ASSET_URL || 'https://ordersounds-hero-preview.netlify.app/');
+import {site} from '../config/site';
+const {title=site.title,description=site.description,canonicalPath=Astro.url.pathname,noindex=false,imagePath='/social/ordersounds-desk.png',imageAlt='Make the music. Your music manager in Desk. An ivory record sleeve with a purple optical arc.'}=Astro.props;
+const canonical=new URL(canonicalPath,site.origin);
+canonical.search='';canonical.hash='';
+const image=new URL(imagePath,site.assetOrigin).href;
+const structuredData={
+ '@context':'https://schema.org',
+ '@graph':[
+  {'@type':'Organization','@id':new URL('/#organization',site.origin).href,name:site.name,url:site.origin.href,logo:{'@type':'ImageObject',url:new URL('/hero/ordersounds-logo.png',site.assetOrigin).href}},
+  {'@type':'WebSite','@id':new URL('/#website',site.origin).href,name:site.name,url:site.origin.href,inLanguage:'en',publisher:{'@id':new URL('/#organization',site.origin).href}},
+  {'@type':'WebPage','@id':canonical.href+'#webpage',url:canonical.href,name:title,description,inLanguage:'en',isPartOf:{'@id':new URL('/#website',site.origin).href},about:{'@id':new URL('/#organization',site.origin).href},primaryImageOfPage:{'@type':'ImageObject',url:image,width:1200,height:630}},
+ ],
+};
 ---
 <!doctype html>
 <html lang="en">
@@ -11,6 +20,7 @@ const assetUrl = new URL(import.meta.env.PUBLIC_ASSET_URL || 'https://ordersound
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width" />
     <meta name="description" content={description} />
+    <meta name="robots" content={noindex?'noindex, follow':'index, follow, max-image-preview:large'} />
     <meta name="theme-color" content="#f5f0ea" />
     <link rel="icon" type="image/png" href="/hero/ordersounds-logo.png" />
     <link rel="preload" href="/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin />
@@ -18,11 +28,21 @@ const assetUrl = new URL(import.meta.env.PUBLIC_ASSET_URL || 'https://ordersound
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
-    <link rel="canonical" href={siteUrl.href} />
-    <meta property="og:url" content={siteUrl.href} />
-    <meta property="og:image" content={new URL('/hero/sleeve-front.webp', assetUrl).href} />
-    <meta property="og:image:alt" content="OrderSounds record sleeve in warm ivory with a purple optical arc" />
+    <link rel="canonical" href={canonical.href} />
+    <meta property="og:url" content={canonical.href} />
+    <meta property="og:image" content={image} />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:locale" content="en_GB" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={imageAlt} />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={image} />
+    <meta name="twitter:image:alt" content={imageAlt} />
+    <script type="application/ld+json" set:html={JSON.stringify(structuredData).replace(/</g,'\\u003c')} />
     <title>{title}</title>
   </head>
   <body>

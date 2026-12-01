@@ -1,5 +1,6 @@
 ---
-const deskUrl = import.meta.env.PUBLIC_DESK_URL || 'https://desk.ordersounds.com/';
+import {site} from '../config/site';
+const deskUrl=site.deskUrl;
 const questions = [
  ['Who will I be working with?', 'Desk’s AI manager connects your music, plans and materials. The OrderSounds team handles the work we agree with you. You can see who’s responsible and which decisions need your approval.'],
  ['I already have a manager or team. Can we work together?', 'Yes. Keep the people you trust. We agree where OrderSounds can help and who owns each part, so the work connects with what your team is already doing.'],
@@ -11,5 +12,5 @@ const questions = [
  <div class="editorial-wrap faq-layout"><div data-reveal><h2 id="faq-title">Before we start.</h2></div><div class="faq-list" data-reveal>{questions.map(([q,a]) => <details><summary>{q}<span aria-hidden="true">+</span></summary><p>{a}</p></details>)}</div></div>
 </section>
 <section class="desk-invitation" aria-labelledby="invitation-title">
- <div class="editorial-wrap" data-reveal><h2 id="invitation-title">Bring us<br /><span>what’s next.</span></h2><div class="desk-invitation-actions"><a class="desk-invitation-primary" href="https://ordersounds.com/contact/">Work with OrderSounds <span aria-hidden="true">↗</span></a><a class="editorial-link" href={deskUrl}>Enter Desk <span aria-hidden="true">↗</span></a></div></div>
+ <div class="editorial-wrap" data-reveal><h2 id="invitation-title">Bring us<br /><span>what’s next.</span></h2><div class="desk-invitation-actions"><a class="desk-invitation-primary" href={new URL('/contact/',site.origin).href}>Work with OrderSounds <span aria-hidden="true">↗</span></a><a class="editorial-link" href={deskUrl}>Enter Desk <span aria-hidden="true">↗</span></a></div></div>
 </section>

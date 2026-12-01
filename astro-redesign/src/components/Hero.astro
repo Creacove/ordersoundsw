@@ -1,6 +1,7 @@
 ---
 import HeroScene from './HeroScene.jsx';
-const deskUrl = import.meta.env.PUBLIC_DESK_URL || 'https://desk.ordersounds.com/';
+import {site,mainNavigation} from '../config/site';
+const deskUrl=site.deskUrl;
 ---
 <section class="hero" data-hero>
   <div class="studio" aria-hidden="true"><div class="studio__light"></div><div class="studio__floor"></div><div class="studio__leaves"></div></div>
@@ -11,8 +12,8 @@ const deskUrl = import.meta.env.PUBLIC_DESK_URL || 'https://desk.ordersounds.com
       <span class="brand__divider"></span>
       <span class="brand__desk">Desk</span>
     </a>
-    <nav class="desktop-navigation" aria-label="Main navigation"><a href="#the-work">Desk in action</a><a href="#what-desk-does">Our team</a><a href="https://ordersounds.com/how-it-works/">How it works</a><a href="https://ordersounds.com/pricing/">Pricing</a><a class="nav-enter" href={deskUrl}>Enter Desk <span aria-hidden="true">↗</span></a></nav>
-    <details class="mobile-navigation"><summary aria-label="Open navigation"><span class="navigation-glyph" aria-hidden="true"><i></i><i></i></span></summary><nav aria-label="Mobile navigation"><a href="#the-work">Desk in action</a><a href="#what-desk-does">Our team</a><a href="https://ordersounds.com/how-it-works/">How it works</a><a href="https://ordersounds.com/pricing/">Pricing</a><a href={deskUrl}>Enter Desk <span aria-hidden="true">↗</span></a></nav></details>
+    <nav class="desktop-navigation" aria-label="Main navigation">{mainNavigation.map(item=><a href={item.href}>{item.label}</a>)}<a class="nav-enter" href={deskUrl}>Enter Desk <span aria-hidden="true">↗</span></a></nav>
+    <details class="mobile-navigation"><summary aria-label="Open navigation"><span class="navigation-glyph" aria-hidden="true"><i></i><i></i></span></summary><nav aria-label="Mobile navigation">{mainNavigation.map(item=><a href={item.href}>{item.label}</a>)}<a href={deskUrl}>Enter Desk <span aria-hidden="true">↗</span></a></nav></details>
   </header>
 
   <div class="hero__copy" data-hero-copy>
