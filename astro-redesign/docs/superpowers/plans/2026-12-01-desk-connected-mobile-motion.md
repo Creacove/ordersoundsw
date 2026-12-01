@@ -1,0 +1,12 @@
+# Connected mobile work and scroll entrance
+
+User issue: Open work teleports to a remote pane on mobile; casual scrolling misses the useful output and review. Preserve three samples, actual task assignment and review semantics, desktop composition, approved opening and human delivery.
+
+Implementation: one attachment group contains the source card and expanded work on mobile. Move the existing pane into this group at the mobile breakpoint, restore desktop sibling placement at larger widths. Shared border, background and continuous corners make one object. Show a small static image/output preview and review cue inside the closed attachment. Opening extends this object in place with a260ms height/opacity transition; no automatic viewport jump. Clicking its header again closes it; a bottom Close work returns focus. Interruptions cancel cleanly; keyboard/reduced motion instant.
+
+Motion: once when the sample enters view, reveal the question, then a brief word-by-word reply appearance, then its attached work. The full response remains in the accessibility tree and has its final layout from the start. No per-character DOM mutation, cursor, fake loading, looping, auto-switching, or automatic approval. Cancel all introduction motion immediately on interaction, leaving final readable content. Subsequent conversation switches retain a single180ms transition. Observer disconnects after one entrance. Static reduced-motion/noJS fallback.
+
+QA: verify attached pane follows source with no composer between; unchanged scroll position when pointer opening; open/close/reopen/rapid action; breakpoint moves; keyboard focus; all3 scenarios and assignment/approval state; screenshots320/390/768/1536; first entrance and interruption/reduced motion; passing build and public deployment verification.
+
+
+Final implementation and QA: mobile attachment group animates measured height (compact preview ↔ full work), rather than replacing a remote pane. Pointer opening verified0px scroll delta and0px gap. Separate intro animation handles prevent interaction from cancelling an accordion. Closing pane becomes inert immediately. Focus returns to the source before hiding on breakpoint change. Intro uses a presentation copy of words, with untouched full accessible text; all words reserve their final space. Independent review identified interruption/inert/focus risks; corrected. Tested all3 samples at320/390/768/1536 with no overflow and working assignments/decisions, keyboard heading focus, reduced motion0animations, rapid reversal and reset.

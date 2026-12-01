@@ -7,6 +7,12 @@ export function initDeskDemo(root: HTMLElement) {
  const announcement=root.querySelector<HTMLElement>('[data-demo-announcement]')!;
  const announce=(text:string)=>{announcement.textContent=text;};
  const stop=()=>root.getAnimations({subtree:true}).forEach(a=>a.cancel());
+ let introPlayed=false;
+ const introAnimations:Animation[]=[];
+ // Any interaction finishes the presentation immediately. Reading never waits on motion.
+ const finishIntro=()=>{introPlayed=true;introAnimations.forEach(animation=>animation.cancel());};
+ root.addEventListener('pointerdown',finishIntro,{capture:true});
+ root.addEventListener('keydown',finishIntro,{capture:true});
  const enter=(element:HTMLElement,pointer:boolean)=>{
   stop();
   if(pointer&&!reduced.matches)element.animate([{opacity:0,transform:'translateY(5px)'},{opacity:1,transform:'translateY(0)'}],{duration:180,easing:'cubic-bezier(.23,1,.32,1)'});
@@ -14,7 +20,16 @@ export function initDeskDemo(root: HTMLElement) {
  const syncExpanded=()=>threads.forEach(thread=>{
   const open=!mobile.matches||thread.dataset.workOpen==='true';
   thread.querySelector('[data-open-work]')?.setAttribute('aria-expanded',String(open));
-  thread.querySelector('.desk-workpane')?.setAttribute('aria-hidden',String(!open));
+  const pane=thread.querySelector<HTMLElement>('.desk-workpane')!;
+  if(!open&&pane.contains(document.activeElement))thread.querySelector<HTMLButtonElement>('[data-open-work]')!.focus({preventScroll:true});
+  pane.setAttribute('aria-hidden',String(!open));pane.inert=!open;
+  thread.querySelector<HTMLElement>('[data-open-label]')!.textContent=mobile.matches&&open?'Close work':'Open work';
+  thread.querySelector<HTMLElement>('[data-open-arrow]')!.textContent=mobile.matches&&open?'↑':'↗';
+ });
+ const placePanes=()=>threads.forEach(thread=>{
+  const pane=thread.querySelector<HTMLElement>('.desk-workpane')!;
+  const destination=mobile.matches?thread.querySelector<HTMLElement>('.desk-attached-group')!:thread;
+  if(pane.parentElement!==destination)destination.append(pane);
  });
  function select(button:HTMLButtonElement,pointer:boolean){
   stop();
@@ -37,28 +52,49 @@ export function initDeskDemo(root: HTMLElement) {
  });
  threads.forEach(thread=>{
   const opener=thread.querySelector<HTMLButtonElement>('[data-open-work]')!;
+  const attachment=thread.querySelector<HTMLElement>('.desk-attached-group')!;
   const pane=thread.querySelector<HTMLElement>('.desk-workpane')!;
   const artifact=thread.querySelector<HTMLElement>('.desk-artifact-view')!;
   const inspector=thread.querySelector<HTMLElement>('.desk-task-inspector')!;
   const taskButton=thread.querySelector<HTMLButtonElement>('[data-open-task]')!;
   const approval=thread.querySelector<HTMLButtonElement>('[data-sample-approve]')!;
+  let accordion:Animation|null=null;
   function showArtifact(){thread.dataset.taskView='false';inspector.hidden=true;artifact.hidden=false;}
+  function closeWork(pointer:boolean){
+   const from=attachment.getBoundingClientRect().height;
+   accordion?.cancel();
+   thread.dataset.workOpen='false';syncExpanded();
+   if(pointer&&!reduced.matches){
+    const to=attachment.getBoundingClientRect().height;
+    const animation=attachment.animate([{height:from+'px'},{height:to+'px'}],{duration:220,easing:'cubic-bezier(.23,1,.32,1)'});
+    accordion=animation;
+    animation.finished.catch(()=>{}).finally(()=>{if(accordion===animation)accordion=null;});
+   }
+  }
   opener.addEventListener('click',event=>{
-   thread.dataset.workOpen='true';showArtifact();syncExpanded();enter(pane,event.detail>0);
-   if(mobile.matches){pane.querySelector<HTMLButtonElement>('[data-close-work]')!.focus({preventScroll:true});pane.scrollIntoView({block:'start',behavior:'auto'});}
-   else if(event.detail===0){
+   if(mobile.matches&&thread.dataset.workOpen==='true'){closeWork(event.detail>0);return;}
+   const from=mobile.matches?attachment.getBoundingClientRect().height:0;
+   accordion?.cancel();accordion=null;pane.style.display='';thread.dataset.workOpen='true';showArtifact();syncExpanded();
+   if(mobile.matches){
+    if(event.detail>0&&!reduced.matches){
+     const height=attachment.getBoundingClientRect().height;
+     const animation=attachment.animate([{height:from+'px'},{height:height+'px'}],{duration:260,easing:'cubic-bezier(.23,1,.32,1)'});
+     accordion=animation;animation.finished.catch(()=>{}).finally(()=>{if(accordion===animation)accordion=null;});
+    }
+   }else enter(pane,event.detail>0);
+   if(event.detail===0){
     const heading=artifact.querySelector<HTMLElement>('h3')!;
     heading.tabIndex=-1;heading.focus({preventScroll:true});
    }
    announce('Opened '+thread.querySelector('.desk-work-meta>span')!.textContent+'.');
   });
   thread.querySelector('[data-close-work]')!.addEventListener('click',()=>{
-   stop();thread.dataset.workOpen='false';syncExpanded();opener.focus({preventScroll:true});opener.scrollIntoView({block:'nearest',behavior:'auto'});
+   closeWork(false);opener.focus({preventScroll:true});opener.scrollIntoView({block:'nearest',behavior:'auto'});
   });
   taskButton.addEventListener('click',event=>{
    artifact.hidden=true;inspector.hidden=false;thread.dataset.taskView='true';enter(inspector,(event as MouseEvent).detail>0);
    inspector.querySelector<HTMLElement>('[data-task-heading]')!.focus({preventScroll:true});
-   if(mobile.matches)pane.scrollIntoView({block:'start',behavior:'auto'});
+   // The inspector stays inside the same attached object; it does not navigate elsewhere.
   });
   thread.querySelector('[data-back-work]')!.addEventListener('click',()=>{stop();showArtifact();taskButton.focus({preventScroll:true});});
   const assignee=thread.querySelector<HTMLSelectElement>('[data-task-assignee]')!;
@@ -72,6 +108,7 @@ export function initDeskDemo(root: HTMLElement) {
    stop();approval.textContent='✓ '+approval.dataset.accepted;approval.disabled=true;
    thread.querySelector<HTMLElement>('[data-work-status]')!.textContent=approval.dataset.accepted!;
    thread.querySelector<HTMLElement>('[data-attached-status]')!.textContent=thread.dataset.deskThread==='creative'?'Selected in sample':'Approved in sample';
+   thread.querySelector<HTMLElement>('[data-preview-status]')!.textContent=approval.dataset.accepted+' in sample';
    thread.querySelector<HTMLElement>('[data-decision-prompt]')!.textContent='Saved in this sample';
    const receipt=thread.querySelector<HTMLElement>('[data-sample-receipt]')!;receipt.hidden=false;receipt.textContent=approval.dataset.receipt!;
    announce(approval.dataset.receipt!);
@@ -89,12 +126,33 @@ export function initDeskDemo(root: HTMLElement) {
    const approval=thread.querySelector<HTMLButtonElement>('[data-sample-approve]')!;approval.disabled=false;approval.textContent=approval.dataset.action!;
    thread.querySelector<HTMLElement>('[data-work-status]')!.textContent='Ready for review';
    thread.querySelector<HTMLElement>('[data-attached-status]')!.textContent='';
+   thread.querySelector<HTMLElement>('[data-preview-status]')!.textContent='Prepared for your review';
    thread.querySelector<HTMLElement>('[data-decision-prompt]')!.textContent='Waiting for your review';
    const receipt=thread.querySelector<HTMLElement>('[data-sample-receipt]')!;receipt.hidden=true;receipt.textContent='';
   });
   select(choices[0],false);announce('Sample reset. The next release conversation is selected.');
  });
- mobile.addEventListener('change',()=>{stop();syncExpanded();});
+ mobile.addEventListener('change',()=>{stop();threads.forEach(thread=>thread.querySelector<HTMLElement>('.desk-workpane')!.style.display='');syncExpanded();placePanes();});
  reduced.addEventListener('change',()=>{if(reduced.matches)stop();});
- syncExpanded();
+ placePanes();syncExpanded();
+ const observer=new IntersectionObserver(entries=>{
+  if(introPlayed||!entries.some(entry=>entry.isIntersecting))return;
+  introPlayed=true;observer.disconnect();
+  if(reduced.matches)return;
+  const thread=threads.find(t=>!t.hidden)!;
+  const question=thread.querySelector<HTMLElement>('.desk-question')!;
+  const answer=thread.querySelector<HTMLElement>('.desk-answer')!;
+  const paragraph=answer.querySelector<HTMLParagraphElement>('p')!;
+  const words=paragraph.textContent!.split(/\s+/);
+  // Accessible text is untouched; only a presentation copy is split for the first reveal.
+  const accessible=document.createElement('span');accessible.className='desk-sr-only';accessible.textContent=paragraph.textContent;
+  const visual=document.createElement('span');visual.setAttribute('aria-hidden','true');
+  words.forEach((word,index)=>{const span=document.createElement('span');span.textContent=word+(index<words.length-1?' ':'');visual.append(span);});
+  paragraph.replaceChildren(accessible,visual);
+  introAnimations.push(question.animate([{opacity:.3,transform:'translateY(8px)'},{opacity:1,transform:'translateY(0)'}],{duration:300,easing:'cubic-bezier(.23,1,.32,1)'}));
+  introAnimations.push(answer.querySelector('span')!.animate([{opacity:.25},{opacity:1}],{duration:220,delay:120,fill:'backwards'}));
+  [...visual.children].forEach((word,index)=>introAnimations.push(word.animate([{opacity:.15},{opacity:1}],{duration:180,delay:180+index*18,fill:'backwards',easing:'ease-out'})));
+  introAnimations.push(thread.querySelector(mobile.matches?'.desk-attached-group':'.desk-attached-work')!.animate([{opacity:.25,transform:'translateY(7px)'},{opacity:1,transform:'translateY(0)'}],{duration:320,delay:400,fill:'backwards',easing:'cubic-bezier(.23,1,.32,1)'}));
+ },{rootMargin:'0px 0px -15% 0px',threshold:.2});
+ observer.observe(root.querySelector('.desk-conversation')!);
 }
