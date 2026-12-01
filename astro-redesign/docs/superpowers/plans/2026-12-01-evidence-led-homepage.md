@@ -16,7 +16,7 @@ Exploration: compare (A) separate service rows with static work folder against (
 - [x] Align creative action imagery with cup direction if generated image passes review. Record fictional provenance.
 - [x] Revise FAQ and closing for agreed work, existing teams, one campaign, required starting material. Keep working destinations; no new pricing/page work.
 - [x] Verify 320/390/768/1536 layouts, screenshots, keyboard switching, stable selected panel, reduced motion, noJS content, CTA targets, no loaded asset errors. Build. Independent critique of screenshots and final copy.
-- [ ] Commit/push and publish existing Netlify preview; verify actual served assets and new content. Record remaining external validation gap.
+- [x] Commit/push and publish existing Netlify preview; verify actual served assets and new content. Record remaining external validation gap.
 
 ## Content argument
 Opening: make music / work handled / one next move. Demo: judgment and tangible outputs informed by artist context. Human delivery: responsibility for agreed work, not just advice. Music photograph: emotional pause. Questions: working relationship, existing team, one campaign, starting information. Close: bring us what is next, or enter Desk.
@@ -32,3 +32,7 @@ External validation remains unavailable: no real participant comprehension test,
 
 ## Browser/build evidence
 Build passed. Production preview verified all three keyboard-selectable examples, exactly one visible panel, equal822px stage height after entrance settles, functional context disclosures, reduced-motion zero panel animations, no broken loaded images, no horizontal overflow at320/390/768/1536. No-JavaScript renders all3 cases and human delivery. Temporary design study removed from public output (404). Demo replies28/29/31 words and visible work71/86/94, within budgets. Contrast review darkened new small functional labels that were below4.5:1. Opening components, scripts and journey styles unchanged.
+
+
+## Publication
+Source26d566f pushed to codex/homepage-completion. Existing Netlify site updated: https://ordersounds-hero-preview.netlify.app/ . Deploy6b0eda15be40fd35dab2e096 ready. Public mobile browser confirms new management/marketing/rollouts metadata, one human-delivery section, no standalone context section, new cup-action asset, all3 named responsibility roles, no runtime errors, no broken loaded images and no horizontal overflow. Internal study route returns404. Existing HeroScene/SectionTwo client hashes unchanged, preserving opening choreography. Real visitor research and client proof remain the explicit external validation gaps.
