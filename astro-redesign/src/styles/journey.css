@@ -64,15 +64,15 @@
 }
 
 /* One reading plane belongs to the object rail, rather than two scrolling headings. */
-.chapter--work{min-height:160svh}.chapter--signals{min-height:165svh}
-.object-stage>.section-two__copy,.object-stage>.section-three__copy{position:absolute;left:7.7%;top:28%;z-index:30;pointer-events:none;opacity:0;will-change:clip-path,opacity;}
+.chapter--work{min-height:160svh}.chapter--signals{min-height:190svh}
+.object-stage>.section-two__copy,.object-stage>.section-three__copy{position:absolute;left:7.7%;top:28%;z-index:30;pointer-events:none;opacity:0;}
 .object-stage>.section-two__copy{width:38%}
 .object-stage>.section-three__copy{width:32%}
 @media(max-width:1000px){
  .object-stage>.section-two__copy,.object-stage>.section-three__copy{top:12%;left:7%;width:86%}
 }
 @media(max-width:600px){
- .chapter--work{min-height:165svh}.chapter--signals{min-height:175svh}
+ .chapter--work{min-height:165svh}.chapter--signals{min-height:190svh}
  .object-stage>.section-two__copy,.object-stage>.section-three__copy{top:6%;left:7%;width:88%;margin:0}
  .object-stage .section-two__stage{top:38%;height:50%}
 }
@@ -91,3 +91,22 @@
 }
 
 @media(min-width:1001px){.s2-business{left:75%;width:25%}.s2-next{left:74%;width:24%}}
+
+/* The decision resolves above the fold, then holds before the rail releases. */
+@media(min-width:1001px){
+ .object-stage .s3-decision{top:40%;left:49%;width:37%}
+ .object-stage .s3-action{top:52%;left:53%;width:min(34%,54svh)}
+}
+@media(min-width:601px) and (max-width:1000px){
+ .object-stage .s3-stage{top:32%;height:62%}
+ .object-stage .s3-decision{top:34%;left:12%;width:74%}
+ .object-stage .s3-action{top:44%;left:20%;width:min(68%,48svh)}
+}
+@media(max-width:600px){
+ .object-stage .section-two__stage{top:33%;height:53%}
+ .object-stage .s3-stage{top:31%;height:65%}
+ .object-stage .s3-decision{top:37%;left:7%;width:86%}
+ .object-stage .s3-action{top:48%;left:3%;width:min(96%,59svh)}
+}
+
+.object-stage .s3-action p{white-space:normal;line-height:1.3}

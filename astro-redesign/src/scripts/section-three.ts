@@ -5,12 +5,10 @@ gsap.registerPlugin(ScrollTrigger);
 
 export function setupSectionThree(bundle:{left:number;top:number;width:number}){
  const root=document.querySelector<HTMLElement>('.chapter--signals .section-three')!;
- const chapter=document.querySelector<HTMLElement>('.chapter--signals')!;
- const objectStage=document.querySelector<HTMLElement>('.object-stage')!;
+  const objectStage=document.querySelector<HTMLElement>('.object-stage')!;
  const find=(s:string)=>objectStage.querySelector<HTMLElement>(s) ?? root.querySelector<HTMLElement>(s)!;
- const images=[...objectStage.querySelectorAll<HTMLImageElement>('.s3-stage img[data-src]')];
+ const images=[...objectStage.querySelectorAll<HTMLImageElement>('.s3-stage img')];
  const load=()=>Promise.all(images.map(img=>{
-  if(img.dataset.src&&!img.getAttribute('src'))img.src=img.dataset.src;
   return img.decode().catch(()=>{});
  }));
  const area=objectStage.getBoundingClientRect();
@@ -63,8 +61,8 @@ export function setupSectionThree(bundle:{left:number;top:number;width:number}){
     x:30,y:-10,rotation:3,opacity:.42,duration:.58,ease:'power2.inOut'
    },.84)
   .to(find('.s3-stack'),{opacity:.30,duration:.48},.84)
-  .to(find('.s3-stack'),{opacity:.08,duration:.34},1.36)
-  .to(find('.s3-lens'),{opacity:.08,duration:.34},1.36)
+  .to(find('.s3-stack'),{opacity:0,duration:.34},1.36)
+  .to(find('.s3-lens'),{opacity:0,duration:.34},1.36)
   .fromTo(find('.s3-decision'),{y:25,opacity:0},{
     opacity:1,y:0,duration:.48,ease:'power3.out'
    },1.38)
@@ -82,8 +80,7 @@ const showStatic=()=>{
  if(!reduced.matches)return;
  const root=document.querySelector<HTMLElement>('.section-three')!;
  root.inert=false;
- document.querySelectorAll<HTMLImageElement>('.s3-stage img[data-src]').forEach(img=>{
-  img.src=img.dataset.src!;
+ document.querySelectorAll<HTMLImageElement>('.s3-stage img').forEach(img=>{
   img.loading='lazy';
  });
 };

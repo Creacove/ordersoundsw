@@ -132,7 +132,7 @@ function Record() {
         } else if (timeline.isActive()) {
           timeline.reversed(!timeline.reversed());
         } else if (timeline.time() >= 3.73) {
-          timeline.seek(4.65).reverse();
+          timeline.seek(3.73).reverse();
         } else timeline.seek(2.5).play();
       };
       button.addEventListener('click', turn);
@@ -165,19 +165,20 @@ function Record() {
         },
       };
       let savedTime = timeline.time();
-      let handoffActive=false, handoffAngle=0, handoffWasPlaying=false;
+      let handoffActive=false, handoffAngle=0, handoffShadow=0, handoffWasPlaying=false;
       const scrubHandoff = event => {
         const progress=event.detail.progress;
         if(progress>0){
           if(!handoffActive){
             savedTime=timeline.time();handoffAngle=sleeve.current.rotation.y;
+            handoffShadow=Number(gsap.getProperty(contactShadow,'x'))||0;
             handoffWasPlaying=timeline.isActive();handoffActive=true;
           }
           timeline.pause();
           const eased=gsap.parseEase('power2.inOut')(progress);
           sleeve.current.rotation.y=handoffAngle*(1-eased);
           disc.current.position.z=-.10;
-          gsap.set(contactShadow,{x:36*(1-eased)});
+          gsap.set(contactShadow,{x:handoffShadow*(1-eased)});
           update();
         }else if(handoffActive){
           handoffActive=false;timeline.seek(savedTime);
@@ -188,7 +189,9 @@ function Record() {
       hero.addEventListener('desk:handoff',scrubHandoff);
       scrubHandoff({detail:{progress:Number(hero.dataset.handoffProgress||0)}});
       const motionChange = () => {
-        timeline.pause().seek(timeline.time() >= 3.14 ? 8 : 0);
+        handoffActive=false;
+        savedTime=timeline.time() >= 3.14 ? 8 : 0;
+        timeline.pause().seek(savedTime);
         update(); syncAccessibility();
       };
       motion.addEventListener('change', motionChange);

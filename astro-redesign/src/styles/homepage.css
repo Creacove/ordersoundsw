@@ -23,3 +23,13 @@
 #the-work,#what-desk-does,#questions{scroll-margin-top:32px}
 summary:focus-visible,select:focus-visible{outline:3px solid #8055b7;outline-offset:5px}
 section[tabindex="-1"]:focus{outline:none}
+
+/* The navigation mark is a small functional object, with a full touch target. */
+@media(max-width:900px){
+ .mobile-navigation summary{width:44px;height:44px;padding:11px;justify-content:center;border:1px solid #b9aaa066;border-radius:50%;background:#fffcf766}
+ .mobile-navigation summary>.navigation-glyph{display:flex;position:relative;flex-direction:column;justify-content:center;gap:5px;width:19px;height:20px;transform:none}
+ .navigation-glyph i{display:block;height:1px;width:19px;background:currentColor;transition:transform 180ms cubic-bezier(.23,1,.32,1)}
+ .mobile-navigation[open] summary>.navigation-glyph{transform:none}
+ .mobile-navigation[open] .navigation-glyph i:first-child{transform:translateY(3px) rotate(45deg)}
+ .mobile-navigation[open] .navigation-glyph i:last-child{transform:translateY(-3px) rotate(-45deg)}
+}

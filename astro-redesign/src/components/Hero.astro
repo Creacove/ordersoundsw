@@ -12,7 +12,7 @@ const deskUrl = import.meta.env.PUBLIC_DESK_URL || 'https://desk.ordersounds.com
       <span class="brand__desk">Desk</span>
     </a>
     <nav class="desktop-navigation" aria-label="Main navigation"><a href="#the-work">Desk in action</a><a href="#what-desk-does">Our team</a><a href="https://ordersounds.com/how-it-works/">How it works</a><a href="https://ordersounds.com/pricing/">Pricing</a><a class="nav-enter" href={deskUrl}>Enter Desk <span aria-hidden="true">↗</span></a></nav>
-    <details class="mobile-navigation"><summary>Menu <span aria-hidden="true">+</span></summary><nav aria-label="Mobile navigation"><a href="#the-work">Desk in action</a><a href="#what-desk-does">Our team</a><a href="https://ordersounds.com/how-it-works/">How it works</a><a href="https://ordersounds.com/pricing/">Pricing</a><a href={deskUrl}>Enter Desk <span aria-hidden="true">↗</span></a></nav></details>
+    <details class="mobile-navigation"><summary aria-label="Open navigation"><span class="navigation-glyph" aria-hidden="true"><i></i><i></i></span></summary><nav aria-label="Mobile navigation"><a href="#the-work">Desk in action</a><a href="#what-desk-does">Our team</a><a href="https://ordersounds.com/how-it-works/">How it works</a><a href="https://ordersounds.com/pricing/">Pricing</a><a href={deskUrl}>Enter Desk <span aria-hidden="true">↗</span></a></nav></details>
   </header>
 
   <div class="hero__copy" data-hero-copy>
@@ -39,6 +39,7 @@ const deskUrl = import.meta.env.PUBLIC_DESK_URL || 'https://desk.ordersounds.com
 
 <script>
  const menu=document.querySelector<HTMLDetailsElement>('.mobile-navigation');
+ menu?.addEventListener('toggle',()=>menu.querySelector('summary')?.setAttribute('aria-label',menu.open?'Close navigation':'Open navigation'));
  menu?.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{
   menu.open=false;
   const href=link.getAttribute('href');
