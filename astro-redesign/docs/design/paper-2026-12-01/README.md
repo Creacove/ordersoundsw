@@ -15,3 +15,11 @@ Independent designer screenshot review identified a slow introduction, microtype
 
 ## Evidence limits
 The workspaces and generated editorial images are authored demonstrations, not client results. No customer-conversion or comprehension test was available; visual and functional QA do not establish conversion performance.
+
+
+## Subsequent correction: a real software excerpt
+The user rejected the unboxed Manager layout because it reads as marketing text. It has been superseded by a bounded, interactive Desk window: a conversation rail, artist bubble, concise Manager reply, attached work, work inspector and local review action. The human-delivery photograph remains. New desktop source is interactive-desktop.jsx. Mobile and task inspector were designed and screenshot-reviewed in Paper; the weekly tool limit blocked their JSX exports. Old exports above are design history, not the current implementation specification.
+
+The task inspector draws from Desk MissionTaskSheet, DeliveryTaskEditor and TaskAssigneeControl. Assignment, waiting state, instructions and completion criterion remain separate. Fictional Alex/Jordan/Rae demonstrate reassignment; no real client or staff data is used.
+
+Independent reviewer found two final interaction defects: creative selection was labelled approval, and desktop keyboard opening did not focus the artifact. Both corrected and verified. Browser test:12 width/scenario combinations (320/390/768/1536 ×3), no horizontal overflow; local approval receipts for all3; assignment persistence and reset; mobile open/close and focus return; arrow-key scenario selection; reduced motion zero animations; noJS content readable. A screenshot review is not a customer comprehension or conversion test.

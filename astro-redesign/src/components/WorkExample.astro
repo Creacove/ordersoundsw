@@ -1,47 +1,55 @@
 ---
+import '../styles/desk-demo.css';
 import ManagerReleaseExample from './ManagerReleaseExample.astro';
 import ManagerCreativeExample from './ManagerCreativeExample.astro';
 import ManagerPressExample from './ManagerPressExample.astro';
-import WorkOwnership from './WorkOwnership.astro';
 const deskUrl=import.meta.env.PUBLIC_DESK_URL||'https://desk.ordersounds.com/';
 const examples=[
- {id:'release',label:'The next release',question:'The last single is finally finding people. The next song is ready. Do we release it or keep going?',context:'Still Here is out. After You is ready. The live performance and press handoff are still pending.',reply:'Don’t close this chapter yet. Let After You follow naturally, with the performance and press materials ready before you announce a date.',owners:[['Desk Manager','Prepare the release direction'],['OrderSounds team','Coordinate agreed materials'],['You','Approve the sequence']]},
- {id:'creative',label:'Tonight’s shoot',question:'It’s about missing someone without wanting them back. I’m filming alone tonight. One room, one lamp. No talking to camera.',context:'Missing someone without wanting them back. One room, one lamp. No talking to camera.',reply:'Play the contradiction. Set two cups down, catch yourself, then put one away. Start the chorus on that movement. I’ve kept this to three takes you can shoot alone.',owners:[['Desk Manager','Prepare the creative direction'],['OrderSounds team','Review the returned takes'],['You','Record the three takes']]},
- {id:'press',label:'The introduction',question:'An editor asked to hear the unreleased single. What should I send?',context:'An editor has asked for a first listen. The song is unreleased; the date is not public.',reply:'Keep it private. I’ve put the master, story, photos and release details together. The note explains why this song follows Still Here. Confirm the recipient and embargo before it goes out.',owners:[['Desk Manager','Prepare the listening package'],['OrderSounds team','Check materials and details'],['You','Approve recipient and timing']]},
+ {id:'release',label:'The next release',shortLabel:'Next release',question:'Still Here is still growing. Should we put After You out yet?',reply:'Keep Still Here moving. Introduce After You next, but hold the date until the performance and press handoff are ready.',work:'Release sequence',summary:'Still Here → After You · 3 steps',image:'/editorial/release-worlds.webp',action:'Approve sequence',accepted:'Sequence approved',receipt:'Sequence approved in this sample. No release date has been set.',task:{title:'Record the live performance',owners:['You','Rae · Your team'],state:'Next up',timing:'Before announcing the date',next:'Record the performance and return it in Desk before the release date is announced.',purpose:'Give After You a performance that carries the story into the next chapter.',steps:['Record one complete performance with a clean view and clear audio.','Return the take for review before the release date is announced.'],finished:'A complete performance with clear audio, returned for review.'}},
+ {id:'creative',label:'Tonight’s shoot',shortLabel:'Tonight’s shoot',question:'I miss them. I don’t want them back. One room and a lamp—what do I film tonight?',reply:'Make the habit visible: set out two cups, catch yourself, put one away on the chorus. I’ve mapped three takes.',work:'Tonight’s shot plan',summary:'One room · Three takes',image:'/editorial/chorus-cup-action.webp',action:'Use this shot plan',accepted:'Shot plan selected',receipt:'Shot plan selected in this sample. Recording is the next step.',task:{title:'Review the returned takes',owners:['Alex · OrderSounds','Jordan · OrderSounds'],state:'Waiting for takes',timing:'After the three takes arrive',next:'Waiting for your three takes. Then the assigned reviewer takes over.',purpose:'Choose the take that makes the hesitation and chorus entry read clearly.',steps:['Check the pause, cup movement and chorus entry against the shot plan.','Choose one take and return exact trim points or timestamped changes.'],finished:'Chosen take and timestamped edit notes returned to the artist.'}},
+ {id:'press',label:'The introduction',shortLabel:'Press request',question:'An editor asked for a first listen to After You. What do I send?',reply:'Send one private package, not loose files. I’ve prepared the master, story and press materials. Confirm the recipient and embargo before sharing.',work:'Private listening package',summary:'Master · Story · Press materials',image:'/editorial/release-worlds.webp',action:'Approve package',accepted:'Package approved',receipt:'Package approved in this sample. Nothing has been sent.',task:{title:'Confirm recipient & embargo',owners:['You','Rae · Your team'],state:'Needs your review',timing:'Before sharing the package',next:'Check the editor’s details and any agreed embargo before the package is shared.',purpose:'Keep the unreleased record and release details with the intended recipient.',steps:['Confirm the editor’s email and the materials they requested.','Check the listening restrictions and any agreed embargo.'],finished:'Recipient and embargo confirmed, with approved materials ready to share.'}},
 ];
 ---
-<section class="manager-demo" id="the-work" aria-labelledby="manager-demo-title">
+<section class="desk-showcase" id="the-work" aria-labelledby="desk-showcase-title">
  <div class="editorial-wrap">
-  <div class="manager-demo-top"><div class="manager-demo-intro" data-reveal><h2 id="manager-demo-title">Your manager’s<br /><span>on it.</span></h2><p>Talk through what’s happening.<br />Leave with work you can use.</p></div>
-   <div class="manager-choices" role="group" aria-label="Choose a situation">{examples.map((example,i)=><button type="button" data-manager-choice={example.id} aria-pressed={i===0?'true':'false'} aria-controls={'manager-'+example.id}><span>{example.label}</span><span aria-hidden="true">↗</span></button>)}</div>
-  </div>
-  <div class="manager-workspace" data-reveal aria-label="Interactive Desk product demonstration using fictional music">
-   <div class="manager-workspace-top"><span class="manager-product"><img src="/hero/ordersounds-logo.png" width="27" height="27" alt="" />Desk <span>/ Sample workspace</span></span><a href={deskUrl}>Enter Desk <span aria-hidden="true">↗</span></a></div>
-   <div class="manager-case-stage">{examples.map((example,i)=><div class="manager-case" id={'manager-'+example.id} data-manager-case={example.id} hidden={i!==0} role="region" aria-label={example.label}>
-    <div class="manager-exchange"><span class="artist-question-label">You</span><p class="artist-question">{example.question}</p><div class="manager-reply"><span><img src="/hero/ordersounds-logo.png" width="22" height="22" alt="" />Your manager</span><p>{example.reply}</p></div><WorkOwnership items={example.owners} /><a class="manager-talk" href={deskUrl}>Talk with your manager <span aria-hidden="true">↗</span></a></div>
-    <div class="manager-work"><details class="work-context"><summary>What your manager knows <span aria-hidden="true">+</span></summary><p>{example.context}</p></details>{example.id==='release'?<ManagerReleaseExample />:example.id==='creative'?<ManagerCreativeExample />:<ManagerPressExample />}</div>
-   </div>)}</div>
+  <header class="desk-showcase-heading"><h2 id="desk-showcase-title">Your manager’s <span>on it.</span></h2><a class="editorial-link" href={deskUrl}>Enter Desk <span aria-hidden="true">↗</span></a></header>
+  <div class="desk-sample" data-desk-sample aria-label="Interactive Desk sample with fictional music and team members">
+   <div class="desk-window-bar"><div class="desk-window-brand"><img src="/hero/ordersounds-logo.png" width="25" height="25" alt="" /><span>Desk</span><span class="desk-window-location">/ Manager’s office</span></div><div class="desk-window-tools"><span>Sample session</span><button type="button" data-sample-reset>Reset <span aria-hidden="true">↺</span><span class="desk-sr-only"> sample</span></button></div></div>
+   <div class="desk-sample-body">
+    <div class="desk-conversations" role="group" aria-label="Choose a sample conversation"><span class="desk-rail-label">Conversations</span>{examples.map((item,i)=><button type="button" data-desk-choice={item.id} aria-pressed={i===0?'true':'false'} aria-controls={'desk-thread-'+item.id}><span class="desk-choice-full">{item.label}</span><span class="desk-choice-short">{item.shortLabel}</span></button>)}</div>
+    <div class="desk-thread-stage">{examples.map((item,i)=><div class="desk-thread" data-desk-thread={item.id} id={'desk-thread-'+item.id} hidden={i!==0} data-work-open="false" data-task-view="false" role="region" aria-label={item.label}>
+     <div class="desk-conversation">
+      <h3 class="desk-thread-subject">{item.label}</h3>
+      <p class="desk-question"><span class="desk-sr-only">You: </span>{item.question}</p>
+      <div class="desk-answer"><span><img src="/hero/ordersounds-logo.png" width="19" height="19" alt="" />Manager</span><p>{item.reply}</p></div>
+      <button class="desk-attached-work" type="button" data-open-work aria-controls={'desk-work-'+item.id} aria-expanded="false"><span class="desk-attachment-copy"><strong>{item.work}</strong><span>{item.summary}</span><span class="desk-open-label">Open work <span aria-hidden="true">↗</span></span><span class="desk-attached-status" data-attached-status></span></span><span class:list={['desk-attachment-image',{'desk-attachment-image--after':item.id==='press'}]}><img src={item.image} width="1536" height="1024" alt="" loading="lazy" decoding="async" /></span></button>
+      <a class="desk-sample-composer" href={deskUrl}>Ask your own question <span aria-hidden="true">↗</span><span class="desk-sr-only"> in Desk</span></a>
+     </div>
+     <section class="desk-workpane" id={'desk-work-'+item.id} aria-label={item.work}>
+      <button type="button" class="desk-back-thread" data-close-work>← Back to conversation</button>
+      <div class="desk-artifact-view">
+       <div class="desk-work-meta"><span>{item.work}</span><span data-work-status>Ready for review</span></div>
+       {item.id==='release'?<ManagerReleaseExample />:item.id==='creative'?<ManagerCreativeExample />:<ManagerPressExample />}
+       <button class="desk-linked-task" type="button" data-open-task aria-controls={'desk-task-'+item.id}><span class="desk-task-avatar" data-task-initial aria-hidden="true">{item.task.owners[0][0]}</span><span><strong>{item.task.title}</strong><span><span data-task-owner>{item.task.owners[0]}</span><span aria-hidden="true"> · </span>{item.task.state}</span></span><span aria-hidden="true">↗</span></button>
+       <div class="desk-decision"><span data-decision-prompt>Waiting for your review</span><button type="button" data-sample-approve data-action={item.action} data-accepted={item.accepted} data-receipt={item.receipt}>{item.action}</button><p class="desk-sample-receipt" data-sample-receipt hidden></p></div>
+      </div>
+      <div class="desk-task-inspector" id={'desk-task-'+item.id} hidden>
+       <div class="desk-work-meta"><button type="button" data-back-work>← Back to {item.id==='creative'?'shot plan':item.id==='press'?'package':'sequence'}</button><span>Task</span></div>
+       <h3 tabindex="-1" data-task-heading>{item.task.title}</h3><p class="desk-task-timing">{item.task.state} <span aria-hidden="true">·</span> {item.task.timing}</p>
+       <label class="desk-task-assignment">Assigned to<select disabled data-task-assignee aria-label={'Assigned to for '+item.task.title}>{item.task.owners.map(owner=><option value={owner}>{owner}</option>)}</select></label>
+       <div class="desk-task-next"><strong>Next action</strong><p>{item.task.next}</p></div>
+       <details class="desk-task-brief" open><summary>The work <span aria-hidden="true">+</span></summary><p>{item.task.purpose}</p><ol>{item.task.steps.map(step=><li>{step}</li>)}</ol></details>
+       <div class="desk-task-finish"><strong>Finished means</strong><p>{item.task.finished}</p></div>
+      </div>
+     </section>
+    </div>)}</div>
+   </div>
+   <p class="desk-sr-only" data-demo-announcement role="status" aria-live="polite" aria-atomic="true"></p>
   </div>
  </div>
 </section>
-<noscript><style>.manager-choices{display:none!important}.manager-case-stage{display:block!important}.manager-case[hidden]{display:grid!important;visibility:visible!important;pointer-events:auto!important}.manager-case+.manager-case{border-top:1px solid #d3c8bf}</style></noscript>
+<noscript><style>.desk-conversations,.desk-attached-work,.desk-window-tools button,.desk-back-thread,[data-back-work],.desk-linked-task,.desk-decision button{display:none!important}.desk-sample-body{display:block!important}.desk-thread[hidden]{display:grid!important}.desk-thread+.desk-thread{border-top:1px solid #d9d4d0}.desk-workpane{display:flex!important}.desk-task-inspector{display:flex!important;border-top:1px solid #d9d4d0;padding-top:25px;margin-top:20px}.desk-decision{display:none!important}@media(max-width:680px){.desk-thread[hidden]{display:block!important}}</style></noscript>
 <script>
- const root=document.querySelector<HTMLElement>('.manager-demo');
- if(root){
-  const buttons=[...root.querySelectorAll<HTMLButtonElement>('[data-manager-choice]')];
-  const panels=[...root.querySelectorAll<HTMLElement>('[data-manager-case]')];
-  const motion=matchMedia('(prefers-reduced-motion: reduce)');
-  const stop=()=>panels.forEach(panel=>panel.querySelectorAll('.manager-work,.manager-exchange').forEach(el=>el.getAnimations().forEach(animation=>animation.cancel())));
-  motion.addEventListener('change',()=>{if(motion.matches)stop();});
-  buttons.forEach(button=>button.addEventListener('click',event=>{
-   if(button.getAttribute('aria-pressed')==='true')return;
-   stop();buttons.forEach(item=>item.setAttribute('aria-pressed',String(item===button)));
-   panels.forEach(panel=>{panel.hidden=panel.dataset.managerCase!==button.dataset.managerChoice;
-    if(!panel.hidden&&!motion.matches&&event.detail>0){
-     panel.querySelector('.manager-exchange')?.animate([{opacity:0},{opacity:1}],{duration:180,easing:'ease-out'});
-     panel.querySelector('.manager-work')?.animate([{opacity:0,transform:'translateY(14px) rotate(.5deg)'},{opacity:1,transform:'translateY(0) rotate(0deg)'}],{duration:350,easing:'cubic-bezier(.23,1,.32,1)'});
-    }
-   });
-  }));
- }
+ import {initDeskDemo} from '../scripts/deskDemo';
+ document.querySelectorAll<HTMLElement>('[data-desk-sample]').forEach(initDeskDemo);
 </script>
