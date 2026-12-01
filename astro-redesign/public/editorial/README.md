@@ -1,5 +1,9 @@
 # Editorial assets
 
+## campaign-listener.webp
+
+Campaigns by OrderSounds' existing editorial portrait, sourced 1 December 2026 from https://campaigns.ordersounds.com/images/listening-portrait.jpg. Resized from1000×781 to960×750 and encoded WebP quality86 for the homepage campaign feature. It represents a listener, not a claimed customer, participating creator, delivered post or endorsement. No campaign results are implied.
+
 ## Chorus contact sheet
 Generated 30 November 2026 using the built-in image generation tool. Fictional musician and room, two illustrative performance framings for the authored Manager demonstration; not a real client, task result, endorsement, or measured campaign. Production WebP 1536×1024, quality86, 97,848 bytes.
 

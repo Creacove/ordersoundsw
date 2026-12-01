@@ -10,6 +10,10 @@ The manager understands the artist and music, judges what matters, researches an
 
 OrderSounds now also provides human managed delivery through Desk. This adds people who take responsibility for agreed work. It does not erase or replace the original software manager. The website must make both useful and understandable.
 
+### Campaigns: a present offer, added 1 December 2026
+
+Campaigns by OrderSounds (https://campaigns.ordersounds.com/) is a major part of the business: a direct route to purchase original TikTok creator posts, separately from software access or ongoing management. The artist route is ?view=artists; creator participation is ?view=creators. The public site provides preset/custom packages, one-time purchase, brief/sound review and approved-post tracking. These are observed marketing/intake capabilities, not certification of fulfillment or proof of growth. Preserve prominent homepage/navigation access as well as broader Desk and human-service offers. Do not imply guaranteed views/streams, shared Desk accounts, included management, universal creator eligibility or unrestricted ad usage rights. Keep package prices/terms at the campaign source to avoid stale duplicates. Existing /creators/ marketplace access remains separately labelled. See docs/2026-12-01-campaigns-integration.md for source research and checks.
+
 Do not reduce Desk to a chatbot, a content planner, release-planning software, a task board, a file store or an agency brochure. Those describe slices, not the whole offer.
 
 ## 2. What the implementation supports

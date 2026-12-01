@@ -10,6 +10,8 @@ Inter Variable is the established typeface. Shared surfaces/tokens live in homep
 
 `src/config/site.ts` is the URL/title/description and migration-route source. `BaseLayout.astro` accepts title,description,canonicalPath,noindex. Every new page must provide its own title/description and inherit its real path. Canonical and schema URLs exclude query strings and fragments.
 
+Campaigns by OrderSounds is a first-class external offer: use site.campaignArtistsUrl for artists buying a campaign, and site.campaignCreatorsUrl for creators applying to participate. Maintain its main-navigation link, dedicated homepage offer and footer access. Campaign purchases are separate from Desk subscriptions/ongoing management. Preserve the existing marketplace route separately. Do not list a fictional local /campaigns/ page in the sitemap or imply an account/backend integration that has not been verified.
+
 - PUBLIC_SITE_URL: https://ordersounds.com/ is the primary site identity.
 - PUBLIC_ASSET_URL: currently https://ordersounds-hero-preview.netlify.app/ because the redesigned assets are hosted here until migration. Change to the main domain when its deployment serves these files.
 - PUBLIC_DESK_URL: https://desk.ordersounds.com/.
