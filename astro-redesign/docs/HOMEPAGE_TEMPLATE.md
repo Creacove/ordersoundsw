@@ -52,3 +52,10 @@ Automatic12/14/14-second release/creative/introduction preview only while at lea
 ## Release checks for every new page
 
 Viewport320–1536, keyboard access/focus, reduced motion/no-JS, real destinations, correct per-page canonical/schema, complete image dimensions/alt and no horizontal overflow. Check both intermediate and final animated states. Run npm run build and inspect the actual deployed result. Browser emulation is not physical Safari or user-comprehension testing.
+
+
+## Search infrastructure update, 2 December 2026
+
+The current search contract supersedes the earlier indexable-preview/manual-sitemap behavior above. `src/config/seo.mjs` owns page identity and exclusions; `src/config/search.mjs` enforces the canonical production identity and explicit indexing opt-in. Static routes are discovered automatically. Normal local/preview builds emit noindex HTML/headers and an empty sitemap. Public HTML remains crawlable so engines can see noindex. Production opt-in and migration checks are described in `docs/seo/publishing.md`; build-time gates run automatically. No training-bot preferences were changed. Optional measurement has no configured collector and is disabled by default.
+
+The approved opening artwork now has quality-92 responsive WebP delivery variants under `public/responsive/`, derived with `npm run assets:optimize`. Original files remain visual authority. HTML dimensions reserve the hero image shapes. Camera, lights, geometry, shader, turn duration and scroll choreography are unchanged; semantic face visibility only updates at the existing state boundary instead of rewriting identical accessibility attributes every frame.

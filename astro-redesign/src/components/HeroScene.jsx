@@ -86,13 +86,19 @@ function Record() {
       gsap.set(introBridge,{autoAlpha:1,y:0,top:'var(--detail-top)',fontSize:innerWidth<=600?'18px':'clamp(20px,1.69vw,28px)',lineHeight:1.3,letterSpacing:'-.039em',fontWeight:400,color:'#69635f'});
       gsap.set(bridge,{top:0,fontSize:`${largeSize()}px`,lineHeight:.96,letterSpacing:'-.055em',fontWeight:560,color:'#171519',autoAlpha:0,y:24});
 
+      let showingBack;
       const update = () => {
         const angle = sleeve.current.rotation.y;
-        frontFace.style.visibility = angle < Math.PI / 2 ? 'visible' : 'hidden';
-        backFace.style.visibility = angle >= Math.PI / 2 ? 'visible' : 'hidden';
-        frontFace.inert = angle >= Math.PI / 2;
-        backFace.inert = angle < Math.PI / 2;
-        hero.dataset.angle = angle.toFixed(5);
+        const isBack = angle >= Math.PI / 2;
+        // Semantic visibility changes at the face boundary, not on every frame.
+        if(showingBack!==isBack){
+          showingBack=isBack;
+          frontFace.style.visibility = isBack ? 'hidden' : 'visible';
+          backFace.style.visibility = isBack ? 'visible' : 'hidden';
+          frontFace.inert = isBack;
+          backFace.inert = !isBack;
+        }
+        if(import.meta.env.DEV)hero.dataset.angle = angle.toFixed(5);
         frontVinyl.current.uniforms.uTurn.value = angle;
         backVinyl.current.uniforms.uTurn.value = angle;
         invalidate();
@@ -113,8 +119,11 @@ function Record() {
         .to(before, { autoAlpha: 0, y: -7, duration: .27, ease: 'power2.in' }, 6.72)
         .to(after, { autoAlpha: 1, y: 0, duration: .36, ease: 'power2.out' }, 6.84)
         .to({}, { duration: .80 }, 7.2);
+      let accessibleBack;
       const syncAccessibility = () => {
         const isBack = timeline.time() >= 3.02;
+        if(accessibleBack===isBack)return;
+        accessibleBack=isBack;
         frontTitle.inert = isBack;
         support.inert = !isBack;
         frontTitle.setAttribute('aria-hidden', String(isBack));

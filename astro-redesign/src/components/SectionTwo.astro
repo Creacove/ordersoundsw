@@ -1,4 +1,5 @@
 ---
+import ArtworkImage from './ArtworkImage.astro';
 const props = [
   ['releases','releases-clean',1448,1086],
   ['marketing','marketing-clean',1122,1402],
@@ -18,7 +19,7 @@ const props = [
   <div class="section-two__stage" aria-hidden="true">
     <div class="s2-bundle-contact" aria-hidden="true"></div>
     {props.map(([id,file,width,height]) => <div class={`s2-prop s2-${id}`} data-s2={id}>
-      <img src={`/section2/${file}.webp`} width={width} height={height} alt="" decoding="async" loading="eager" />
+      <ArtworkImage src={`/section2/${file}.webp`} width={width} height={height} alt="" loading="eager" fetchpriority="low" />
       {id==='releases' && <div class="s2-print s2-release-print"><div><strong>The song</strong><span>Master · artwork · credits</span></div><div><strong>The plan</strong><span>Dates · people · dependencies</span></div><div><strong>The launch</strong><span>Checked links · approved work</span></div><div><strong>The review</strong><span>What worked. What comes next.</span></div></div>}
       {id==='marketing' && <><div class="s2-print s2-marketing-print"><strong>Give the song<br />a scene.</strong><span>A clear opening.<br />The right song section.<br />A payoff worth watching.</span></div><div class="s2-print s2-marketing-side"><strong>The audience</strong><span>Where the song belongs</span><strong>The materials</strong><span>Content · pitches · press</span><strong>The handoff</strong><span>Prepare · approve · review</span></div></>}
       {id==='business' && <div class="s2-print s2-business-print"><div><strong>01 / Credits</strong><span>Who made what</span></div><div><strong>02 / Splits</strong><span>Agreed shares · signatures to collect</span></div><div><strong>03 / Budget</strong><span>Service fee · optional spend</span></div><div><strong>04 / Approvals</strong><span>What is agreed. What is waiting.</span></div></div>}

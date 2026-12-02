@@ -1,0 +1,8 @@
+---
+/** Original aspect ratio, alpha and colors; size selection belongs to the browser. */
+const {src,width,height,sizes='(max-width: 600px) 100vw, (max-width: 1000px) 80vw, 60vw',...rest}=Astro.props;
+const stem=src.replace(/\.webp$/,'');
+const widths=[640,1024,1448];
+const variants=widths.filter((size,index)=>index===0||widths[index-1]<width);
+---
+<img src={`/responsive${stem}-1024.webp`} srcset={variants.map(size=>`/responsive${stem}-${size}.webp ${Math.min(size,width)}w`).join(', ')} sizes={sizes} width={width} height={height} decoding="async" {...rest} />

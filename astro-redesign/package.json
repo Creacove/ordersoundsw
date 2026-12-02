@@ -4,8 +4,13 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
-    "preview": "astro preview"
+    "build": "astro build && node scripts/search-artifacts.mjs && node scripts/indexnow-key.mjs && node scripts/seo-audit.mjs",
+    "preview": "astro preview",
+    "test:search": "node --test tests/*.test.mjs scripts/indexnow.test.mjs",
+    "seo:audit": "node scripts/seo-audit.mjs",
+    "search:publish": "node scripts/indexnow-publish.mjs",
+    "assets:optimize": "node scripts/optimize-artwork.mjs",
+    "seo:http": "node scripts/seo-http.mjs"
   },
   "dependencies": {
     "@astrojs/react": "^4.3.0",
@@ -17,5 +22,7 @@
     "react-dom": "^19.1.1",
     "three": "^0.180.0"
   },
-  "devDependencies": {}
+  "devDependencies": {
+    "sharp": "^0.34.5"
+  }
 }
