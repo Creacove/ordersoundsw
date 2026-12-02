@@ -37,6 +37,8 @@ Evidence and private rollback settings are saved outside the repository at `../h
 
 ## Remaining limits
 
+Post-release `npm audit --omit=dev --json` reported 10 toolchain advisories: 2 critical, 6 high, 1 moderate and 1 low. The saved report is `astro-redesign/output/migration-dependency-audit.json` (ignored, outside the published dist). The dependency graph includes Astro, cross-spawn, devalue, esbuild, Sharp, smol-toml, source-map-js, Vite, Zod and zod-to-ts. Netlify serves static generated files, not the Astro development/SSR server or image-processing endpoint. This distinction does not establish that every advisory is inapplicable to generated content or builds. No server-side request handling or untrusted content ingestion was added. A tested dependency upgrade and advisory-by-advisory assessment remain necessary; this release is not a security clearance. Automated major-version fixes were not applied to the production artifact without regression testing.
+
 The optional WebGL bundle remains large (911 KB raw); earlier Lighthouse performance is below the requested target. Migration does not establish a new performance score. Search Console/Bing ownership, optional IndexNow submission, field performance and discovery outcomes are not claimed complete. Existing legal policies were retained; this is not a legal review.
 
 References: [Netlify API](https://open-api.netlify.com/), [deploy management and rollback](https://docs.netlify.com/deploy/manage-deploys/manage-deploys-overview/).
