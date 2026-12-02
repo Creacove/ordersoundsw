@@ -1,6 +1,6 @@
 # Search infrastructure implementation report
 
-Date: 2 December 2026. Scope: `astro-redesign/` on `codex/homepage-completion`. This is a verified implementation with remaining production activation and performance work; it is not a claim of rankings, indexing, citations or a completed main-domain migration.
+Date: 2 December 2026. Scope: `astro-redesign/` on `codex/homepage-completion`. Production activation is complete: see [primary-domain release](../PRODUCTION_MIGRATION_2026-12-02.md). Performance and external account work remain; rankings, indexing and citations are not claimed.
 
 ## Implemented
 

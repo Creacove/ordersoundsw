@@ -1,2 +1,11 @@
 /how-it-works /product/#how-it-works 301
 /how-it-works/ /product/#how-it-works 301
+/desk /product/ 301
+/desk/ /product/ 301
+/trustco /product/ 301
+/trustco/ /product/ 301
+/publishers /for-teams/ 301
+/publishers/ /for-teams/ 301
+# Keep the platform's default production hostname out of duplicate search results.
+https://ordersounds.netlify.app/* https://ordersounds.com/:splat 301!
+http://ordersounds.netlify.app/* https://ordersounds.com/:splat 301!

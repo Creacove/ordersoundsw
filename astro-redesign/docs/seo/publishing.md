@@ -1,5 +1,7 @@
 # Search publishing workflow
 
+Production is live on the existing ordersounds Netlify project. Its published deploy is locked because the Git integration still points to the previous website. See [release and rollback instructions](../PRODUCTION_MIGRATION_2026-12-02.md) before publishing. Stage and verify a new draft, then explicitly publish/lock that deploy; do not unlock the obsolete integration.
+
 This repository can notify IndexNow after a verified production deployment. It does not use the Google Indexing API. Submission is a discovery notification and does not guarantee crawling, indexing or ranking.
 
 ## Optional account verification

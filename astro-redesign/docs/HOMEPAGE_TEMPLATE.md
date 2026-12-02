@@ -1,5 +1,7 @@
 # Marketing page template and migration contract
 
+Production is live on the existing ordersounds Netlify project. Its published deploy is locked because the Git integration still points to the previous website. See [release and rollback instructions](PRODUCTION_MIGRATION_2026-12-02.md) before publishing. Stage and verify a new draft, then explicitly publish/lock that deploy; do not unlock the obsolete integration.
+
 ## Secondary-page implementation, 2 December 2026
 
 The approved remaining-page brief is now implemented in Astro. Navigation/footer use local /product/, /services/, /pricing/, /about/, /contact/, /creators/ and /for-teams/ destinations, plus external Campaigns/Desk access. The three policy routes are local. /how-it-works/ permanently redirects to /product/#how-it-works. The migration inventory below describes the previous main-domain site; it no longer determines preview navigation. See docs/2026-12-02-secondary-pages-release.md for verification and outstanding billing-policy facts.
