@@ -36,4 +36,10 @@ Local evidence images/logs are in C:/Users/USER/Documents/ChatGPT/website/homepa
 
 ## Material limits
 
+## Public deployment verification
+
+Published code commit4e53460 to https://ordersounds-hero-preview.netlify.app/; Netlify deploy6b0fa23b91bf6ffb686a80c2. All11normal routes returned200with their expected distinct titles. /how-it-works/ returns301with Location /product/#how-it-works. An unknown route returns the custom404page with noindex. Public sitemap contains11URLs. Live Services image/campaign link load; mobile Contact selects services from its query, renders3options, presents the form before support and has no overflow. No JavaScript page errors observed in that deployed smoke check.
+
+## Material limits continued
+
 The preview is the redesigned deployment; the primary ordersounds.com domain continues serving the old site until migration. Current checkout numbers/team availability were not independently certified; the new pricing page deliberately hands off to the live purchase path. Existing policies still describe Paddle, while local Desk code supports Paystack as well; verify current deployed billing and reconcile policy substance with the responsible owner before a commercial/legal migration. No new legal compliance claim is made. Campaign fulfillment, user comprehension/conversion, inbox receipt, actual email-client sending, physical Safari and Search Console indexing are not certified by browser/build checks.
