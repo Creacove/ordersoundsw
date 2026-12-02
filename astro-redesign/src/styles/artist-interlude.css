@@ -1,0 +1,23 @@
+/* The page surface steps into the photograph, as it did in the approved
+   editorial direction. Type stays in flow; the photograph owns the full scene. */
+.artist-editorial{position:relative;background:#f8f5ee;color:#28212d;padding:30px 0 95px}
+.artist-editorial-scene{position:relative;min-height:840px;isolation:isolate}
+.artist-editorial-image{position:absolute;z-index:0;top:118px;right:0;width:78%;height:720px;overflow:hidden}
+.artist-editorial-image img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 53%}
+.artist-editorial-title{position:relative;z-index:1;margin:0 0 0 7.7%;padding:0;font-size:clamp(76px,8.1vw,132px);line-height:1.01;letter-spacing:-.07em;font-weight:480}
+.artist-editorial-title>span{display:table;position:relative;background:#f8f5ee;padding:0 35px 17px 0}
+.artist-editorial-title>span+span{margin-top:-4px}
+.artist-editorial-note{box-sizing:content-box;position:relative;z-index:1;background:#f8f5ee;margin:-1px 0 0 7.7%;padding:24px 34px 34px 0;width:240px;font-size:17px;line-height:1.55;letter-spacing:-.025em}
+@media(min-width:1700px){.artist-editorial-scene{max-width:1800px;margin-inline:auto}}
+@media(min-width:761px) and (max-width:1100px){.artist-editorial-scene{min-height:710px}.artist-editorial-image{top:98px;height:610px;width:80%}.artist-editorial-title{font-size:clamp(72px,8.1vw,90px)}.artist-editorial-note{width:190px;padding-right:26px;font-size:15px}}
+@media(max-width:760px){
+ .artist-editorial{padding:25px 0 65px}
+ .artist-editorial-scene{display:flex;flex-direction:column;min-height:0}
+ .artist-editorial-title{order:0;margin-left:7%;font-size:clamp(45px,10.5vw,78px);line-height:1.03}
+ .artist-editorial-title>span{padding:0 18px 10px 0}
+ .artist-editorial-title>span+span{margin-top:-3px}
+ .artist-editorial-image{order:1;position:relative;z-index:0;top:auto;right:auto;width:93%;height:auto;aspect-ratio:1/1.08;margin:-30px 0 0 7%}
+ .artist-editorial-image img{object-position:61% center}
+ .artist-editorial-note{order:2;width:auto;max-width:340px;margin:0 7%;padding:26px 0 0;font-size:16px;line-height:1.55}
+}
+@media(max-width:390px){.artist-editorial-title{font-size:11.4vw}.artist-editorial-image{margin-top:-25px;aspect-ratio:1/1.16}.artist-editorial-note{font-size:15px}}

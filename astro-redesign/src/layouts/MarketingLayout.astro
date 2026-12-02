@@ -1,0 +1,16 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import SiteNavigation from '../components/SiteNavigation.astro';
+import HomepageFooter from '../components/HomepageFooter.astro';
+import '../styles/homepage.css';
+import '../styles/marketing-pages.css';
+const {title,description,noindex=false,...rest}=Astro.props;
+const pageSlug=Astro.url.pathname.replaceAll('/','');
+const sharePages=['product','services','pricing','about','contact','creators','for-teams','privacy','terms','refund-policy'];
+const imagePath=sharePages.includes(pageSlug)?`/social/${pageSlug}.png`:'/social/ordersounds-desk.png';
+---
+<BaseLayout title={title} description={description} noindex={noindex} preloadHero={false} imagePath={imagePath} imageAlt={title} {...rest}>
+ <SiteNavigation slot="header" />
+ <div class="marketing-page"><slot /></div>
+ <HomepageFooter slot="footer" />
+</BaseLayout>

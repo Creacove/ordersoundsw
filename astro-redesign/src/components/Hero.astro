@@ -1,16 +1,19 @@
 ---
 import HeroScene from './HeroScene.jsx';
-const deskUrl = import.meta.env.PUBLIC_DESK_URL || 'https://desk.ordersounds.com/';
+import {site} from '../config/site';
+import PrimaryNavigation from './PrimaryNavigation.astro';
+const deskUrl=site.deskUrl;
 ---
 <section class="hero" data-hero>
   <div class="studio" aria-hidden="true"><div class="studio__light"></div><div class="studio__floor"></div><div class="studio__leaves"></div></div>
 
   <header class="hero__nav">
     <a class="brand" href="/" aria-label="OrderSounds home">
-      <img class="brand__wordmark" src="/hero/ordersounds-logo.png" alt="" /><strong>OrderSounds</strong>
+      <img class="brand__wordmark" src="/hero/ordersounds-logo.png" width="32" height="32" alt="" /><strong>OrderSounds</strong>
       <span class="brand__divider"></span>
       <span class="brand__desk">Desk</span>
     </a>
+    <PrimaryNavigation />
   </header>
 
   <div class="hero__copy" data-hero-copy>
@@ -25,8 +28,8 @@ const deskUrl = import.meta.env.PUBLIC_DESK_URL || 'https://desk.ordersounds.com
     <div class="hero__standin" aria-hidden="true">
       <div class="hero__standin-disc"></div>
       <div class="hero__standin-sleeve">
-        <img class="hero__standin-art" src="/hero/sleeve-front.webp" alt="" fetchpriority="high" />
-        <img class="hero__standin-logo" src="/hero/ordersounds-logo.png" alt="" />
+        <img class="hero__standin-art" src="/hero/sleeve-front.webp" width="1536" height="1536" alt="" fetchpriority="high" />
+        <img class="hero__standin-logo" src="/hero/ordersounds-logo.png" width="32" height="32" alt="" />
         <span>OrderSounds</span>
       </div>
     </div>

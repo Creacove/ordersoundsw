@@ -1,6 +1,19 @@
 ---
 import '../styles/global.css';
-const { title = 'Desk by OrderSounds', description = 'Your operating manager for everything around the music.' } = Astro.props;
+import {site} from '../config/site';
+import {pageIdentity,entityGraph,serializeJsonLd} from '../config/seo.mjs';
+import {searchEnvironment} from '../config/search.mjs';
+const {canonicalPath=Astro.url.pathname,noindex=false,preloadHero=true}=Astro.props;
+const page=pageIdentity(canonicalPath,Astro.props);
+const {title,description}=page;
+const imagePath=Astro.props.imagePath || page.image;
+const imageAlt=Astro.props.imageAlt || title;
+const canonical=new URL(page.canonical);
+const preventIndex=noindex || page.noindex || !searchEnvironment.indexable;
+const image=new URL(imagePath,site.assetOrigin).href;
+const structuredData=entityGraph({...page,image:imagePath},site);
+const googleVerification=import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION;
+const bingVerification=import.meta.env.PUBLIC_BING_SITE_VERIFICATION;
 ---
 <!doctype html>
 <html lang="en">
@@ -8,16 +21,38 @@ const { title = 'Desk by OrderSounds', description = 'Your operating manager for
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width" />
     <meta name="description" content={description} />
+    <meta name="robots" content={preventIndex?'noindex, follow':'index, follow, max-image-preview:large'} />
+    {googleVerification&&<meta name="google-site-verification" content={googleVerification} />}
+    {bingVerification&&<meta name="msvalidate.01" content={bingVerification} />}
     <meta name="theme-color" content="#f5f0ea" />
     <link rel="icon" type="image/png" href="/hero/ordersounds-logo.png" />
     <link rel="preload" href="/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/hero/sleeve-front.webp" as="image" type="image/webp" />
+    {preloadHero&&<link rel="preload" href="/hero/sleeve-front.webp" as="image" type="image/webp" />}
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
+    <link rel="canonical" href={canonical.href} />
+    <meta property="og:url" content={canonical.href} />
+    <meta property="og:image" content={image} />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:locale" content="en_GB" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={imageAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={image} />
+    <meta name="twitter:image:alt" content={imageAlt} />
+    <script type="application/ld+json" set:html={serializeJsonLd(structuredData)} />
     <title>{title}</title>
   </head>
   <body>
-    <main><slot /></main>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <slot name="header" />
+    <main id="main-content" tabindex="-1"><slot /></main>
+    <slot name="footer" />
+    <script>import '../scripts/search-measurement';</script>
   </body>
 </html>

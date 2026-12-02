@@ -3,11 +3,18 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/Hero.astro';
 import SectionTwo from '../components/SectionTwo.astro';
 import SectionThree from '../components/SectionThree.astro';
+import WorkExample from '../components/WorkExample.astro';
+import ServiceIndex from '../components/ServiceIndex.astro';
+import CampaignOffer from '../components/CampaignOffer.astro';
+import SharedWork from '../components/SharedWork.astro';
+import HomepageClose from '../components/HomepageClose.astro';
+import HomepageFooter from '../components/HomepageFooter.astro';
+import ContinuationMotion from '../components/ContinuationMotion.astro';
 import '../styles/journey.css';
-const deskUrl = import.meta.env.PUBLIC_DESK_URL || 'https://desk.ordersounds.com/';
+import '../styles/homepage.css';
 ---
 <BaseLayout>
-  <div class="hero-journey">
+  <div class="hero-journey" id="top">
     <div class="object-rail" aria-label="Desk's record and work">
       <div class="object-stage"></div>
     </div>
@@ -24,18 +31,30 @@ const deskUrl = import.meta.env.PUBLIC_DESK_URL || 'https://desk.ordersounds.com
       <SectionThree />
     </section>
   </div>
-  <section class="next-act" aria-labelledby="next-act-title">
-    <div class="next-act__orbit" aria-hidden="true"></div>
-    <div class="next-act__content">
-      <span>THE NEXT ACT</span>
-      <h2 id="next-act-title">Make what’s next.</h2>
-      <p>Desk handles the work around the music.</p>
-      <a href={deskUrl}>Enter Desk <span aria-hidden="true">→</span></a>
-    </div>
-  </section>
+  <noscript><style>
+    .chapter--work,.chapter--signals{min-height:100svh}
+    .turn-control{display:none}
+    .section-two__stage .s2-prop:not(.s2-handled){display:none}
+    .s2-handled{opacity:1;left:50%;top:15%;width:48%}
+    .s3-stack,.s3-band,.s3-lens,.s3-paper:not(.s3-action){display:none}
+    .s3-decision{left:53%;top:20%;width:39%}
+    .s3-action{left:49%;top:42%;width:47%}
+    @media(max-width:1000px){
+      .s2-handled{left:7%;top:0;width:88%}
+      .s3-decision{left:7%;top:0;width:86%}
+      .s3-action{left:-7%;top:30%;width:112%}
+    }
+  </style></noscript>
+  <WorkExample />
+  <ServiceIndex />
+  <CampaignOffer />
+  <SharedWork />
+  <HomepageClose />
+  <ContinuationMotion />
+  <HomepageFooter slot="footer" />
   <script is:inline>
     const stage = document.querySelector('.object-stage');
-    for (const selector of ['.hero__stage','.turn-control','.section-two__stage','.s3-stage']) {
+    for (const selector of ['.hero__stage','.turn-control','.section-two__stage','.s3-stage','.section-two__copy','.section-three__copy']) {
       const object = document.querySelector(selector);
       if (object) stage.append(object);
     }
@@ -49,22 +68,6 @@ const deskUrl = import.meta.env.PUBLIC_DESK_URL || 'https://desk.ordersounds.com
       }
       journey.dataset.act = active;
     };
-    // Copy stays in document flow; only its passage through the mobile art
-    // zone is masked. Reversing scroll naturally reveals it again.
-    const copies = [...document.querySelectorAll('.section-two__copy,.section-three__copy')];
-    const protectCopy = () => {
-      if (innerWidth > 600) return;
-      const edges = copies.map(copy => innerHeight * (copy.classList.contains('section-two__copy') ? .46 : .39) - copy.getBoundingClientRect().top);
-      copies.forEach((copy,i) => copy.style.setProperty('--reading-edge', Math.max(0,edges[i]) + 'px'));
-    };
-    let frame = 0;
-    const scheduleProtection = () => {
-      if (frame) return;
-      frame = requestAnimationFrame(() => { frame = 0; protectCopy(); });
-    };
-    protectCopy();
-    addEventListener('scroll',scheduleProtection,{passive:true});
-    addEventListener('resize',scheduleProtection);
     setAct();
     addEventListener('scroll',setAct,{passive:true});
     matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change',setAct);

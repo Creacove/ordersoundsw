@@ -1,0 +1,21 @@
+<script>
+ // Content remains visible without JavaScript or animation support.
+ const preference=matchMedia('(prefers-reduced-motion: reduce)');
+ const running=new Set<Animation>();
+ const seen=new WeakSet<Element>();
+ const observer=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+   if(!entry.isIntersecting||seen.has(entry.target))return;
+   seen.add(entry.target);observer.unobserve(entry.target);
+   if(preference.matches)return;
+   const animation=entry.target.animate([
+    {transform:'translateY(16px)'},
+    {transform:'translateY(0)'}
+   ],{duration:360,easing:'cubic-bezier(.23,1,.32,1)'});
+   running.add(animation);animation.finished.catch(()=>{}).finally(()=>running.delete(animation));
+
+  });
+ },{threshold:.08});
+ document.querySelectorAll<HTMLElement>('[data-reveal]').forEach(element=>observer.observe(element));
+ preference.addEventListener('change',()=>{if(preference.matches)running.forEach(animation=>animation.cancel());});
+</script>

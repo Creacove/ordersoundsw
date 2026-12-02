@@ -1,0 +1,22 @@
+---
+import {site} from '../config/site';
+import '../styles/campaign-offer.css';
+---
+<section class="campaign-offer" id="campaigns" aria-labelledby="campaign-title">
+ <div class="editorial-wrap">
+  <div class="campaign-spread" data-reveal>
+   <div class="campaign-copy">
+    <p class="campaign-name">Campaigns by OrderSounds</p>
+    <h2 id="campaign-title">Your sound.<br />Their own take.</h2>
+    <p class="campaign-description">Original TikTok videos made with your sound. Choose a campaign package and follow every approved post in one workspace.</p>
+    <a class="campaign-action" href={site.campaignArtistsUrl}>Explore campaigns <span aria-hidden="true">↗</span></a>
+    <p class="campaign-purchase">One-time campaign. Separate from your Desk subscription.</p>
+   </div>
+   <figure class="campaign-art">
+    <img src="/editorial/campaign-listener.webp" width="960" height="750" alt="A listener with eyes closed, holding their headphones" loading="lazy" decoding="async" />
+    <figcaption><span>One sound.</span><span>Many stories.</span></figcaption>
+   </figure>
+  </div>
+  <div class="campaign-notes"><p>Original posts. No guaranteed views or streams.</p><a href={site.campaignCreatorsUrl}>Make videos? Join as a creator <span aria-hidden="true">↗</span></a></div>
+ </div>
+</section>

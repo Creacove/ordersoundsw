@@ -1,0 +1,16 @@
+---
+import {site} from '../config/site';
+const deskUrl=site.deskUrl;
+const questions = [
+ ['Who will I be working with?', 'Desk’s AI manager connects your music, plans and materials. The OrderSounds team handles the work we agree with you. You can see who’s responsible and which decisions need your approval.'],
+ ['I already have a manager or team. Can we work together?', 'Yes. Keep the people you trust. We agree where OrderSounds can help and who owns each part, so the work connects with what your team is already doing.'],
+ ['Can I book a creator campaign on its own?', 'Yes. Choose a one-time creator-video package through Campaigns by OrderSounds. It’s a separate purchase from Desk or ongoing management. For broader release support, bring your brief to our team.'],
+ ['What will you need from me?', 'Start with your music, what’s happening now and what you want to move forward. We’ll identify the materials, access and approvals needed for the agreed work.'],
+];
+---
+<section class="home-faq" id="questions" aria-labelledby="faq-title">
+ <div class="editorial-wrap faq-layout"><div data-reveal><h2 id="faq-title">Before we start.</h2></div><div class="faq-list" data-reveal>{questions.map(([q,a]) => <details><summary>{q}<span aria-hidden="true">+</span></summary><p>{a}</p></details>)}</div></div>
+</section>
+<section class="desk-invitation" aria-labelledby="invitation-title">
+ <div class="editorial-wrap" data-reveal><h2 id="invitation-title">Bring us<br /><span>what’s next.</span></h2><div class="desk-invitation-actions"><a class="desk-invitation-primary" href="/contact/?interest=services">Work with OrderSounds <span aria-hidden="true">↗</span></a><a class="editorial-link" href={deskUrl}>Enter Desk <span aria-hidden="true">↗</span></a></div></div>
+</section>

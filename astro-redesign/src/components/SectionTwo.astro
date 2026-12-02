@@ -1,10 +1,11 @@
 ---
+import ArtworkImage from './ArtworkImage.astro';
 const props = [
-  ['releases','releases-booklet',1448,1086],
-  ['marketing','marketing-sheet',1122,1402],
-  ['business','business-sheet',1448,1086],
+  ['releases','releases-clean',1448,1086],
+  ['marketing','marketing-clean',1122,1402],
+  ['business','business-clean',1448,1086],
   ['opportunities','opportunities-pass',1086,1448],
-  ['next','whats-next-note',1448,1086],
+  ['next','next-clean',1448,1086],
   ['record','record-sleeve-vinyl',1000,750],
   ['handled','handled-stack',1448,1086],
 ];
@@ -13,12 +14,18 @@ const props = [
   <div class="section-two__copy">
     <span class="section-two__eyebrow">DESK</span>
     <h2 id="section-two-title"><span class="copy-mask"><span class="s2-line">All the work</span></span><span class="copy-mask"><span class="s2-line">around the</span></span><span class="copy-mask"><span class="s2-line">music. Handled.</span></span></h2>
-    <p class="sr-only">Desk helps manage releases, marketing, business, opportunities and what comes next.</p>
+    <p class="sr-only">Desk connects release plans, campaign materials, credits, budgets and opportunities. Your manager prepares the next step; you keep control of approvals.</p>
   </div>
   <div class="section-two__stage" aria-hidden="true">
     <div class="s2-bundle-contact" aria-hidden="true"></div>
     {props.map(([id,file,width,height]) => <div class={`s2-prop s2-${id}`} data-s2={id}>
-      <img src={`/section2/${file}.webp`} width={width} height={height} alt="" decoding="async" loading="eager" />
+      <ArtworkImage src={`/section2/${file}.webp`} width={width} height={height} alt="" loading="eager" fetchpriority="low" />
+      {id==='releases' && <div class="s2-print s2-release-print"><div><strong>The song</strong><span>Master · artwork · credits</span></div><div><strong>The plan</strong><span>Dates · people · dependencies</span></div><div><strong>The launch</strong><span>Checked links · approved work</span></div><div><strong>The review</strong><span>What worked. What comes next.</span></div></div>}
+      {id==='marketing' && <><div class="s2-print s2-marketing-print"><strong>Give the song<br />a scene.</strong><span>A clear opening.<br />The right song section.<br />A payoff worth watching.</span></div><div class="s2-print s2-marketing-side"><strong>The audience</strong><span>Where the song belongs</span><strong>The materials</strong><span>Content · pitches · press</span><strong>The handoff</strong><span>Prepare · approve · review</span></div></>}
+      {id==='business' && <div class="s2-print s2-business-print"><div><strong>01 / Credits</strong><span>Who made what</span></div><div><strong>02 / Splits</strong><span>Agreed shares · signatures to collect</span></div><div><strong>03 / Budget</strong><span>Service fee · optional spend</span></div><div><strong>04 / Approvals</strong><span>What is agreed. What is waiting.</span></div></div>}
+      {id==='opportunities' && <div class="s2-print s2-opportunity-print"><strong>OPPORTUNITIES</strong><b>A fit worth<br />pursuing.</b><span>Audience · terms · next step</span></div>}
+      {id==='next' && <div class="s2-print s2-next-print"><strong>Choose the song cut.</strong><span>Hear the two options.<br />Confirm the words.<br />Then we build the scene.</span></div>}
+
     </div>)}
   </div>
 </section>
@@ -30,8 +37,8 @@ const props = [
  .hero-journey .hero__nav{z-index:60}
  .section-two{position:absolute;inset:0;pointer-events:none;visibility:hidden;overflow:visible}
  .section-two__copy{position:absolute;left:7.7%;top:28%;z-index:12;width:38%}
- .section-two__eyebrow{display:block;color:#a044e3;font-size:17px;font-weight:550;margin-bottom:18px}
- .section-two h2{margin:0;font-size:clamp(46px,4.35vw,76px);font-weight:570;letter-spacing:-.058em;line-height:.95}
+ .section-two__eyebrow{display:block;color:#8734bc;font-size:17px;font-weight:550;margin-bottom:18px}
+ .section-two__copy h2{margin:0;font-size:clamp(46px,4.35vw,76px);font-weight:570;letter-spacing:-.058em;line-height:.95}
  .section-two__stage{position:absolute;inset:0}
  .s2-prop{position:absolute;transform-origin:50% 85%;filter:drop-shadow(2px 8px 6px #382b201c)}
  .s2-prop>img{display:block;width:100%;height:auto}
@@ -54,12 +61,12 @@ const props = [
  @media(max-width:600px){.s2-bundle-contact{left:17%;top:63%;width:66%;height:7%}}
  @media(prefers-reduced-motion:reduce){.s2-bundle-contact{opacity:.6}}
  .s2-line{display:block}.hero-journey .hero__stage{transform-origin:0 0}.hero-journey .hero__copy{z-index:12}
- .section-two .copy-mask{padding-block:.13em;margin-block:-.13em}
+ .section-two__copy .copy-mask{padding-block:.13em;margin-block:-.13em}
  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
  @media(max-width:1000px){
   .hero-journey .hero{height:100svh;min-height:0;max-height:none}
   .section-two__copy{top:14%;left:7%;width:85%}
-  .section-two h2{font-size:clamp(48px,7vw,70px)}
+  .section-two__copy h2{font-size:clamp(48px,7vw,70px)}
   .section-two__stage{top:33%;height:65%}
   .s2-record{left:28%;top:30%;width:56%}
   .s2-releases{left:9%;top:10%;width:34%}
@@ -72,7 +79,7 @@ const props = [
  @media(max-width:600px){
   .section-two__copy{top:14%;left:7%;width:90%}
   .section-two__eyebrow{font-size:13px;margin-bottom:12px}
-  .section-two h2{font-size:clamp(38px,10.7vw,57px)}
+  .section-two__copy h2{font-size:clamp(38px,10.7vw,57px)}
   .section-two__stage{top:50%;height:48%}
   .s2-record{left:20%;top:24%;width:70%}
   .s2-releases{left:-2%;top:4%;width:44%}
@@ -88,4 +95,21 @@ const props = [
   .s2-handled{opacity:1;left:52%;top:20%;width:43%}.s2-record{display:none}
   @media(max-width:1000px){.s2-handled{left:16%;top:20%;width:70%}}
  }
+/* Live print is registered to the same paper as the photograph. */
+ .s2-prop{container-type:inline-size}
+ .s2-print{position:absolute;color:#302930;font-size:2.8cqw;line-height:1.35;transform-origin:top left;pointer-events:none;letter-spacing:-.02em}
+ .s2-print strong,.s2-print span{display:block}.s2-print strong{font-weight:550}.s2-print span{color:#655a60;margin-top:1.2cqw}
+ .s2-release-print{left:21%;top:38%;width:30%;transform:rotate(-12deg)}
+ .s2-release-print>div{padding:0 0 5cqw;margin:0 0 3cqw;border-bottom:1px solid #8d7b6a55}
+ .s2-release-print strong{font-size:3.3cqw}.s2-release-print span{font-size:2.3cqw}
+ .s2-marketing-print{left:17%;top:49%;width:30%;transform:rotate(8deg)}
+ .s2-marketing-print strong{font-family:Georgia,serif;font-size:4cqw;font-weight:400;line-height:1.1}.s2-marketing-print span{font-size:2.4cqw;margin-top:2cqw}
+ .s2-marketing-side{left:53%;top:50%;width:30%;transform:rotate(8deg);font-size:2.4cqw}
+ .s2-marketing-side strong{margin-top:2cqw}.s2-marketing-side span{margin-bottom:3cqw}
+ .s2-business-print{left:29%;top:40%;width:45%;transform:rotate(9deg)}
+ .s2-business-print>div{height:9.1cqw}.s2-business-print strong{font-size:2.8cqw}.s2-business-print span{font-size:2.3cqw}
+ .s2-opportunity-print{left:35%;top:35%;width:49%;transform:rotate(-11deg);font-size:2.6cqw}
+ .s2-opportunity-print b{display:block;font-size:6cqw;line-height:1.08;letter-spacing:-.04em;margin:3cqw 0}.s2-opportunity-print span{font-size:2.8cqw}
+ .s2-next-print{left:25%;top:57%;width:41%;transform:rotate(8deg)}
+ .s2-next-print strong{font-size:3.2cqw;line-height:1.1}.s2-next-print span{font-size:2.7cqw;margin-top:2cqw}
 </style>

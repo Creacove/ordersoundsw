@@ -1,0 +1,422 @@
+[
+  {
+    "path": "privacy",
+    "title": "Privacy policy",
+    "description": "How OrderSounds handles account, workspace, product, and transaction information for the website and Desk.",
+    "updated": "18 July 2026",
+    "sections": [
+      {
+        "heading": "1. Scope",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "This Privacy Policy explains how OrderSounds handles personal information when you visit ordersounds.com, create or use an OrderSounds Desk account, contact us, or participate in a Desk workspace."
+          },
+          {
+            "type": "paragraph",
+            "text": "The separate OrderSounds for Creators service may involve additional service-specific information. Desk subscription payments are processed by Paddle under Paddle’s own privacy notice."
+          }
+        ]
+      },
+      {
+        "heading": "2. Information we collect",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "We collect information you provide, information generated through use of Desk, and limited information received from service providers."
+          },
+          {
+            "type": "list",
+            "items": [
+              "Account and contact information, such as name, email address, team, and authentication records.",
+              "Artist and workspace context, including catalog references, goals, decisions, tasks, checkpoints, notes, and other information submitted by authorised users.",
+              "Product activity, device, browser, diagnostic, security, and performance information.",
+              "Support and communication records when you contact OrderSounds.",
+              "Subscription status, product, currency, transaction identifier, and related billing metadata supplied by Paddle. OrderSounds does not receive full payment-card details from Paddle Checkout."
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "3. How we use information",
+        "blocks": [
+          {
+            "type": "list",
+            "items": [
+              "Provide, personalise, and maintain Desk.",
+              "Generate the Brief, Manager’s Read, Missions, and other requested product outputs.",
+              "Preserve workspace context and activity history for authorised users.",
+              "Authenticate accounts, prevent abuse, and protect the service.",
+              "Provide support and communicate operational or product updates.",
+              "Understand performance and improve product quality.",
+              "Meet legal, accounting, and compliance obligations."
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "4. AI-assisted processing",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Desk uses automated and AI-assisted systems to analyse submitted workspace context and produce product outputs. These outputs are intended to support human decisions, not make legally significant decisions about people without review."
+          },
+          {
+            "type": "paragraph",
+            "text": "We may use contracted infrastructure and AI service providers to operate Desk. They may process information only as needed to provide their services to OrderSounds and subject to applicable contractual and security controls."
+          }
+        ]
+      },
+      {
+        "heading": "5. When information is shared",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "We do not sell personal information. We share it only as needed to operate the service, complete a transaction, comply with law, protect rights and safety, or complete a business transaction subject to appropriate safeguards."
+          },
+          {
+            "type": "list",
+            "items": [
+              "Hosting, infrastructure, authentication, communication, monitoring, and AI service providers.",
+              "Paddle for checkout, subscription administration, tax, fraud prevention, receipts, refunds, and buyer support.",
+              "Professional advisers and authorities when required by law or necessary to protect legal rights.",
+              "Other authorised members of the same Desk workspace, according to product access and permissions."
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "6. Retention and deletion",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "We retain information for as long as needed to provide Desk, maintain account and workspace history, meet legal obligations, resolve disputes, and secure the service. Retention periods depend on the type of information and the reason it is held."
+          },
+          {
+            "type": "paragraph",
+            "text": "You may request account or personal-data deletion by contacting us. Some records may be retained when required for legal, security, fraud-prevention, or transaction purposes."
+          }
+        ]
+      },
+      {
+        "heading": "7. Security and international processing",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "We use reasonable technical and organisational safeguards designed to protect information. No internet service can guarantee absolute security."
+          },
+          {
+            "type": "paragraph",
+            "text": "OrderSounds and its service providers may process information in countries other than your own. Where required, appropriate legal mechanisms are used for international transfers."
+          }
+        ]
+      },
+      {
+        "heading": "8. Your rights",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Depending on where you live, you may have rights to access, correct, delete, restrict, object to, or obtain a copy of personal information, and to withdraw consent where processing relies on consent. We may need to verify your identity before completing a request."
+          },
+          {
+            "type": "list",
+            "items": [
+              "Email ordersoundsapp@gmail.com to make a privacy request.",
+              "Use the unsubscribe method provided in optional marketing messages.",
+              "Use Paddle buyer support for payment-information or transaction requests controlled by Paddle."
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "9. Children, updates, and contact",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Desk is not directed to children under 16, and we do not knowingly collect their personal information through the product."
+          },
+          {
+            "type": "paragraph",
+            "text": "We may update this policy as Desk and applicable requirements change. The current effective date appears on this page."
+          },
+          {
+            "type": "paragraph",
+            "text": "Privacy questions can be sent to ordersoundsapp@gmail.com."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "path": "terms",
+    "title": "Terms of service",
+    "description": "The terms governing the OrderSounds website, Desk product, workspace access, and subscription relationship.",
+    "updated": "18 July 2026",
+    "sections": [
+      {
+        "heading": "1. About these terms",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "These Terms of Service govern access to the OrderSounds website and OrderSounds Desk, a web-based operating system for artist teams. In these Terms, “OrderSounds,” “we,” and “us” refer to the OrderSounds brand and the operator identified in the applicable account or purchase record."
+          },
+          {
+            "type": "paragraph",
+            "text": "By creating an account or using Desk, you agree to these Terms. If you use Desk for an organisation or team, you confirm that you have authority to accept these Terms for that organisation or team."
+          }
+        ]
+      },
+      {
+        "heading": "2. Accounts and workspace access",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "You must provide accurate account information, protect your credentials, and promptly tell us about suspected unauthorised access. You are responsible for activity performed through your account and for choosing who may access your artist workspace."
+          },
+          {
+            "type": "list",
+            "items": [
+              "Do not share credentials outside authorised team members.",
+              "Do not attempt to access another customer’s workspace or data.",
+              "Keep account and billing contact information current."
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "3. What Desk provides",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Desk organises artist context, produces daily operating reads, supports AI-assisted recommendations, and coordinates work through Missions, tasks, checkpoints, and activity history."
+          },
+          {
+            "type": "paragraph",
+            "text": "Desk outputs are decision-support information. They may be incomplete or incorrect and do not replace the judgment of the artist, manager, lawyer, accountant, or other qualified professional. You remain responsible for reviewing outputs and deciding whether to act on them."
+          }
+        ]
+      },
+      {
+        "heading": "4. Subscriptions, payment, and renewal",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Paid Desk subscriptions are sold and processed by Paddle, our Merchant of Record and authorised reseller. Paddle is the seller of record for the transaction, collects payment, calculates applicable taxes, issues receipts, and provides buyer billing support."
+          },
+          {
+            "type": "paragraph",
+            "text": "Subscriptions renew automatically for the selected billing period until cancelled. You can cancel using the manage-subscription link in your Paddle receipt or buyer portal. Cancellation normally takes effect at the end of the current paid period unless applicable law requires otherwise."
+          },
+          {
+            "type": "paragraph",
+            "text": "The price and included capabilities shown on the OrderSounds Pricing page at the time of purchase form part of the subscription description. Refunds and statutory withdrawal rights are described in our Refund and Cancellation Policy and Paddle’s Buyer Terms."
+          },
+          {
+            "type": "links",
+            "links": [
+              {
+                "text": "Paddle buyer terms",
+                "href": "https://www.paddle.com/legal/buyer-terms"
+              },
+              {
+                "text": "Refund policy",
+                "href": "https://ordersounds.com/refund-policy"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "5. Customer content and permissions",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "You retain ownership of artist, catalog, workspace, and team information that you submit to Desk. You grant OrderSounds the limited permission needed to host, process, analyse, and display that information to operate, secure, support, and improve the service."
+          },
+          {
+            "type": "paragraph",
+            "text": "You must have the rights and permissions necessary to add information to a workspace. Do not submit confidential information that you are not authorised to disclose."
+          }
+        ]
+      },
+      {
+        "heading": "6. Acceptable use",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "You may not use Desk to break the law, infringe rights, compromise another system, misrepresent identity or authority, generate abusive or deceptive activity, reverse engineer protected parts of the service, or interfere with normal service operation."
+          },
+          {
+            "type": "paragraph",
+            "text": "We may investigate suspected misuse and restrict access when reasonably necessary to protect customers, OrderSounds, Paddle, or third parties."
+          }
+        ]
+      },
+      {
+        "heading": "7. OrderSounds intellectual property",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Desk, the OrderSounds website, product design, software, brand, and documentation are owned by or licensed to OrderSounds. Your subscription gives you a limited, non-exclusive, non-transferable right to use Desk while the subscription is active and in accordance with these Terms."
+          }
+        ]
+      },
+      {
+        "heading": "8. Availability, changes, and termination",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "We work to keep Desk available and accurate, but we do not guarantee uninterrupted operation. We may change the service to improve performance, safety, or product quality, while avoiding changes that materially misrepresent an active paid plan."
+          },
+          {
+            "type": "paragraph",
+            "text": "You may stop using Desk at any time. We may suspend or terminate access for material breach, security risk, non-payment, unlawful activity, or discontinuation of the service. Provisions that by their nature should continue after termination will survive."
+          }
+        ]
+      },
+      {
+        "heading": "9. Disclaimers and liability",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "To the extent permitted by law, Desk is provided without warranties beyond those that cannot legally be excluded. OrderSounds is not responsible for indirect or consequential losses arising from reliance on an AI-assisted recommendation, missed opportunity, third-party platform change, or unauthorised account use."
+          },
+          {
+            "type": "paragraph",
+            "text": "Nothing in these Terms limits rights or liabilities that cannot be limited under applicable law."
+          }
+        ]
+      },
+      {
+        "heading": "10. Changes and contact",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "We may update these Terms when the product, law, or commercial relationship changes. The current version and effective date will remain available on this page. Material changes will be communicated where required."
+          },
+          {
+            "type": "paragraph",
+            "text": "Questions about these Terms can be sent to ordersoundsapp@gmail.com."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "path": "refund-policy",
+    "title": "Refund and cancellation policy",
+    "description": "How to cancel Desk, request a refund, resolve a product problem, and use Paddle buyer support.",
+    "updated": "18 July 2026",
+    "sections": [
+      {
+        "heading": "1. Paddle processes Desk subscriptions",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Paddle acts as OrderSounds’ Merchant of Record and authorised reseller for paid Desk subscriptions. Paddle processes the transaction, calculates applicable taxes, issues the receipt, and administers buyer billing support."
+          },
+          {
+            "type": "paragraph",
+            "text": "This policy explains the OrderSounds product and support process. Paddle’s Buyer Terms and Refund Policy govern the Paddle transaction and any mandatory consumer rights continue to apply."
+          },
+          {
+            "type": "links",
+            "links": [
+              {
+                "text": "Paddle buyer terms",
+                "href": "https://www.paddle.com/legal/buyer-terms"
+              },
+              {
+                "text": "Paddle refund policy",
+                "href": "https://www.paddle.com/legal/refund-policy"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "2. Cancelling a subscription",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "You can cancel a Desk subscription at any time using the “Manage subscription” link in your Paddle receipt or buyer portal. Cancellation normally takes effect at the end of the current paid billing period, and no further renewal is charged."
+          },
+          {
+            "type": "paragraph",
+            "text": "Cancelling a subscription is different from requesting a refund for a payment already completed."
+          }
+        ]
+      },
+      {
+        "heading": "3. Requesting a refund",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Use the refund or support link in your Paddle receipt, the manage-subscription page, or Paddle buyer support to submit a request. Paddle reviews refund eligibility under its current policy, applicable law, product access, and the circumstances of the request."
+          },
+          {
+            "type": "paragraph",
+            "text": "A request does not automatically guarantee a refund except where applicable law provides a right to one."
+          },
+          {
+            "type": "links",
+            "links": [
+              {
+                "text": "Open Paddle buyer support",
+                "href": "https://paddle.net/"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "4. Statutory withdrawal rights",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Some countries provide a statutory period to withdraw from a digital-service purchase. The available period and whether it changes after you begin using Desk depend on local law and the consent presented during checkout."
+          },
+          {
+            "type": "paragraph",
+            "text": "Nothing in this policy limits mandatory consumer rights. Paddle’s current Refund Policy explains the regional rules applied to Paddle transactions."
+          }
+        ]
+      },
+      {
+        "heading": "5. Product access or technical defects",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "If a material technical problem prevents you from accessing Desk or the capabilities described at purchase, contact OrderSounds first at ordersoundsapp@gmail.com with the account email, a description of the problem, and any relevant screenshots. We will try to restore access or resolve the defect."
+          },
+          {
+            "type": "paragraph",
+            "text": "If the issue cannot be resolved, you may submit the information to Paddle as part of a refund request. Paddle may contact OrderSounds to confirm product access or support history."
+          }
+        ]
+      },
+      {
+        "heading": "6. Access after a refund or dispute",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "When a subscription payment is refunded, access connected to that payment may end. A chargeback or payment dispute may cause temporary suspension while the transaction is investigated."
+          },
+          {
+            "type": "paragraph",
+            "text": "Cancelling future renewal without receiving a refund normally allows access until the end of the current paid period."
+          }
+        ]
+      },
+      {
+        "heading": "7. Contact",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "For Desk product problems, email ordersoundsapp@gmail.com. For receipts, payment-method changes, subscription cancellation, or a refund request, use the links in your Paddle receipt or visit Paddle buyer support."
+          }
+        ]
+      }
+    ]
+  }
+]

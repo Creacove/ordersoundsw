@@ -1,32 +1,33 @@
 ---
+import ArtworkImage from './ArtworkImage.astro';
 const signals = [
- {id:'timing',label:'DSP SIGNALS',logos:[['spotify','Spotify'],['applemusic','Apple Music'],['youtube','YouTube']],lines:['48.2K monthly listeners','3 new playlist adds','124K video views'],details:[],footer:'LAST 7 DAYS'},
- {id:'content',label:'AUDIENCE RESPONSE',logos:[['tiktok','TikTok'],['instagram','Instagram']],lines:['Personal-story clips','are winning'],details:['+34% watch time','+22% saves'],footer:'LAGOS + ABUJA STRONGEST'},
- {id:'budget',label:'ON THE GROUND',logos:[],lines:['4 weeks to release','₦250k budget','2 people available'],details:[],footer:"THIS WEEK'S REALITY"},
+ {id:'timing',label:'THE RECORD',logos:[['spotify','Spotify'],['applemusic','Apple Music']],lines:['The single is out.','Use the released version.'],details:[],footer:'THE SONG WE ARE PROMOTING'},
+ {id:'content',label:'THE LISTENER JOURNEY',logos:[['tiktok','TikTok'],['instagram','Instagram']],lines:['New single in post.','Old song in bio.'],details:['The next click goes elsewhere.'],footer:''},
+ {id:'budget',label:'BEFORE MORE SPEND',logos:[],lines:['Check the link.','Then test reach.'],details:[],footer:''},
 ];
 ---
-<section class="section-three" aria-labelledby="section-three-title" inert>
+<section class="section-three" aria-labelledby="section-three-title">
  <div class="section-three__copy">
-  <span class="s3-eyebrow">YOUR MANAGER</span>
+  <span class="s3-eyebrow">DESK</span>
   <h2 id="section-three-title"><span class="copy-mask"><span class="s3-line">All your signals.</span></span><span class="copy-mask"><span class="s3-line">One next move.</span></span></h2>
-  <p>Desk pulls in platform data, audience response, release timing and your real-world situation, then tells you what to do next.</p>
+  <p>See what needs attention. Know what to do next.</p>
  </div>
  <div class="s3-stage">
-  <div class="s3-stack"><img data-src="/section3/stack-unbound.webp" width="1448" height="1086" alt="" /></div>
-  <div class="s3-band"><img data-src="/section3/band-blank.webp" width="1448" height="1086" alt="" /></div>
-  {signals.map(({id,label,logos,lines,details,footer})=><div class={`s3-paper s3-${id}`}><img data-src={`/section3/signal-${id}.webp`} width="1448" height="1086" alt="" /><div class="s3-paper-copy s3-signal-copy"><span class="s3-signal-label">{label}</span>{logos.length>0 && <div class="s3-platforms">{logos.map(([slug,name])=><img src={`/section3/logos/${slug}.svg`} width="16" height="16" alt={name} title={name} />)}</div>}<strong>{lines.map(line=><span>{line}</span>)}</strong>{details.length>0 && <p class="s3-metrics">{details.map(line=><span>{line}</span>)}</p>}<span class="s3-signal-footer">{footer}</span></div></div>)}
-  <img class="s3-lens" data-src="/section3/optical-lens.webp" width="1448" height="1086" alt="" />
-  <div class="s3-decision"><span>DESK IS HANDLING</span><strong>Build the 7-day<br />rollout.</strong><p>3 hooks · 20 creators · test budget</p></div>
-  <div class="s3-paper s3-action"><img data-src="/section3/action-slip.webp" width="1448" height="1086" alt="" /><div class="s3-paper-copy"><span>YOUR NEXT MOVE</span><strong>Film 3 story-led<br />clips tonight.</strong><p>Post the strongest cut to TikTok + Reels</p></div></div>
+  <div class="s3-stack"><ArtworkImage loading="lazy" fetchpriority="low" src="/section3/stack-unbound.webp" width="1448" height="1086" alt="" /></div>
+  <div class="s3-band"><ArtworkImage loading="lazy" fetchpriority="low" src="/section3/band-blank.webp" width="1448" height="1086" alt="" /></div>
+  {signals.map(({id,label,logos,lines,details,footer})=><div class={`s3-paper s3-${id}`}><ArtworkImage loading="lazy" fetchpriority="low" src={`/section3/signal-${id}.webp`} width="1448" height="1086" alt="" /><div class="s3-paper-copy s3-signal-copy"><span class="s3-signal-label">{label}</span>{logos.length>0 && <div class="s3-platforms">{logos.map(([slug,name])=><img src={`/section3/logos/${slug}.svg`} width="16" height="16" alt={name} title={name} />)}</div>}<strong>{lines.map(line=><span>{line}</span>)}</strong>{details.length>0 && <p class="s3-metrics">{details.map(line=><span>{line}</span>)}</p>}<span class="s3-signal-footer">{footer}</span></div></div>)}
+  <ArtworkImage class="s3-lens" loading="lazy" fetchpriority="low" src="/section3/optical-lens.webp" width="1448" height="1086" alt="" />
+  <div class="s3-decision"><span>THE RECOMMENDATION</span><strong>Fix the path<br />to the song.</strong><p>Send the next listener to the right song.</p></div>
+  <div class="s3-paper s3-action"><ArtworkImage loading="lazy" fetchpriority="low" src="/section3/action-slip.webp" width="1448" height="1086" alt="" /><div class="s3-paper-copy"><span>YOUR NEXT MOVE</span><strong>Approve the<br />listening page.</strong><p>The team checks the link.</p></div></div>
  </div>
 </section>
 <style is:global>
 .section-three{position:absolute;inset:0;pointer-events:none;visibility:hidden;z-index:11}
 .section-three__copy{position:absolute;left:7.7%;top:28%;width:32%;z-index:20}
-.s3-eyebrow{display:block;color:#a044e3;font-size:17px;font-weight:550;margin-bottom:18px}
-.section-three h2{font-size:clamp(42px,4.05vw,70px);line-height:1;letter-spacing:-.058em;font-weight:570;margin:0}
- .section-three .copy-mask{padding-block:.13em;margin-block:-.13em}.s3-line{display:block}
-.section-three__copy>p{font-size:clamp(18px,1.5vw,24px);line-height:1.4;letter-spacing:-.025em;color:#77716c;max-width:360px;margin-top:26px}
+.s3-eyebrow{display:block;color:#8734bc;font-size:17px;font-weight:550;margin-bottom:18px}
+.section-three__copy h2{font-size:clamp(42px,4.05vw,70px);line-height:1;letter-spacing:-.058em;font-weight:570;margin:0}
+ .section-three__copy .copy-mask{padding-block:.13em;margin-block:-.13em}.s3-line{display:block}
+.section-three__copy>p{font-size:clamp(18px,1.5vw,24px);line-height:1.4;letter-spacing:-.025em;color:#69635f;max-width:360px;margin-top:26px}
 .s3-stage{position:absolute;inset:0}
 .s3-bound,.s3-stack,.s3-band,.s3-paper,.s3-lens{position:absolute;aspect-ratio:4/3}
 .s3-bound,.s3-stack,.s3-band{left:47%;top:24%;width:48%;filter:drop-shadow(4px 12px 9px #39291e25)}
@@ -54,14 +55,14 @@ const signals = [
 .s3-action strong{font-size:clamp(22px,2vw,34px)}
 .s3-action p{font-size:clamp(12px,.92vw,16px);letter-spacing:-.02em;margin:12px 0 0;white-space:nowrap}
 @media(max-width:1000px){
- .section-three__copy{left:7%;top:14%;width:86%}.section-three h2{font-size:clamp(38px,6vw,60px)}
+ .section-three__copy{left:7%;top:14%;width:86%}.section-three__copy h2{font-size:clamp(38px,6vw,60px)}
  .section-three__copy>p{font-size:18px;max-width:470px;margin-top:16px}.s3-eyebrow{font-size:13px;margin-bottom:12px}
  .s3-stage{top:36%;height:62%}.s3-timing{left:8%;top:0;width:48%}.s3-content{left:43%;top:-3%;width:55%}.s3-budget{left:51%;top:29%;width:46%}
  .s3-lens{left:14%;top:14%;width:78%}.s3-decision{left:12%;top:47%;width:70%;padding:20px 25px}.s3-action{left:16%;top:56%;width:76%}
  .s3-paper-copy strong{font-size:27px}.s3-content strong{font-size:23px}.s3-paper-copy span,.s3-decision>span{font-size:10px}.s3-action strong{font-size:28px}.s3-action p{font-size:13px}
 }
 @media(max-width:600px){
- .section-three__copy{top:13%;width:88%}.section-three h2{font-size:clamp(34px,9.1vw,48px)}.section-three__copy>p{font-size:16px;line-height:1.35;max-width:335px;margin-top:14px}
+ .section-three__copy{top:13%;width:88%}.section-three__copy h2{font-size:clamp(34px,9.1vw,48px)}.section-three__copy>p{font-size:16px;line-height:1.35;max-width:335px;margin-top:14px}
  .s3-stage{top:38%;height:60%}.s3-timing{left:-5%;top:0;width:69%}.s3-content{left:31%;top:13%;width:76%}.s3-budget{left:0;top:25%;width:68%}
  .s3-paper-copy strong{font-size:25px}.s3-content strong{font-size:22px}.s3-paper-copy span{font-size:8px;margin-top:8px}
  .s3-lens{left:0;top:12%;width:100%}.s3-decision{left:7%;top:47%;width:86%;padding:19px 22px;box-sizing:border-box}.s3-decision strong{font-size:28px}.s3-decision p{font-size:14px}

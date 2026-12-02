@@ -1,0 +1,34 @@
+---
+import MarketingLayout from '../layouts/MarketingLayout.astro';
+import {site} from '../config/site';
+import '../styles/policy-pages.css';
+type PolicyBlock={type:string;text?:string;items?:string[];links?:{text:string;href:string}[]};
+type Policy={path:string;title:string;description:string;updated:string;sections:{heading:string;blocks:PolicyBlock[]}[]};
+const {policy}=Astro.props as {policy:Policy};
+const sectionId=(index:number)=>`${policy.path}-section-${index+1}`;
+const localHref=(href:string)=>href.startsWith(site.origin.origin)?href.slice(site.origin.origin.length):href;
+---
+<MarketingLayout title={`${policy.title} — OrderSounds`} description={policy.description}>
+ <div class="page-shell policy-page" id="policy-top">
+  <header class="policy-heading">
+   <p class="page-kicker">Desk policies</p>
+   <h1 class="page-title">{policy.title}</h1>
+   <p class="policy-date">Last updated <time datetime="2026-07-18">{policy.updated}</time></p>
+   <p class="page-intro">{policy.description}</p>
+  </header>
+  <div class="policy-layout">
+   <nav class="policy-contents" aria-label={`${policy.title} contents`}>
+    <h2>On this page</h2>
+    <ol>{policy.sections.map((section,index)=><li><a href={`#${sectionId(index)}`}>{section.heading.replace(/^\d+\.\s*/,'')}</a></li>)}</ol>
+    <div class="policy-related"><p>Creator campaigns</p><a href={`${site.campaignsUrl}?view=terms`}>Campaign terms</a><a href={`${site.campaignsUrl}?view=privacy`}>Campaign privacy</a></div>
+   </nav>
+   <article class="policy-document" aria-label={policy.title}>
+    {policy.sections.map((section,index)=><section class="policy-section" aria-labelledby={sectionId(index)}>
+     <h2 id={sectionId(index)} tabindex="-1">{section.heading}</h2>
+     {section.blocks.map(block=>block.type==='paragraph'?<p>{block.text}</p>:block.type==='list'?<ul>{block.items?.map(item=><li>{item}</li>)}</ul>:block.type==='links'?<ul class="policy-links">{block.links?.map(link=><li><a href={localHref(link.href)}>{link.text}</a></li>)}</ul>:null)}
+    </section>)}
+    <a class="text-link policy-back" href="#policy-top">Back to top <span aria-hidden="true">↑</span></a>
+   </article>
+  </div>
+ </div>
+</MarketingLayout>
