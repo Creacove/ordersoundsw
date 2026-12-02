@@ -1,0 +1,59 @@
+---
+import {site,mainNavigation} from '../config/site';
+import '../styles/navigation.css';
+const current=Astro.url.pathname;
+const routes=[
+ {label:'Desk',href:'/product/',description:'Your music manager, in software.'},
+ {label:'Work with us',href:'/services/',description:'People to take the work forward.'},
+ {label:'Campaigns',href:site.campaignArtistsUrl,description:'Original creator posts for your music.',external:true},
+];
+const secondary=[{label:'About',href:'/about/'},{label:'Desk pricing',href:'/pricing/'},{label:'For teams',href:'/for-teams/'},{label:'Contact',href:'/contact/'},{label:'For creators',href:'/creators/'}];
+---
+<div class="primary-navigation" data-primary-navigation>
+ <nav class="primary-navigation__desktop" aria-label="Main navigation">
+  {mainNavigation.map(item=><a href={item.href} aria-current={current===item.href?'page':undefined}>{item.label}</a>)}
+  <a class="primary-navigation__enter" href={site.deskUrl}>Enter Desk <span aria-hidden="true">↗</span></a>
+ </nav>
+ <button class="primary-navigation__trigger" type="button" aria-label="Open navigation" aria-haspopup="dialog" aria-expanded="false" data-navigation-open hidden>
+  <span aria-hidden="true"><i></i><i></i></span>
+ </button>
+ <dialog class="navigation-directory" aria-label="OrderSounds navigation">
+  <div class="navigation-directory__sheet">
+   <div class="navigation-directory__header">
+    <a class="navigation-directory__brand" href="/" aria-label="OrderSounds home"><img src="/hero/ordersounds-logo.png" width="30" height="30" alt="" /><span>OrderSounds</span></a>
+    <button class="navigation-directory__close" type="button" data-navigation-close autofocus><span>Close</span><span class="navigation-directory__cross" aria-hidden="true"></span></button>
+   </div>
+   <nav class="navigation-directory__main" aria-label="Main navigation">
+    {routes.map((item,index)=><a href={item.href} aria-current={current===item.href?'page':undefined}><span class="navigation-directory__number" aria-hidden="true">0{index+1}</span><span class="navigation-directory__route"><span class="navigation-directory__title">{item.label}</span><span class="navigation-directory__description">{item.description}</span></span><span class="navigation-directory__arrow" aria-hidden="true">{item.external?'↗':'→'}</span></a>)}
+   </nav>
+   <nav class="navigation-directory__secondary" aria-label="More from OrderSounds">{secondary.map(item=><a href={item.href} aria-current={current===item.href?'page':undefined}>{item.label}</a>)}</nav>
+   <a class="navigation-directory__desk" href={site.deskUrl}>Enter Desk <span aria-hidden="true">↗</span></a>
+  </div>
+ </dialog>
+ <noscript><nav class="primary-navigation__fallback" aria-label="Main navigation">{mainNavigation.map(item=><a href={item.href}>{item.label}</a>)}<a href={site.deskUrl}>Enter Desk ↗</a></nav></noscript>
+</div>
+<script>
+ document.querySelectorAll<HTMLElement>('[data-primary-navigation]').forEach(root=>{
+  const trigger=root.querySelector<HTMLButtonElement>('[data-navigation-open]');
+  const dialog=root.querySelector<HTMLDialogElement>('dialog');
+  if(!trigger||!dialog)return;
+  trigger.hidden=false;
+  const breakpoint=matchMedia('(max-width: 900px)');
+  let previousOverflow='';
+  trigger.addEventListener('click',event=>{
+   dialog.classList.toggle('navigation-directory--instant',event.detail===0);
+   previousOverflow=document.body.style.overflow;
+   dialog.showModal();
+   document.body.style.overflow='hidden';
+   trigger.setAttribute('aria-expanded','true');
+  });
+  dialog.addEventListener('close',()=>{
+   document.body.style.overflow=previousOverflow;
+   trigger.setAttribute('aria-expanded','false');
+  });
+  dialog.querySelector('[data-navigation-close]')?.addEventListener('click',()=>dialog.close());
+  dialog.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>dialog.close()));
+  dialog.addEventListener('click',event=>{if(event.target===dialog)dialog.close();});
+  breakpoint.addEventListener('change',event=>{if(!event.matches&&dialog.open)dialog.close();});
+ });
+</script>

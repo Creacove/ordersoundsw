@@ -1,17 +1,9 @@
 ---
-import {site,mainNavigation} from '../config/site';
-const current=Astro.url.pathname;
+import PrimaryNavigation from './PrimaryNavigation.astro';
 ---
 <header class="marketing-header" id="top">
  <div class="page-shell marketing-header-inner">
   <a class="marketing-brand" href="/" aria-label="OrderSounds home"><img src="/hero/ordersounds-logo.png" width="30" height="30" alt="" /><span>OrderSounds</span></a>
-  <nav class="marketing-desktop" aria-label="Main navigation">{mainNavigation.map(item=><a href={item.href} aria-current={current===item.href?'page':undefined}>{item.label}</a>)}<a class="marketing-enter" href={site.deskUrl}>Enter Desk <span aria-hidden="true">↗</span></a></nav>
-  <details class="marketing-mobile"><summary aria-label="Open navigation"><span class="marketing-menu-glyph" aria-hidden="true"><i></i><i></i></span></summary><nav aria-label="Mobile navigation">{mainNavigation.map(item=><a href={item.href} aria-current={current===item.href?'page':undefined}>{item.label}</a>)}<a href="/contact/">Contact</a><a href={site.deskUrl}>Enter Desk <span aria-hidden="true">↗</span></a></nav></details>
+  <PrimaryNavigation />
  </div>
 </header>
-<script>
- const menu=document.querySelector<HTMLDetailsElement>('.marketing-mobile');
- menu?.addEventListener('toggle',()=>menu.querySelector('summary')?.setAttribute('aria-label',menu.open?'Close navigation':'Open navigation'));
- document.addEventListener('keydown',event=>{if(event.key==='Escape'&&menu?.open){menu.open=false;menu.querySelector('summary')?.focus();}});
- document.addEventListener('pointerdown',event=>{if(menu?.open&&!menu.contains(event.target as Node))menu.open=false;});
-</script>

@@ -1,10 +1,10 @@
 /** A marketing preview, never an automatic action in the sample workspace. */
-export function setupExampleTour(root:HTMLElement, choices:HTMLButtonElement[], threads:HTMLElement[], select:(button:HTMLButtonElement,pointer:boolean)=>void){
+export function setupExampleTour(root:HTMLElement, choices:HTMLButtonElement[], threads:HTMLElement[], select:(button:HTMLButtonElement,pointer:boolean,automatic?:boolean)=>void){
  const reduced=matchMedia('(prefers-reduced-motion:reduce)');
  const fine=matchMedia('(hover:hover) and (pointer:fine)');
  const control=root.querySelector<HTMLButtonElement>('[data-sample-play]')!;
  const stage=root.querySelector<HTMLElement>('.desk-thread-stage')!;
- const durations=[12000,14000,14000];
+ const durations=[6000,7000,7000];
  let enabled=!reduced.matches, visible=false, hovered=false;
  let timer:ReturnType<typeof setTimeout>|undefined;
  let progress:Animation|undefined;
@@ -12,7 +12,7 @@ export function setupExampleTour(root:HTMLElement, choices:HTMLButtonElement[], 
  function label(){
   control.hidden=reduced.matches;
   control.setAttribute('aria-label',enabled?'Pause automatic example previews':'Play automatic example previews');
-  control.querySelector('[data-tour-label]')!.textContent=enabled?'Pause':'Play';
+  control.title=enabled?'Pause previews':'Resume previews';
   control.querySelector('[data-tour-icon]')!.textContent=enabled?'Ⅱ':'▷';
   root.dataset.tour=enabled?'playing':'paused';
  }
@@ -22,7 +22,7 @@ export function setupExampleTour(root:HTMLElement, choices:HTMLButtonElement[], 
   const index=choices.findIndex(button=>button.getAttribute('aria-pressed')==='true');
   const bar=choices[index].querySelector<HTMLElement>('.desk-choice-progress')!;
   progress=bar.animate([{transform:'scaleX(0)'},{transform:'scaleX(1)'}],{duration:durations[index],easing:'linear',fill:'forwards'});
-  timer=setTimeout(()=>{select(choices[(index+1)%choices.length],true);schedule();},durations[index]);
+  timer=setTimeout(()=>{select(choices[(index+1)%choices.length],true,true);schedule();},durations[index]);
  }
  function pause(){enabled=false;clear();label();}
  // Reading and acting take precedence over the tour. It never resumes after manual use.
@@ -34,7 +34,7 @@ export function setupExampleTour(root:HTMLElement, choices:HTMLButtonElement[], 
   if(enabled){
    // Resume only the preview. Decisions and assignees remain untouched.
    threads.forEach(thread=>{thread.dataset.workOpen='false';thread.dataset.taskView='false';thread.querySelector<HTMLElement>('.desk-artifact-view')!.hidden=false;thread.querySelector<HTMLElement>('.desk-task-inspector')!.hidden=true;});
-   select(choices.find(button=>button.getAttribute('aria-pressed')==='true')!,false);
+   select(choices.find(button=>button.getAttribute('aria-pressed')==='true')!,true,true);
    reserveHeight();
   }
   schedule();
@@ -47,20 +47,12 @@ export function setupExampleTour(root:HTMLElement, choices:HTMLButtonElement[], 
  observer.observe(root);
  // The same paper window holds all three examples without pushing the page around.
  function reserveHeight(){
-  if(threads.some(thread=>thread.dataset.workOpen==='true'||thread.dataset.taskView==='true'))return;
+  // The app viewport owns its height in CSS at each breakpoint. Never reserve
+  // a hidden right column or measure content through a zero-width track.
+  stage.style.removeProperty('min-height');
   stage.style.removeProperty('--desk-preview-height');
-  const width=stage.clientWidth;
-  let height=0;
-  threads.forEach(thread=>{
-   const hidden=thread.hidden, style=thread.getAttribute('style');
-   thread.hidden=false;Object.assign(thread.style,{position:'absolute',visibility:'hidden',width:width+'px',inset:'0 auto auto 0'});
-   height=Math.max(height,thread.getBoundingClientRect().height);
-   thread.hidden=hidden;
-   if(style===null)thread.removeAttribute('style');else thread.setAttribute('style',style);
-  });
-  stage.style.minHeight=Math.ceil(height)+'px';
-  stage.style.setProperty('--desk-preview-height',Math.ceil(height)+'px');
  }
+
  reserveHeight();document.fonts.ready.then(reserveHeight);
  let resize:ReturnType<typeof setTimeout>;
  addEventListener('resize',()=>{clearTimeout(resize);resize=setTimeout(()=>{reserveHeight();schedule();},200);},{passive:true});

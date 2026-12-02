@@ -70,3 +70,37 @@
 
 .desk-thread{min-height:var(--desk-preview-height,610px)}
 @media(max-width:680px){.desk-thread>.desk-conversation{min-height:inherit}.desk-conversation>.desk-sample-composer{margin-top:auto}}
+
+/* The reply owns its attachment; the work arrives from that source, once. */
+.desk-sample[data-enhanced] .desk-thread[data-work-open=false] .desk-workpane{visibility:hidden;pointer-events:none}
+.desk-sample[data-enhanced] .desk-thread[data-work-open=true] .desk-workpane{visibility:visible}
+.desk-window-tools [data-sample-play]{display:grid;place-items:center;min-width:44px;width:44px;height:44px;padding:0;border:1px solid #e4e0dc;border-radius:50%;color:#746079;background:transparent}
+.desk-window-tools [data-sample-play][hidden]{display:none}
+.desk-window-tools [data-sample-play]>span{font-size:15px;line-height:1}
+.desk-thread[data-work-open=true] .desk-attached-work{--app-muted:#6a626e;border-color:#a482bc;background:#f3eef8}
+.desk-thread[data-work-open=true] .desk-open-label{font-weight:550}
+@media(min-width:681px){
+ .desk-sample[data-enhanced] .desk-thread{grid-template-columns:minmax(0,1fr) minmax(0,0fr);height:clamp(610px,50vw,700px);min-height:0;overflow:hidden;contain:layout paint;transition:grid-template-columns 300ms cubic-bezier(.23,1,.32,1)}
+ .desk-sample[data-enhanced] .desk-thread[data-work-open=true]{grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr)}
+ .desk-sample[data-enhanced] .desk-thread[data-work-open=false] .desk-workpane{padding:0;border:0;height:0;min-height:0;overflow:hidden}
+ .desk-sample[data-enhanced] .desk-conversation{overflow:hidden}
+ .desk-sample[data-enhanced] .desk-thread[data-work-open=false] .desk-question{max-width:72%}
+ .desk-sample[data-enhanced] .desk-thread[data-work-open=false] .desk-answer p{max-width:68ch}
+ .desk-sample[data-enhanced] .desk-thread[data-work-open=false] .desk-attached-work{max-width:580px}
+ .desk-sample[data-enhanced] .desk-thread[data-work-open=false] .desk-sample-composer{max-width:none}
+ .desk-sample[data-enhanced] .desk-workpane{position:relative;transform-origin:left center;overflow-y:auto;overscroll-behavior:auto;scrollbar-width:thin;scrollbar-color:#c7b3d5 transparent}
+ .desk-sample[data-enhanced] .desk-thread[data-work-open=true] .desk-workpane::before{content:"";position:absolute;left:-1px;top:32px;width:3px;height:28px;background:#9265ad;border-radius:2px}
+ .desk-thread[data-work-open=true] [data-open-arrow]{display:inline-block;transform:translateX(3px)}
+}
+@media(max-width:680px){
+ .desk-sample[data-enhanced] .desk-thread-stage{height:clamp(510px,calc(100svh - 260px),610px);min-height:0!important;overflow-y:auto;overscroll-behavior:auto;scrollbar-width:thin;scrollbar-color:#c7b3d5 transparent;contain:layout paint}
+ .desk-sample[data-enhanced] .desk-thread{min-height:100%}
+ .desk-sample[data-enhanced] .desk-thread>.desk-conversation{min-height:100%;gap:23px}
+ .desk-sample[data-enhanced] .desk-thread[data-work-open=true]>.desk-conversation{min-height:0}
+ .desk-sample[data-enhanced] .desk-thread[data-auto-open=true] .desk-workpane{max-height:none;overflow:visible}
+ .desk-sample[data-enhanced] .desk-thread[data-auto-open=true] .desk-back-thread{display:none}
+ .desk-sample[data-enhanced] .desk-attached-preview{display:none}
+ .desk-window-tools>.desk-session-label{font-size:11px;color:#78667e}
+ .desk-sample[data-enhanced] .desk-thread[data-work-open=false] .desk-workpane{display:none}
+}
+@media(prefers-reduced-motion:reduce){.desk-sample[data-enhanced] .desk-thread{transition:none}}

@@ -1,6 +1,7 @@
 ---
 import HeroScene from './HeroScene.jsx';
-import {site,mainNavigation} from '../config/site';
+import {site} from '../config/site';
+import PrimaryNavigation from './PrimaryNavigation.astro';
 const deskUrl=site.deskUrl;
 ---
 <section class="hero" data-hero>
@@ -12,8 +13,7 @@ const deskUrl=site.deskUrl;
       <span class="brand__divider"></span>
       <span class="brand__desk">Desk</span>
     </a>
-    <nav class="desktop-navigation" aria-label="Main navigation">{mainNavigation.map(item=><a href={item.href}>{item.label}</a>)}<a class="nav-enter" href={deskUrl}>Enter Desk <span aria-hidden="true">↗</span></a></nav>
-    <details class="mobile-navigation"><summary aria-label="Open navigation"><span class="navigation-glyph" aria-hidden="true"><i></i><i></i></span></summary><nav aria-label="Mobile navigation">{mainNavigation.map(item=><a href={item.href}>{item.label}</a>)}<a href={deskUrl}>Enter Desk <span aria-hidden="true">↗</span></a></nav></details>
+    <PrimaryNavigation />
   </header>
 
   <div class="hero__copy" data-hero-copy>
@@ -37,18 +37,3 @@ const deskUrl=site.deskUrl;
   </div>
   <button type="button" class="turn-control" data-turn aria-label="Turn the record sleeve">Turn sleeve <span aria-hidden="true">↻</span></button>
 </section>
-
-<script>
- const menu=document.querySelector<HTMLDetailsElement>('.mobile-navigation');
- menu?.addEventListener('toggle',()=>menu.querySelector('summary')?.setAttribute('aria-label',menu.open?'Close navigation':'Open navigation'));
- menu?.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{
-  menu.open=false;
-  const href=link.getAttribute('href');
-  if(href?.startsWith('#')){
-   const target=document.querySelector<HTMLElement>(href);
-   if(target){target.tabIndex=-1;target.focus({preventScroll:true});}
-  }
- }));
- document.addEventListener('pointerdown',event=>{if(menu?.open&&!menu.contains(event.target as Node))menu.open=false;});
- document.addEventListener('keydown',event=>{if(event.key==='Escape'&&menu?.open){menu.open=false;menu.querySelector('summary')?.focus();}});
-</script>
