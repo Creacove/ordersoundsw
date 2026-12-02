@@ -1,0 +1,11 @@
+---
+const {compact=false}=Astro.props;
+---
+<div class:list={['product-workspace',{'product-workspace--compact':compact}]} data-product-workspace>
+ <div class="workspace-chrome"><div><img src="/hero/ordersounds-logo.png" width="20" height="20" alt="" /><strong>Desk</strong></div><span>Sample workspace</span></div>
+ <div class="workspace-record"><div class="workspace-art"><img src="/editorial/release-worlds.webp" width="1774" height="887" alt="After You sample artwork: an empty chair in window light" loading="lazy" /></div><div><strong>After You</strong><span>Unreleased record</span></div><span class="workspace-state">In preparation</span></div>
+ <div class="workspace-thread"><p class="workspace-question">An editor asked for the new record. What do we send?</p><div class="workspace-answer"><span class="workspace-author">Your manager</span><p>A private first listen, with the essentials in one place. I’ve prepared the audio, photographs and credits. Review the package before you share it.</p></div>
+  <details class="workspace-package" open><summary><span><strong>Private listening package</strong><small>Prepared for your review</small></span><span class="workspace-disclosure" aria-hidden="true">+</span></summary><div class="workspace-package-body"><ul><li><span>01</span> Listening master <small>Audio</small></li><li><span>02</span> Biography & photographs <small>Press</small></li><li><span>03</span> Credits & release notes <small>Details</small></li></ul><div class="workspace-handoff"><span>Next responsibility</span><strong>You · Review the selected materials</strong><p>Nothing is sent or shared from this sample.</p></div></div></details>
+ </div>
+ <div class="workspace-input" aria-label="Manager conversation entry, shown as a sample">Talk with your manager <span aria-hidden="true">↑</span></div>
+</div>

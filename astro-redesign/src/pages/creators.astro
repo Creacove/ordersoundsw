@@ -1,0 +1,11 @@
+---
+import MarketingLayout from '../layouts/MarketingLayout.astro';
+import {site} from '../config/site';
+import '../styles/utility-pages.css';
+---
+<MarketingLayout title="For creators — OrderSounds" description="Create videos for OrderSounds campaigns or return to your existing creator marketplace account. Choose the right destination.">
+ <div class="page-shell utility-page creators-page">
+  <header class="utility-heading"><p class="page-kicker">For creators</p><h1 class="page-title">Make something<br />with the music.</h1><p class="page-intro">Here to create for a campaign, or return to your marketplace account? Start in the right place.</p></header>
+  <div class="creator-routes"><section aria-labelledby="campaign-creator-title"><span class="purchase-number" aria-hidden="true">01 / Campaigns</span><h2 id="campaign-creator-title">Create for campaigns.</h2><p>Explore making original videos for artist campaigns. Find current participation requirements, briefs and the application route on Campaigns.</p><a class="button-ink" href={site.campaignCreatorsUrl}>Explore creator participation <span aria-hidden="true">↗</span></a><p class="purchase-note">Check the campaign terms for submission, review, usage and payment details. Participation does not guarantee work or income.</p></section><section aria-labelledby="marketplace-creator-title"><span class="purchase-number" aria-hidden="true">02 / Existing accounts</span><h2 id="marketplace-creator-title">Your marketplace.</h2><p>Already using the OrderSounds creator marketplace? Return to your existing account, purchases and work there.</p><a class="text-link" href={site.marketplaceUrl}>Open creator marketplace <span aria-hidden="true">↗</span></a><p class="purchase-note">The marketplace is separate from Desk and Campaigns. Use the destination connected to your existing account or order.</p></section></div>
+ </div>
+</MarketingLayout>

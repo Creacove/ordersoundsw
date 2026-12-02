@@ -1,5 +1,11 @@
 # Marketing page template and migration contract
 
+## Secondary-page implementation, 2 December 2026
+
+The approved remaining-page brief is now implemented in Astro. Navigation/footer use local /product/, /services/, /pricing/, /about/, /contact/, /creators/ and /for-teams/ destinations, plus external Campaigns/Desk access. The three policy routes are local. /how-it-works/ permanently redirects to /product/#how-it-works. The migration inventory below describes the previous main-domain site; it no longer determines preview navigation. See docs/2026-12-02-secondary-pages-release.md for verification and outstanding billing-policy facts.
+
+MarketingLayout provides a shared header/footer and disables hero preloading. All normal pages use their actual path for canonical/schema and a page-specific1200×630share card. No client-side router is enabled. Keep existing homepage examples and hero animation lifecycle unchanged.
+
 ## Brand and composition
 
 One bright warm-ivory world, ink typography, restrained purple optical accents. The opening's rings derive from the record; the broad soft bands continue the paper/iridescent material. Keep readable copy clear of strong accents. Backgrounds meet at #f2ebe2 before dissolving to the editorial #f8f5ee. Do not add a new background motif to every page or section.

@@ -1,0 +1,6 @@
+---
+import PolicyPage from '../components/PolicyPage.astro';
+import policies from '../data/published-policies.json';
+const policy=policies.find(policy=>policy.path==='refund-policy')!;
+---
+<PolicyPage policy={policy} />

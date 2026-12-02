@@ -1,4 +1,5 @@
 @font-face{font-family:Inter;src:url('/fonts/InterVariable.woff2') format('woff2');font-style:normal;font-weight:100 900;font-display:swap}
+.skip-link{position:fixed;top:8px;left:8px;z-index:1000;padding:12px 20px;background:#fffcf7;color:#29222b;transform:translateY(-150%)}.skip-link:focus{transform:translateY(0)}
 :root{font-family:Inter,Arial,sans-serif;color:#171519;background:#eee7df;font-synthesis:none}
 *{box-sizing:border-box}body{margin:0}button,a{-webkit-tap-highlight-color:transparent}button{font:inherit}a{color:inherit}
 .hero{position:relative;isolation:isolate;height:100svh;min-height:680px;overflow:hidden}

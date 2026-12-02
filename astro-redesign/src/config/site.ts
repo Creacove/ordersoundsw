@@ -9,13 +9,16 @@ export const site={
  campaignsUrl:'https://campaigns.ordersounds.com/',
  campaignArtistsUrl:'https://campaigns.ordersounds.com/?view=artists',
  campaignCreatorsUrl:'https://campaigns.ordersounds.com/?view=creators',
+ marketplaceUrl:'https://app.ordersounds.com/',
+ supportEmail:'ordersoundsapp@gmail.com',
 };
 // Keep these destinations until their replacements are built. Never link to absent preview routes.
 export const legacyPaths=['/product/','/how-it-works/','/for-teams/','/pricing/','/about/','/contact/','/creators/','/privacy/','/terms/','/refund-policy/'];
 export const mainNavigation=[
- {label:'Desk in action',href:'#the-work'},
- {label:'Our team',href:'#what-desk-does'},
+ {label:'Desk',href:'/product/'},
+ {label:'Work with us',href:'/services/'},
  {label:'Campaigns',href:site.campaignArtistsUrl},
- {label:'How it works',href:new URL('/how-it-works/',site.origin).href},
- {label:'Desk pricing',href:new URL('/pricing/',site.origin).href},
+ {label:'About',href:'/about/'},
+ {label:'Desk pricing',href:'/pricing/'},
 ];
+export const marketingPaths=['/','/product/','/services/','/for-teams/','/pricing/','/about/','/contact/','/creators/','/privacy/','/terms/','/refund-policy/'];

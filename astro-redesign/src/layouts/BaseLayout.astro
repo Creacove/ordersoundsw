@@ -1,7 +1,7 @@
 ---
 import '../styles/global.css';
 import {site} from '../config/site';
-const {title=site.title,description=site.description,canonicalPath=Astro.url.pathname,noindex=false,imagePath='/social/ordersounds-desk.png',imageAlt='Make the music. Your music manager in Desk. An ivory record sleeve with a purple optical arc.'}=Astro.props;
+const {title=site.title,description=site.description,canonicalPath=Astro.url.pathname,noindex=false,imagePath='/social/ordersounds-desk.png',imageAlt='Make the music. Your music manager in Desk. An ivory record sleeve with a purple optical arc.',preloadHero=true}=Astro.props;
 const canonical=new URL(canonicalPath,site.origin);
 canonical.search='';canonical.hash='';
 const image=new URL(imagePath,site.assetOrigin).href;
@@ -24,7 +24,7 @@ const structuredData={
     <meta name="theme-color" content="#f5f0ea" />
     <link rel="icon" type="image/png" href="/hero/ordersounds-logo.png" />
     <link rel="preload" href="/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/hero/sleeve-front.webp" as="image" type="image/webp" />
+    {preloadHero&&<link rel="preload" href="/hero/sleeve-front.webp" as="image" type="image/webp" />}
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
@@ -46,7 +46,9 @@ const structuredData={
     <title>{title}</title>
   </head>
   <body>
-    <main><slot /></main>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <slot name="header" />
+    <main id="main-content" tabindex="-1"><slot /></main>
     <slot name="footer" />
   </body>
 </html>
