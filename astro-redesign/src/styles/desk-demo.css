@@ -56,8 +56,9 @@
 }
 @media(prefers-reduced-motion:reduce){.desk-attached-group *{scroll-behavior:auto}}
 
-/* A quiet timed preview; every example reserves the same window height. */
+/* A quiet timed preview; desktop shares a window, mobile follows the page. */
 .desk-thread-stage{position:relative}
+.desk-task-inspector{scroll-margin-top:24px}
 .desk-conversations button{position:relative;overflow:hidden}
 .desk-choice-progress{position:absolute;left:12px;right:12px;bottom:5px;height:2px;background:#8154b7;transform:scaleX(0);transform-origin:left;border-radius:1px}
 [data-sample-play][hidden]{display:none}
@@ -69,7 +70,7 @@
 @media(max-width:680px){.desk-session-short{display:inline}}
 
 .desk-thread{min-height:var(--desk-preview-height,610px)}
-@media(max-width:680px){.desk-thread>.desk-conversation{min-height:inherit}.desk-conversation>.desk-sample-composer{margin-top:auto}}
+@media(max-width:680px){.desk-thread,.desk-thread>.desk-conversation{min-height:0}.desk-conversation>.desk-sample-composer{margin-top:auto}}
 
 /* The reply owns its attachment; the work arrives from that source, once. */
 .desk-sample[data-enhanced] .desk-thread[data-work-open=false] .desk-workpane{visibility:hidden;pointer-events:none}
@@ -93,10 +94,9 @@
  .desk-thread[data-work-open=true] [data-open-arrow]{display:inline-block;transform:translateX(3px)}
 }
 @media(max-width:680px){
- .desk-sample[data-enhanced] .desk-thread-stage{height:clamp(510px,calc(100svh - 260px),610px);min-height:0!important;overflow-y:auto;overscroll-behavior:auto;scrollbar-width:thin;scrollbar-color:#c7b3d5 transparent;contain:layout paint}
- .desk-sample[data-enhanced] .desk-thread{min-height:100%}
- .desk-sample[data-enhanced] .desk-thread>.desk-conversation{min-height:100%;gap:23px}
- .desk-sample[data-enhanced] .desk-thread[data-work-open=true]>.desk-conversation{min-height:0}
+ .desk-sample[data-enhanced] .desk-thread-stage{height:auto;min-height:0;overflow:visible;contain:none}
+ .desk-sample[data-enhanced] .desk-thread{min-height:0}
+ .desk-sample[data-enhanced] .desk-thread>.desk-conversation{min-height:0;gap:23px}
  .desk-sample[data-enhanced] .desk-thread[data-auto-open=true] .desk-workpane{max-height:none;overflow:visible}
  .desk-sample[data-enhanced] .desk-thread[data-auto-open=true] .desk-back-thread{display:none}
  .desk-sample[data-enhanced] .desk-attached-preview{display:none}

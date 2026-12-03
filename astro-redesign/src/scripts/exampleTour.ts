@@ -44,11 +44,11 @@ export function setupExampleTour(root:HTMLElement, choices:HTMLButtonElement[], 
  document.addEventListener('visibilitychange',schedule);
  reduced.addEventListener('change',()=>{enabled=false;schedule();});
  const observer=new IntersectionObserver(entries=>{visible=entries[0].intersectionRatio>=.35;schedule();},{threshold:[0,.35]});
- observer.observe(root);
- // The same paper window holds all three examples without pushing the page around.
+ // The index stays stable while mobile work expands in normal document flow.
+ // Stop automatic swaps when the reader scrolls down into an expanded artifact.
+ observer.observe(root.querySelector('.desk-conversations')!);
  function reserveHeight(){
-  // The app viewport owns its height in CSS at each breakpoint. Never reserve
-  // a hidden right column or measure content through a zero-width track.
+  // Only desktop reserves a window. Mobile must grow with its content.
   stage.style.removeProperty('min-height');
   stage.style.removeProperty('--desk-preview-height');
  }

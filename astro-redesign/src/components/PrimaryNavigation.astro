@@ -1,6 +1,7 @@
 ---
 import {site,mainNavigation} from '../config/site';
 import '../styles/navigation.css';
+import Brand from './Brand.astro';
 const current=Astro.url.pathname;
 const routes=[
  {label:'Desk',href:'/product/',description:'Your music manager, in software.'},
@@ -20,7 +21,7 @@ const secondary=[{label:'About',href:'/about/'},{label:'Desk pricing',href:'/pri
  <dialog class="navigation-directory" aria-label="OrderSounds navigation">
   <div class="navigation-directory__sheet">
    <div class="navigation-directory__header">
-    <a class="navigation-directory__brand" href="/" aria-label="OrderSounds home"><img src="/hero/ordersounds-logo.png" width="30" height="30" alt="" /><span>OrderSounds</span></a>
+    <Brand />
     <button class="navigation-directory__close" type="button" data-navigation-close autofocus><span>Close</span><span class="navigation-directory__cross" aria-hidden="true"></span></button>
    </div>
    <nav class="navigation-directory__main" aria-label="Main navigation">
@@ -30,7 +31,7 @@ const secondary=[{label:'About',href:'/about/'},{label:'Desk pricing',href:'/pri
    <a class="navigation-directory__desk" href={site.deskUrl}>Enter Desk <span aria-hidden="true">↗</span></a>
   </div>
  </dialog>
- <noscript><nav class="primary-navigation__fallback" aria-label="Main navigation">{mainNavigation.map(item=><a href={item.href}>{item.label}</a>)}<a href={site.deskUrl}>Enter Desk ↗</a></nav></noscript>
+ <noscript><details class="primary-navigation__nojs"><summary class="primary-navigation__trigger" aria-label="Browse navigation"><span aria-hidden="true"><i></i><i></i></span></summary><nav class="primary-navigation__fallback" aria-label="Main navigation">{mainNavigation.map(item=><a href={item.href}>{item.label}</a>)}<a href={site.deskUrl}>Enter Desk ↗</a></nav></details></noscript>
 </div>
 <script>
  document.querySelectorAll<HTMLElement>('[data-primary-navigation]').forEach(root=>{

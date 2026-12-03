@@ -1,5 +1,7 @@
 # Primary-domain release: 2 December 2026
 
+Historical migration record. The newer production consistency release and its current rollback ID are recorded in [the consistency review](2026-12-02-consistency-and-buyer-review.md#final-verification-and-release-3-december-2026).
+
 The Astro redesign is published at https://ordersounds.com. DNS, email and application hosting were not changed.
 
 ## Release and rollback

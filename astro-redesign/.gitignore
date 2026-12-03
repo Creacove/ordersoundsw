@@ -7,3 +7,4 @@ output/
 .env*
 
 .netlify/
+.playwright-cli/

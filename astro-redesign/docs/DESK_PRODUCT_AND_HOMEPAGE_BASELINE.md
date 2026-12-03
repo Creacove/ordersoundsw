@@ -154,3 +154,8 @@ Homepage implementation consolidates memory into context beside the three distin
 ## 2 December2026: explicit demo-motion refinement
 
 The user asks for a clearer connection from the manager's conversation/attachment to the resulting work, faster6/7/7second tab intervals and removal of test-like Reset/Play labels. Preserve the three existing distinct examples and their judgment/preparation/ownership breadth. Show the work after a short2second reading beat using a single restrained reveal; no fake cursor, automatic approval or automatic task assignment. A discreet accessible pause icon remains for movement that continues. Native keyboard and reduced-motion paths skip the waiting/movement. This changes presentation, not product capabilities or the approved opening.
+
+
+## Production consistency update, 2 December 2026
+
+The latest user instruction supersedes the fixed mobile app viewport only. Mobile work grows beneath its attachment in normal page flow, with no inner scrollbar. Desktop keeps the full-width conversation and split reveal. Automatic preview visibility follows the stable scenario index and stops when readers scroll into the work. Task navigation restores local context/focus. Shared website identity belongs to Brand.astro; header, menu and footer must retain identical mark/wordmark proportions. Product excerpts and physical sleeve printing remain distinct, intentional contexts. See docs/2026-12-02-consistency-and-buyer-review.md for measured evidence and the current competitor review.

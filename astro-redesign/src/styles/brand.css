@@ -1,0 +1,5 @@
+/* One identity, with the same proportions on every site surface. */
+.site-brand{display:inline-flex;align-items:center;gap:10px;min-height:44px;flex-shrink:0;width:max-content;color:#29222b;text-decoration:none;white-space:nowrap;font:550 17px/1.2 Inter,Arial,sans-serif;letter-spacing:-.045em}
+.site-brand img{display:block;width:32px;height:32px;flex:none;object-fit:contain}
+.site-brand:focus-visible{outline:2px solid #775187;outline-offset:5px}
+@media(forced-colors:active){.site-brand:focus-visible{outline-color:Highlight}}

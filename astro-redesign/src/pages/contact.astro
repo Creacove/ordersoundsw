@@ -2,7 +2,7 @@
 import MarketingLayout from '../layouts/MarketingLayout.astro';
 import '../styles/company-pages.css';
 import {site} from '../config/site';
-const supportEmail='ordersoundsapp@gmail.com';
+const supportEmail=site.supportEmail;
 ---
 <MarketingLayout>
  <div class="page-shell company-contact">
@@ -15,7 +15,7 @@ const supportEmail='ordersoundsapp@gmail.com';
     <label for="contact-situation">What’s happening, and where would help make a difference? <span aria-hidden="true">*</span></label><textarea id="contact-situation" name="situation" rows="5" required maxlength="6000"></textarea>
     <label for="contact-music">Music or work link <span class="contact-optional">Optional</span></label><input id="contact-music" name="music" type="url" placeholder="https://" maxlength="1000" />
     <div class="contact-field-pair"><div><label for="contact-time">Timeframe <span class="contact-optional">Optional</span></label><input id="contact-time" name="timeframe" placeholder="A date, a window, or still deciding" maxlength="160" /></div><div><label for="contact-budget">Budget <span class="contact-optional">Optional</span></label><select id="contact-budget" name="budget"><option value="Not decided">Not decided</option><option value="I have a budget to discuss">I have a budget to discuss</option><option value="I need help scoping the work first">I need help scoping the work first</option></select></div></div>
-    <p class="contact-privacy">This page doesn’t send or save your brief. Continue in email, review the message, then send it when you’re ready. Please leave out sensitive contracts or account credentials. <a href="/privacy/">Privacy policy</a>.</p>
+    <p class="contact-privacy">Review and send your brief in your email app. Nothing is saved on this page. Leave out passwords and sensitive files. <a href="/privacy/">Privacy policy</a>.</p>
     <div class="contact-submit"><button class="button-ink" type="submit">Continue in email <span aria-hidden="true">↗</span></button><button type="button" class="text-link contact-copy" data-copy-brief hidden>Copy brief</button><button type="button" class="text-link contact-copy" data-download-brief hidden>Download brief</button></div><p class="contact-status" data-contact-status role="status" aria-live="polite"></p>
     <noscript><p class="contact-noscript">The brief builder needs JavaScript to assemble your message. <a href={`mailto:${supportEmail}?subject=Music%20enquiry`}>Email us directly</a> with your artist/team name, reply email and situation. Nothing has been sent.</p><style>.contact-submit{display:none!important}</style></noscript>
    </form>

@@ -96,7 +96,7 @@ export function initDeskDemo(root: HTMLElement) {
    enter(pane,event.detail>0);
    if(event.detail===0){
     const heading=artifact.querySelector<HTMLElement>('h3')!;
-    heading.tabIndex=-1;heading.focus({preventScroll:true});
+    heading.tabIndex=-1;heading.focus({preventScroll:!mobile.matches});
    }
    announce('Opened '+thread.querySelector('.desk-work-meta>span')!.textContent+'.');
   });
@@ -105,10 +105,11 @@ export function initDeskDemo(root: HTMLElement) {
   });
   taskButton.addEventListener('click',event=>{
    artifact.hidden=true;inspector.hidden=false;thread.dataset.taskView='true';enter(inspector,(event as MouseEvent).detail>0);
-   inspector.querySelector<HTMLElement>('[data-task-heading]')!.focus({preventScroll:true});
+   inspector.querySelector<HTMLElement>('[data-task-heading]')!.focus({preventScroll:!mobile.matches});
+   if(mobile.matches)inspector.scrollIntoView({block:'start',behavior:'auto'});
    // The inspector stays inside the same attached object; it does not navigate elsewhere.
   });
-  thread.querySelector('[data-back-work]')!.addEventListener('click',()=>{stop();showArtifact();taskButton.focus({preventScroll:true});});
+  thread.querySelector('[data-back-work]')!.addEventListener('click',()=>{stop();showArtifact();taskButton.focus({preventScroll:!mobile.matches});});
   const assignee=thread.querySelector<HTMLSelectElement>('[data-task-assignee]')!;
   assignee.disabled=false;
   const updateOwner=()=>{
@@ -138,5 +139,7 @@ export function initDeskDemo(root: HTMLElement) {
   visible=entries[0].intersectionRatio>=.25;
   if(visible)queueReveal();else clearReveal();
  },{threshold:[0,.25]});
- observer.observe(root);
+ // The growing mobile work must not invalidate its own visibility measurement.
+ // Once the conversation index leaves view, no new work is revealed below the reader.
+ observer.observe(root.querySelector('.desk-conversations')!);
 }
